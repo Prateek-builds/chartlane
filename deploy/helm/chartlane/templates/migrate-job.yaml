@@ -1,0 +1,54 @@
+{{- if .Values.migrate.enabled }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "chartlane.fullname" . }}-migrate
+  labels:
+    {{- include "chartlane.labels" . | nindent 4 }}
+    {{- include "chartlane.selectorLabels" (dict "ctx" . "component" "migrate") | nindent 4 }}
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-weight: "-5"
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  backoffLimit: {{ .Values.migrate.backoffLimit }}
+  activeDeadlineSeconds: {{ .Values.migrate.activeDeadlineSeconds }}
+  template:
+    metadata:
+      labels:
+        {{- include "chartlane.selectorLabels" (dict "ctx" . "component" "migrate") | nindent 8 }}
+    spec:
+      {{- with .Values.global.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        {{- include "chartlane.podSecurity" . | nindent 8 }}
+      restartPolicy: Never
+      containers:
+        - name: migrate
+          image: {{ include "chartlane.image" (dict "ctx" . "img" .Values.api.image) | quote }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          workingDir: /app/backend
+          command:
+            - alembic
+            - upgrade
+            - head
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+            capabilities:
+              drop:
+                - ALL
+          envFrom:
+            - configMapRef:
+                name: {{ include "chartlane.configName" . }}
+          env:
+            {{- include "chartlane.commonEnv" . | nindent 12 }}
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 1Gi
+{{- end }}

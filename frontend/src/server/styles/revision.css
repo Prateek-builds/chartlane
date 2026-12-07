@@ -1,0 +1,133 @@
+.srv-revision-history {
+  width: 100%;
+  min-width: 0;
+  color: var(--srv-ink, #1b2430);
+  font-size: 13px;
+}
+
+.srv-revision-status {
+  margin: 0;
+  padding: 24px 8px;
+  color: var(--srv-muted, #6b7787);
+  text-align: center;
+}
+
+.srv-revision-error {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--srv-danger, #c0392b);
+  border-radius: 4px;
+  background: var(--srv-surface, #ffffff);
+  color: var(--srv-danger, #c0392b);
+  line-height: 1.4;
+}
+
+.srv-revision-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--srv-border, #d9dfe7);
+  border-radius: 4px;
+  background: var(--srv-surface, #ffffff);
+}
+
+.srv-revision-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.srv-revision-table th,
+.srv-revision-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--srv-border, #d9dfe7);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.srv-revision-table th {
+  background: var(--srv-panel, #f4f6f9);
+  color: var(--srv-muted, #6b7787);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.srv-revision-row:last-child td {
+  border-bottom: 0;
+}
+
+.srv-revision-row-current {
+  background: var(--srv-panel, #f4f6f9);
+}
+
+.srv-revision-number,
+.srv-revision-size,
+.srv-revision-when {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.srv-revision-current {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 6px;
+  border: 1px solid var(--srv-ok, #1e8e5a);
+  border-radius: 3px;
+  color: var(--srv-ok, #1e8e5a);
+  background: var(--srv-surface, #ffffff);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.srv-revision-comment {
+  max-width: 260px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.srv-revision-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.srv-revision-restore {
+  padding: 4px 8px;
+  border: 1px solid var(--srv-accent, #2f6fed);
+  border-radius: 3px;
+  background: var(--srv-surface, #ffffff);
+  color: var(--srv-accent, #2f6fed);
+  font: inherit;
+  cursor: pointer;
+}
+
+.srv-revision-restore:hover {
+  background: var(--srv-panel, #f4f6f9);
+}
+
+.srv-revision-restore:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.srv-revision-download {
+  color: var(--srv-accent, #2f6fed);
+  text-decoration: none;
+}
+
+.srv-revision-download:hover {
+  text-decoration: underline;
+}
+
+.srv-revision-restore:focus-visible,
+.srv-revision-download:focus-visible {
+  outline: 2px solid var(--srv-accent, #2f6fed);
+  outline-offset: 2px;
+}
+
+/* SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Prateek Bhargava */

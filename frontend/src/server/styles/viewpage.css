@@ -1,0 +1,367 @@
+.srv-viewpage {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  background: #ffffff;
+  color: var(--srv-ink, #333333);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.srv-viewpage-breadcrumb {
+  display: flex;
+  flex: 0 0 28px;
+  align-items: center;
+  box-sizing: border-box;
+  height: 28px;
+  padding: 0 12px;
+  overflow: hidden;
+  border-bottom: 1px solid #e6e6e6;
+  white-space: nowrap;
+}
+
+.srv-viewpage-breadcrumb a,
+.srv-viewpage-back-link {
+  color: #196085;
+  text-decoration: none;
+}
+
+.srv-viewpage-breadcrumb a:hover,
+.srv-viewpage-back-link:hover {
+  text-decoration: underline;
+}
+
+.srv-viewpage-breadcrumb span {
+  flex: none;
+}
+
+.srv-viewpage-breadcrumb strong {
+  overflow: hidden;
+  color: #333333;
+  font-weight: 700;
+  text-overflow: ellipsis;
+}
+
+.srv-viewpage > .srv-viewtoolbar {
+  flex-shrink: 0;
+}
+
+.srv-viewpage-tabs {
+  display: flex;
+  flex: 0 0 28px;
+  box-sizing: border-box;
+  height: 28px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: #f5f5f5;
+  border-bottom: 1px solid #cbcbcb;
+}
+
+.srv-viewpage-tab {
+  flex: none;
+  box-sizing: border-box;
+  height: 100%;
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  border-top: 1px solid transparent;
+  border-right: 1px solid #cbcbcb;
+  border-radius: 0;
+  background: transparent;
+  color: rgba(0, 0, 0, 0.7);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.srv-viewpage-tab:hover {
+  background: #e6e6e6;
+}
+
+.srv-viewpage-tab[aria-selected='true'] {
+  border-top-color: #bebebe;
+  background: #ffffff;
+  color: #333333;
+}
+
+.srv-viewpage-tab[aria-selected='true']:hover {
+  background: #ffffff;
+}
+
+.srv-viewpage-tab:focus-visible {
+  outline: 1px solid #196085;
+  outline-offset: -2px;
+}
+
+.srv-viewpage-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: row;
+  min-height: 0;
+  background: #ffffff;
+}
+
+.srv-viewpage-stage {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 70vh;
+  padding: 0;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.srv-view-frame {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: #ffffff;
+}
+
+.srv-view-loading {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  box-sizing: border-box;
+  padding: 6px 10px;
+  border: 1px solid #d4d4d4;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #333333;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 16px;
+  pointer-events: none;
+}
+
+.srv-viewpage-panel {
+  flex: 0 0 320px;
+  box-sizing: border-box;
+  width: 320px;
+  padding: 12px;
+  overflow: auto;
+  border-left: 1px solid #d4d4d4;
+  background: #ffffff;
+}
+
+.srv-viewpage-panel-section + .srv-viewpage-panel-section {
+  margin-top: 16px;
+}
+
+.srv-viewpage-panel-heading {
+  margin: 0 0 8px;
+  color: #333333;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+.srv-viewpage-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 240px;
+  padding: 24px;
+  background: #ffffff;
+  color: var(--srv-ink, #333333);
+  font-family: var(--font-ui);
+  font-size: 12px;
+}
+
+.srv-viewpage-status-content {
+  max-width: 480px;
+  text-align: center;
+}
+
+.srv-viewpage-not-found,
+.srv-viewpage-load-error {
+  margin: 0 0 12px;
+}
+
+.srv-viewpage-retry {
+  box-sizing: border-box;
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid #d4d4d4;
+  border-radius: 2px;
+  background: #fafafa;
+  color: #333333;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 22px;
+  cursor: pointer;
+}
+
+.srv-viewpage-retry:hover {
+  background: #e6e6e6;
+}
+
+.srv-viewpage-retry:focus-visible {
+  outline: 1px solid #196085;
+  outline-offset: 1px;
+}
+
+/* Comments pane: label above the textarea, no overlap (the form styles lived in the workbook page sidebar only) */
+.srv-viewpage-panel .srv-comment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.srv-viewpage-panel .srv-comment-form label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.srv-viewpage-panel .srv-comment-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 64px;
+  resize: vertical;
+}
+
+.srv-viewpage-panel .srv-comment-form .srv-button {
+  align-self: flex-end;
+}
+
+/* Share dialog */
+.srv-share-row {
+  display: flex;
+  gap: 8px;
+  margin: 4px 0 16px;
+}
+
+.srv-share-row input,
+.srv-share-invite input,
+.srv-share-invite textarea {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  width: 100%;
+  padding: 6px 8px;
+}
+
+.srv-share-invite {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.srv-share-results {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 12px;
+}
+
+.srv-share-results li[data-status='sent'] {
+  color: #1f7a3a;
+}
+
+.srv-share-results li:not([data-status='sent']) {
+  color: #b3261e;
+}
+
+/* Custom views form: stacked fields, checkboxes on their own lines, Save below (the Shared label used to overlap Save) */
+.srv-viewpage-panel .srv-custom-view-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.srv-viewpage-panel .srv-custom-view-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.srv-viewpage-panel .srv-custom-view-form .srv-custom-view-check {
+  display: flex;
+  width: auto;
+  white-space: nowrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.srv-viewpage-panel .srv-custom-view-form .srv-button {
+  align-self: flex-end;
+}
+
+.srv-viewpage-panel .srv-custom-view-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+/* Full Screen: a presentation view, nothing but the view */
+.srv-viewpage-exit-fullscreen {
+  display: none;
+}
+
+body.srv-presentation .srv-shell {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+body.srv-presentation .srv-shell-brand,
+body.srv-presentation .srv-shell-tools,
+body.srv-presentation .srv-shell-nav,
+body.srv-presentation .srv-shell-nav-toggle,
+body.srv-presentation .srv-shell-scrim,
+body.srv-presentation .srv-viewtoolbar,
+body.srv-presentation .srv-viewpage-breadcrumb,
+body.srv-presentation .srv-viewpage-tabs,
+body.srv-presentation .srv-viewpage-panel {
+  display: none !important;
+}
+
+body.srv-presentation .srv-shell-body {
+  grid-column: 1;
+  grid-row: 1;
+  padding: 0;
+}
+
+body.srv-presentation .srv-viewpage {
+  height: 100vh;
+}
+
+body.srv-presentation .srv-viewpage-exit-fullscreen {
+  display: block;
+  position: fixed;
+  top: 10px;
+  right: 14px;
+  z-index: 60;
+  padding: 5px 12px;
+  border: 1px solid rgb(0 0 0 / 25%);
+  border-radius: 4px;
+  background: rgb(255 255 255 / 92%);
+  color: #1b2430;
+  font: 12px/1.2 system-ui, sans-serif;
+  cursor: pointer;
+  opacity: 0.35;
+}
+
+body.srv-presentation .srv-viewpage-exit-fullscreen:hover,
+body.srv-presentation .srv-viewpage-exit-fullscreen:focus-visible {
+  opacity: 1;
+}
+
+/* SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Prateek Bhargava */

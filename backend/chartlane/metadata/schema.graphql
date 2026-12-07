@@ -1,0 +1,139 @@
+enum SearchType {
+  DATASOURCE
+  TABLE
+  FIELD
+  CALC
+  SHEET
+  WORKBOOK
+  DASHBOARD
+}
+
+enum Direction {
+  UPSTREAM
+  DOWNSTREAM
+}
+
+type Workbook {
+  id: ID!
+  name: String!
+  project: String
+  owner: Owner
+  sheets: [Sheet!]!
+  dashboards: [Dashboard!]!
+  datasources: [Datasource!]!
+  upstreamTables: [Table!]!
+}
+
+type Owner {
+  luid: ID
+  username: String
+  name: String
+}
+
+# ChartLane's original string filter and Tableau's {luid, name, ...} object are both accepted
+scalar WorkbookFilter
+
+type Sheet {
+  id: ID!
+  name: String!
+  workbook: Workbook!
+  datasource: Datasource
+  fieldsUsed: [FieldUsage!]!
+}
+
+type FieldUsage {
+  name: String!
+  roles: [String!]!
+}
+
+type Dashboard {
+  id: ID!
+  name: String!
+  workbook: Workbook!
+  sheets: [Sheet!]!
+}
+
+type PublishedDatasource {
+  id: ID!
+  name: String!
+  project: String
+  certified: Boolean!
+  tables: [Table!]!
+  fields: [Field!]!
+}
+
+type Datasource {
+  id: ID!
+  name: String!
+  connectionType: String
+  tables: [Table!]!
+  fields: [Field!]!
+  calculatedFields: [CalculatedField!]!
+  workbook: Workbook
+}
+
+type Table {
+  id: ID!
+  name: String!
+  schema: String
+  datasource: Datasource
+  columns: [Column!]!
+  downstreamWorkbooks: [Workbook!]!
+}
+
+type Column {
+  id: ID!
+  name: String!
+  datatype: String
+  table: Table!
+}
+
+type Field {
+  id: ID!
+  name: String!
+  datatype: String
+  role: String
+  datasource: Datasource
+  isCalculated: Boolean!
+  formula: String
+  upstreamColumns: [Column!]!
+  downstreamSheets: [Sheet!]!
+}
+
+type CalculatedField {
+  id: ID!
+  name: String!
+  formula: String!
+  datatype: String
+  datasource: Datasource
+  references: [String!]!
+  upstreamFields: [Field!]!
+  downstreamSheets: [Sheet!]!
+}
+
+type LineageNode {
+  id: ID!
+  kind: String!
+  name: String!
+}
+
+type SearchResult {
+  type: String!
+  id: ID!
+  name: String!
+  parent: LineageNode
+  detail: String
+  usedBy: Int!
+}
+
+type Query {
+  workbooks(filter: WorkbookFilter, first: Int, after: String): [Workbook!]!
+  workbook(id: ID!): Workbook
+  datasources: [Datasource!]!
+  publishedDatasources: [PublishedDatasource!]!
+  tables(name: String): [Table!]!
+  fields(name: String): [Field!]!
+  calculatedFields: [CalculatedField!]!
+  lineage(id: ID!, direction: Direction!, depth: Int): [LineageNode!]!
+  search(q: String!, types: [SearchType!], limit: Int): [SearchResult!]!
+}

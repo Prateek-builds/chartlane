@@ -1,0 +1,502 @@
+.srv-datasource-page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 28px 42px;
+  color: var(--srv-ink, #1b2430);
+}
+
+.srv-datasource-page *,
+.srv-datasource-page *::before,
+.srv-datasource-page *::after {
+  box-sizing: border-box;
+}
+
+.srv-datasource-state {
+  display: flex;
+  min-height: 180px;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  border: 1px solid var(--srv-border, #d9dfe7);
+  border-radius: 8px;
+  background: var(--srv-surface, #ffffff);
+  color: var(--srv-muted, #637083);
+  text-align: center;
+}
+
+.srv-datasource-state-error {
+  flex-direction: column;
+  gap: 14px;
+  color: var(--srv-ink, #1b2430);
+}
+
+.srv-datasource-state-error p {
+  max-width: 560px;
+  margin: 0;
+}
+
+.srv-datasource-back-link {
+  color: var(--srv-accent, #2f6fed);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.srv-datasource-back-link:hover {
+  text-decoration: underline;
+}
+
+.srv-datasource-header {
+  padding: 22px 24px 18px;
+  border: 1px solid var(--srv-border, #d9dfe7);
+  border-radius: 8px;
+  background: var(--srv-surface, #ffffff);
+  box-shadow: 0 1px 2px rgb(27 36 48 / 4%);
+}
+
+.srv-datasource-header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.srv-datasource-heading {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.srv-datasource-icon {
+  display: inline-flex;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--srv-border, #d9dfe7);
+  border-radius: 8px;
+  background: var(--srv-panel, #f4f6f9);
+  color: var(--srv-accent, #2f6fed);
+}
+
+.srv-datasource-title-block {
+  min-width: 0;
+}
+
+.srv-datasource-type {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--srv-muted, #637083);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.srv-datasource-title {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--srv-ink, #1b2430);
+  font-size: 24px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.srv-datasource-project-path {
+  display: inline-block;
+  margin-top: 7px;
+  color: var(--srv-accent, #2f6fed);
+  text-decoration: none;
+}
+
+.srv-datasource-project-path:hover {
+  text-decoration: underline;
+}
+
+.srv-datasource-header-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 9px;
+}
+
+.srv-datasource-favorite {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--srv-border, #d9dfe7);
+  border-radius: 6px;
+  background: var(--srv-surface, #ffffff);
+  color: var(--srv-muted, #637083);
+  cursor: pointer;
+}
+
+.srv-datasource-favorite:hover:not(:disabled) {
+  border-color: var(--srv-accent, #2f6fed);
+  background: var(--srv-panel, #f4f6f9);
+  color: var(--srv-accent, #2f6fed);
+}
+
+.srv-datasource-favorite[aria-pressed='true'] {
+  border-color: #d7a72c;
+  color: #b78308;
+}
+
+.srv-datasource-favorite:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.srv-datasource-favorite svg {
+  display: block;
+}
+
+.srv-datasource-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid var(--srv-border, #d9dfe7);
+  color: var(--srv-muted, #637083);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.srv-datasource-meta-label {
+  color: var(--srv-ink, #1b2430);
+  font-weight: 600;
+}
+
+.srv-datasource-description {
+  margin: 16px 0 0;
+  padding: 14px 18px;
+  border: 1px solid var(--srv-border, #d9dfe7);
+  border-radius: 8px;
+  background: var(--srv-surface, #ffffff);
+  color: var(--srv-muted, #637083);
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.srv-datasource-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.srv-datasource-panel {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--srv-border, #d9dfe7);
+  border-radius: 8px;
+  background: var(--srv-surface, #ffffff);
+}
+
+.srv-datasource-panel h2 {
+  margin: 0;
+  color: var(--srv-ink, #1b2430);
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.srv-datasource-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.srv-datasource-is-certified {
+  border-color: #b8d8c5;
+}
+
+.srv-datasource-certified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border: 1px solid #b8d8c5;
+  border-radius: 999px;
+  background: #edf8f1;
+  color: var(--srv-success, #23744b);
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.srv-datasource-certification-note {
+  margin: 0 0 16px;
+  padding: 11px 13px;
+  border-left: 3px solid var(--srv-success, #23744b);
+  border-radius: 0 5px 5px 0;
+  background: var(--srv-panel, #f4f6f9);
+  color: var(--srv-ink, #1b2430);
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.srv-datasource-certify-form {
+  margin-bottom: 14px;
+}
+
+.srv-datasource-certify-form label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--srv-ink, #1b2430);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.srv-datasource-certify-form label span {
+  color: var(--srv-muted, #637083);
+  font-weight: 400;
+}
+
+.srv-datasource-certify-form input {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: 34px;
+  padding: 6px 9px;
+  border: 1px solid var(--srv-border, #d9dfe7);
+  border-radius: 5px;
+  background: var(--srv-surface, #ffffff);
+  color: var(--srv-ink, #1b2430);
+  font: inherit;
+}
+
+.srv-datasource-certify-form input::placeholder {
+  color: var(--srv-muted, #637083);
+}
+
+.srv-datasource-certify-form input:disabled {
+  background: var(--srv-panel, #f4f6f9);
+  cursor: wait;
+}
+
+.srv-datasource-certify-toggle {
+  min-height: 34px;
+}
+
+.srv-datasource-certify-toggle:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.srv-datasource-usage-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 7px 12px;
+  margin-bottom: 14px;
+}
+
+.srv-datasource-hidden-count {
+  color: var(--srv-muted, #637083);
+  font-size: 12px;
+}
+
+.srv-datasource-workbook-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.srv-datasource-workbook-list li {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 0;
+  border-top: 1px solid var(--srv-border, #d9dfe7);
+}
+
+.srv-datasource-workbook-list li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.srv-datasource-workbook-list a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--srv-accent, #2f6fed);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.srv-datasource-workbook-list a:hover {
+  text-decoration: underline;
+}
+
+.srv-datasource-workbook-project {
+  overflow: hidden;
+  color: var(--srv-muted, #637083);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.srv-datasource-usage-empty {
+  margin: 0;
+  color: var(--srv-muted, #637083);
+  line-height: 1.5;
+}
+
+.srv-datasource-page a:focus-visible,
+.srv-datasource-page button:focus-visible,
+.srv-datasource-page input:focus-visible {
+  outline: 2px solid var(--srv-accent, #2f6fed);
+  outline-offset: 2px;
+}
+
+.srv-datasource-page .srv-item-actions {
+  position: relative;
+}
+
+.srv-datasource-page .srv-item-actions-menu {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 5px);
+  right: 0;
+  width: 190px;
+  padding: 5px;
+  border: 1px solid var(--srv-border, #d9dfe7);
+  border-radius: 6px;
+  background: var(--srv-surface, #ffffff);
+  box-shadow: 0 8px 24px rgb(27 36 48 / 14%);
+}
+
+.srv-datasource-page .srv-item-actions-item {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--srv-ink, #1b2430);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+
+.srv-datasource-page .srv-item-actions-item:hover,
+.srv-datasource-page .srv-item-actions-item:focus-visible {
+  background: var(--srv-panel, #f4f6f9);
+}
+
+.srv-datasource-page .srv-item-actions-danger {
+  color: var(--srv-danger, #b42318);
+}
+
+@media (max-width: 760px) {
+  .srv-datasource-page {
+    padding: 18px 16px 32px;
+  }
+
+  .srv-datasource-header-top {
+    flex-direction: column;
+  }
+
+  .srv-datasource-header-actions {
+    align-self: flex-end;
+  }
+
+  .srv-datasource-panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .srv-datasource-header {
+    padding: 18px;
+  }
+
+  .srv-datasource-heading {
+    gap: 10px;
+  }
+
+  .srv-datasource-icon {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+  }
+
+  .srv-datasource-title {
+    font-size: 21px;
+  }
+
+  .srv-datasource-meta {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .srv-datasource-workbook-list li {
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .srv-datasource-workbook-project {
+    max-width: 100%;
+  }
+}
+
+.srv-datasource-extract-pending {
+  margin: 0 0 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--srv-border, #d9dfe7);
+  border-left: 3px solid var(--srv-accent, #2f6fed);
+  border-radius: 4px;
+  background: var(--srv-panel, #f4f6f9);
+  font-size: 13px;
+}
+
+/* Extract run table: fit the panel (Rows added and Seconds are the first to go) and never run past its box */
+.srv-datasource-extract-table.srv-jobs-table {
+  width: 100%;
+  min-width: 0;          /* the shared jobs table asks for 760 px: too wide for this panel */
+  table-layout: auto;
+}
+
+.srv-datasource-extract-table th,
+.srv-datasource-extract-table td {
+  padding: 7px 8px;
+  white-space: nowrap;
+}
+
+.srv-datasource-extract-error-cell {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 1280px) {
+  .srv-datasource-extract-table th:nth-child(5),
+  .srv-datasource-extract-table td:nth-child(5),
+  .srv-datasource-extract-table th:nth-child(6),
+  .srv-datasource-extract-table td:nth-child(6) {
+    display: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .srv-datasource-panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Prateek Bhargava */

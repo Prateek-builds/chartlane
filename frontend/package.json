@@ -1,0 +1,45 @@
+{
+  "name": "chartlane-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "author": "Prateek Bhargava <319783044+Prateek-builds@users.noreply.github.com>",
+  "homepage": "https://github.com/Prateek-builds/chartlane",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Prateek-builds/chartlane.git",
+    "directory": "frontend"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && vite build -c vite.embed.config.ts",
+    "build:embed": "vite build -c vite.embed.config.ts",
+    "test": "vitest run",
+    "mock": "node mock/server.mjs"
+  },
+  "dependencies": {
+    "@tanstack/react-virtual": "^3.14.26",
+    "d3-hierarchy": "^3.1.2",
+    "lucide-react": "^1.77.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vega": "^6.4.0",
+    "vega-embed": "^7.4.0",
+    "vega-lite": "^6.5.0",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "jsdom": "^31.0.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
+  }
+}

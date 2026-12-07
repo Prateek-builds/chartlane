@@ -1,0 +1,98 @@
+.srv-permissions-dialog {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--srv-ink, #1b2430);
+}
+
+.srv-permissions-dialog-main {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.srv-permissions-dialog-loading {
+  margin: 0;
+  padding: 12px 0;
+  color: var(--srv-muted, #667085);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.srv-permissions-dialog-error {
+  padding: 10px 12px;
+  border: 1px solid var(--srv-danger, #b42318);
+  border-radius: var(--srv-radius, 6px);
+  background: var(--srv-panel, #f4f6f9);
+  color: var(--srv-danger, #b42318);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.srv-permissions-dialog-locked-banner {
+  padding: 10px 12px;
+  border: 1px solid var(--srv-border, #d9dfe7);
+  border-left: 3px solid var(--srv-accent, #2f6fed);
+  border-radius: var(--srv-radius, 6px);
+  background: var(--srv-panel, #f4f6f9);
+  color: var(--srv-ink, #1b2430);
+  line-height: 1.45;
+}
+
+.srv-permissions-dialog-matrix {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.srv-permissions-dialog-picker {
+  width: 100%;
+  max-width: 32rem;
+}
+
+.srv-permissions-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.srv-permissions-dialog-save {
+  min-width: 96px;
+}
+
+.srv-permissions-dialog-effective {
+  padding-top: 16px;
+  border-top: 1px solid var(--srv-border, #d9dfe7);
+}
+
+.srv-permissions-dialog-effective:empty {
+  display: none;
+}
+
+.srv-permissions-dialog-project {
+  min-width: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--srv-border, #d9dfe7);
+}
+
+@media (max-width: 640px) {
+  .srv-permissions-dialog {
+    gap: 12px;
+  }
+
+  .srv-permissions-dialog-actions {
+    justify-content: stretch;
+  }
+
+  .srv-permissions-dialog-save {
+    width: 100%;
+  }
+}
+
+/* SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Prateek Bhargava */

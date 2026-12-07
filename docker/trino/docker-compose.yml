@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Prateek Bhargava
+# Local Trino 480 with the TPCH catalog (and a Postgres for dialect parity tests).
+#   docker compose -f docker/trino/docker-compose.yml up -d
+#   CHARTLANE_TEST_TRINO_URL=http://localhost:8080 CHARTLANE_TEST_POSTGRES_URL=postgresql://chartlane:chartlane@localhost:5433/chartlane \
+#     backend/.venv/bin/python -m pytest backend/tests/connectors -q
+services:
+  trino:
+    image: trinodb/trino:480
+    ports: ["8080:8080"]
+    volumes:
+      - ./etc/catalog:/etc/trino/catalog:ro
+    healthcheck:
+      test: ["CMD-SHELL", "trino --execute 'SELECT 1' || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  postgres:
+    image: postgres:16
+    environment: {POSTGRES_USER: chartlane, POSTGRES_PASSWORD: chartlane, POSTGRES_DB: chartlane}
+    ports: ["5433:5432"]

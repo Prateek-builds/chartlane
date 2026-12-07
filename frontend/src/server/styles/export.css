@@ -1,0 +1,97 @@
+.srv-export {
+  position: relative;
+  display: inline-flex;
+  color: var(--srv-ink, #1b2430);
+  font-size: 13px;
+}
+
+.srv-export-trigger {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--srv-border, #d9dfe7);
+  border-radius: 6px;
+  background: var(--srv-card, #ffffff);
+  color: var(--srv-ink, #1b2430);
+  font: inherit;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 120ms ease,
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.srv-export-trigger:hover,
+.srv-export-trigger[aria-expanded='true'] {
+  border-color: var(--srv-accent, #2f6fed);
+  background: var(--srv-panel, #f4f6f9);
+}
+
+.srv-export-trigger:focus-visible {
+  outline: 2px solid var(--srv-accent, #2f6fed);
+  outline-offset: 2px;
+}
+
+.srv-export-trigger-icon {
+  flex: 0 0 auto;
+  color: var(--srv-accent, #2f6fed);
+}
+
+.srv-export-chevron {
+  flex: 0 0 auto;
+  color: var(--srv-muted, #607086);
+  transition: transform 120ms ease;
+}
+
+.srv-export-chevron-open {
+  transform: rotate(180deg);
+}
+
+.srv-export-popover {
+  position: absolute;
+  z-index: 50;
+  top: calc(100% + 6px);
+  right: 0;
+  box-sizing: border-box;
+  min-width: 190px;
+  max-width: calc(100vw - 24px);
+  padding: 4px;
+  border: 1px solid var(--srv-border, #d9dfe7);
+  border-radius: 8px;
+  background: var(--srv-card, #ffffff);
+  box-shadow: 0 8px 24px rgb(27 36 48 / 16%);
+}
+
+.srv-export-option {
+  display: flex;
+  min-height: 32px;
+  box-sizing: border-box;
+  align-items: center;
+  padding: 7px 10px;
+  border-radius: 5px;
+  color: var(--srv-ink, #1b2430);
+  font: inherit;
+  line-height: 1.35;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.srv-export-option:hover {
+  background: var(--srv-panel, #f4f6f9);
+  color: var(--srv-accent, #2f6fed);
+}
+
+.srv-export-option:focus-visible {
+  outline: 2px solid var(--srv-accent, #2f6fed);
+  outline-offset: -2px;
+  background: var(--srv-panel, #f4f6f9);
+}
+
+/* SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Prateek Bhargava */

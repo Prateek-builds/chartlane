@@ -1,0 +1,56 @@
+{{- $fullname := include "chartlane.fullname" . -}}
+{{- $secretName := include "chartlane.secretName" . -}}
+ChartLane {{ .Chart.AppVersion }} is installed as release {{ .Release.Name }} in namespace {{ .Release.Namespace }}.
+
+Reach the UI
+------------
+{{- if .Values.ingress.enabled }}
+Ingress is enabled. After DNS and the Ingress controller are ready, open:
+  {{ if .Values.ingress.tls.enabled }}https{{ else }}http{{ end }}://{{ .Values.ingress.host }}/
+
+Inspect the Ingress and its address with:
+  kubectl -n {{ .Release.Namespace }} get ingress {{ $fullname }}
+{{- if .Values.ingress.tls.enabled }}
+TLS uses the cluster-managed Secret {{ .Values.ingress.tls.secretName }}; this chart does not create that Secret.
+{{- end }}
+{{- else }}
+Ingress is disabled. Use the port-forward command below to reach the web Service.
+{{- end }}
+
+For a direct local connection, run this in a separate terminal:
+  kubectl -n {{ .Release.Namespace }} port-forward service/{{ $fullname }}-web 8080:80
+Then open http://127.0.0.1:8080/. The web nginx service proxies /api to the API Service.
+
+First administrator
+-------------------
+The first administrator is initialized from CHARTLANE_ADMIN_USER and CHARTLANE_ADMIN_PASSWORD.
+{{- if .Values.secrets.existingSecret }}
+Both keys must be present in the existing Secret {{ $secretName }}.
+{{- else }}
+The configured username is {{ .Values.secrets.CHARTLANE_ADMIN_USER }} (admin by default). Set
+secrets.CHARTLANE_ADMIN_PASSWORD to a strong, non-empty value at install or upgrade time.
+The chart stores the credentials in Secret {{ $secretName }}.
+{{- end }}
+Helm does not print the password. If you need to retrieve the initial credentials from
+the cluster, protect the output and rotate the password after the first sign-in:
+  kubectl -n {{ .Release.Namespace }} get secret {{ $secretName }} -o jsonpath='{.data.CHARTLANE_ADMIN_USER}' | base64 -d; echo
+  kubectl -n {{ .Release.Namespace }} get secret {{ $secretName }} -o jsonpath='{.data.CHARTLANE_ADMIN_PASSWORD}' | base64 -d; echo
+
+Check rollout and readiness with kubectl
+----------------------------------------
+List the release pods and wait for the workload rollouts:
+  kubectl -n {{ .Release.Namespace }} get pods -l app.kubernetes.io/instance={{ .Release.Name }} -o wide
+  kubectl -n {{ .Release.Namespace }} rollout status deployment/{{ $fullname }}-api --timeout=5m
+  kubectl -n {{ .Release.Namespace }} rollout status deployment/{{ $fullname }}-worker --timeout=5m
+  kubectl -n {{ .Release.Namespace }} rollout status deployment/{{ $fullname }}-web --timeout=5m
+
+Wait specifically for an API pod to pass its readiness probe:
+  kubectl -n {{ .Release.Namespace }} wait --for=condition=Ready pod \
+    -l app.kubernetes.io/instance={{ .Release.Name }},app.kubernetes.io/component=api \
+    --timeout=5m
+
+The API readiness endpoint is /readyz; it checks the repository database and reports
+not ready while the pod is draining. To inspect its JSON response, run this in a
+separate terminal and then use the curl command:
+  kubectl -n {{ .Release.Namespace }} port-forward service/{{ $fullname }}-api 8000:8000
+  curl -fsS http://127.0.0.1:8000/readyz

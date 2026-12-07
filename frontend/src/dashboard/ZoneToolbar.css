@@ -1,0 +1,95 @@
+.dash-zone__toolbar2 {
+  visibility: hidden;
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 2px;
+  background: #ffffff;
+  border: 1px solid #c8c8c8;
+}
+
+.dash-zone__toolbar2 button,
+.dash-zone__grip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #333333;
+  cursor: pointer;
+}
+
+.dash-zone__grip {
+  cursor: grab;
+}
+
+.dash-zone__toolbar2 button:hover,
+.dash-zone__toolbar2 button.is-on {
+  background: #cfe3f3;
+}
+
+/* the menu is portalled to document.body; its position is set inline */
+.dash-zone__menu {
+  display: flex;
+  flex-direction: column;
+  min-width: 170px;
+  padding: 4px 0;
+  background: #ffffff;
+  border: 1px solid #c8c8c8;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.dash-zone__menu button {
+  width: auto;
+  height: auto;
+  justify-content: flex-start;
+  padding: 4px 12px 4px 24px;
+  font-size: 12px;
+  text-align: left;
+}
+
+.dash-zone__menu button[aria-checked='true']::before {
+  content: '✓';
+  position: absolute;
+  left: 8px;
+}
+
+.dash-zone__menu-label {
+  padding: 4px 12px;
+  font-size: 11px;
+  color: #666666;
+}
+
+/* The toolbar shows on hover or when the zone is selected (or its menu is open) */
+.dash-zone:hover > .dash-zone__toolbar2,
+.dash-zone--selected > .dash-zone__toolbar2,
+.dash-zone__toolbar2:focus-within {
+  visibility: visible;
+}
+
+.dash-zone__menu .dash-zone__submenu-item {
+  padding-left: 40px;
+}
+
+.dash-zone__menu button {
+  position: relative;
+  display: flex;
+  border: 0;
+  background: transparent;
+  color: #333333;
+  cursor: pointer;
+}
+
+.dash-zone__menu button:hover {
+  background: #cfe3f3;
+}
+
+/* SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Prateek Bhargava */

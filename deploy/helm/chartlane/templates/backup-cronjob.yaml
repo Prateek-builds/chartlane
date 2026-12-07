@@ -1,0 +1,60 @@
+{{- if .Values.backup.enabled }}
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ include "chartlane.fullname" . }}-backup
+  labels:
+    {{- include "chartlane.labels" . | nindent 4 }}
+    {{- include "chartlane.selectorLabels" (dict "ctx" . "component" "backup") | nindent 4 }}
+spec:
+  schedule: {{ .Values.backup.schedule | quote }}
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            {{- include "chartlane.selectorLabels" (dict "ctx" . "component" "backup") | nindent 12 }}
+        spec:
+          {{- with .Values.global.imagePullSecrets }}
+          imagePullSecrets:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          securityContext:
+            {{- include "chartlane.podSecurity" . | nindent 12 }}
+          restartPolicy: Never
+          containers:
+            - name: backup
+              image: {{ include "chartlane.image" (dict "ctx" . "img" .Values.api.image) | quote }}
+              imagePullPolicy: {{ .Values.image.pullPolicy }}
+              workingDir: /app/backend
+              command:
+                - python
+                - -m
+                - chartlane.ops.backup
+                - --out
+                - /backups
+                - --keep
+                - {{ .Values.backup.keep | quote }}
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: false
+                capabilities:
+                  drop:
+                    - ALL
+              envFrom:
+                - configMapRef:
+                    name: {{ include "chartlane.configName" . }}
+              env:
+                {{- include "chartlane.commonEnv" . | nindent 16 }}
+              resources:
+                {{- toYaml .Values.backup.resources | nindent 16 }}
+              volumeMounts:
+                - name: backups
+                  mountPath: /backups
+          volumes:
+            - name: backups
+              persistentVolumeClaim:
+                claimName: {{ default (printf "%s-backups" (include "chartlane.fullname" .)) .Values.backup.pvc.existingClaim }}
+{{- end }}

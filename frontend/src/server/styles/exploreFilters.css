@@ -1,0 +1,93 @@
+.srv-explore-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  color: #1b2430;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+}
+
+.srv-filter-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.srv-filter-chip {
+  appearance: none;
+  border: 1px solid #d9dfe7;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1b2430;
+  cursor: pointer;
+  font: inherit;
+  line-height: 1.25;
+  padding: 4px 10px;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.srv-filter-chip:hover {
+  border-color: #2f6fed;
+  background: #f4f6f9;
+}
+
+.srv-filter-chip-selected,
+.srv-filter-chip[aria-pressed="true"] {
+  border-color: #2f6fed;
+  background: #2f6fed;
+  color: #ffffff;
+}
+
+.srv-filter-chip-selected:hover,
+.srv-filter-chip[aria-pressed="true"]:hover {
+  border-color: #255bc4;
+  background: #255bc4;
+}
+
+.srv-filter-certified {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #1b2430;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.srv-filter-certified input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: #2f6fed;
+  cursor: pointer;
+}
+
+.srv-filter-clear {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: #2f6fed;
+  cursor: pointer;
+  font: inherit;
+  padding: 4px 6px;
+  white-space: nowrap;
+}
+
+.srv-filter-clear:hover {
+  background: #f4f6f9;
+  text-decoration: underline;
+}
+
+.srv-filter-chip:focus-visible,
+.srv-filter-certified input:focus-visible,
+.srv-filter-clear:focus-visible {
+  outline: 2px solid #2f6fed;
+  outline-offset: 2px;
+}
+
+/* SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Prateek Bhargava */

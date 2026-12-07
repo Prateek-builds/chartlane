@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use ChartLane in research, please cite it as below."
+title: "ChartLane"
+abstract: "A free, self-hosted analytics and dashboard platform with a Tableau workbook importer."
+type: software
+authors:
+  - family-names: "Bhargava"
+    given-names: "Prateek"
+version: "0.1.0"
+license: Apache-2.0
+repository-code: "https://github.com/Prateek-builds/chartlane"
+keywords:
+  - business intelligence
+  - analytics
+  - dashboards
+  - data visualization

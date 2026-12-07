@@ -1,0 +1,96 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<!-- Synthetic: relationships (object graph) and a blended worksheet. Both must show RED (D19: not in phase one). -->
+<workbook original-version='18.1' source-build='2023.1.0 (20231.23.0309.1544)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <datasources>
+    <datasource caption='Orders + Returns' inline='true' name='federated.5r1s2t' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='exasol.example.internal' name='exasol.8h8h8h'>
+            <connection class='exasol' port='8563' schema='SALES' server='exasol.example.internal' username='svc_chartlane_test' />
+          </named-connection>
+        </named-connections>
+        <relation connection='exasol.8h8h8h' name='ORDERS' table='[SALES].[ORDERS]' type='table' />
+        <relation connection='exasol.8h8h8h' name='RETURNS' table='[SALES].[RETURNS]' type='table' />
+        <metadata-records>
+          <metadata-record class='column'><remote-name>ORDER_ID</remote-name><local-name>[ORDER_ID]</local-name><parent-name>[ORDERS]</parent-name><ordinal>1</ordinal><local-type>integer</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>REGION</remote-name><local-name>[REGION]</local-name><parent-name>[ORDERS]</parent-name><ordinal>2</ordinal><local-type>string</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>AMOUNT</remote-name><local-name>[AMOUNT]</local-name><parent-name>[ORDERS]</parent-name><ordinal>3</ordinal><local-type>real</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>ORDER_ID</remote-name><local-name>[ORDER_ID (RETURNS)]</local-name><parent-name>[RETURNS]</parent-name><ordinal>4</ordinal><local-type>integer</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>REASON</remote-name><local-name>[REASON]</local-name><parent-name>[RETURNS]</parent-name><ordinal>5</ordinal><local-type>string</local-type></metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='integer' name='[ORDER_ID]' role='dimension' type='ordinal' />
+      <column datatype='string' name='[REGION]' role='dimension' type='nominal' />
+      <column datatype='real' name='[AMOUNT]' role='measure' type='quantitative' />
+      <column datatype='string' name='[REASON]' role='dimension' type='nominal' />
+      <object-graph>
+        <objects>
+          <object caption='ORDERS' id='ORDERS_1'><properties context=''><relation connection='exasol.8h8h8h' name='ORDERS' table='[SALES].[ORDERS]' type='table' /></properties></object>
+          <object caption='RETURNS' id='RETURNS_2'><properties context=''><relation connection='exasol.8h8h8h' name='RETURNS' table='[SALES].[RETURNS]' type='table' /></properties></object>
+        </objects>
+        <relationships>
+          <relationship>
+            <expression op='='><expression op='[ORDER_ID]' /><expression op='[ORDER_ID (RETURNS)]' /></expression>
+            <first-end-point object-id='ORDERS_1' />
+            <second-end-point object-id='RETURNS_2' />
+          </relationship>
+        </relationships>
+      </object-graph>
+    </datasource>
+    <datasource caption='Targets (CSV in Exasol)' inline='true' name='exasol.9j9j9j' version='18.1'>
+      <connection class='exasol' port='8563' schema='PLAN' server='exasol.example.internal' username='svc_chartlane_test'>
+        <relation name='TARGETS' table='[PLAN].[TARGETS]' type='table' />
+        <metadata-records>
+          <metadata-record class='column'><remote-name>REGION</remote-name><local-name>[REGION]</local-name><parent-name>[TARGETS]</parent-name><ordinal>1</ordinal><local-type>string</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>TARGET</remote-name><local-name>[TARGET]</local-name><parent-name>[TARGETS]</parent-name><ordinal>2</ordinal><local-type>real</local-type></metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='string' name='[REGION]' role='dimension' type='nominal' />
+      <column datatype='real' name='[TARGET]' role='measure' type='quantitative' />
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Amount by Region'>
+      <table>
+        <view>
+          <datasources><datasource caption='Orders + Returns' name='federated.5r1s2t' /></datasources>
+          <datasource-dependencies datasource='federated.5r1s2t'>
+            <column-instance column='[REGION]' derivation='None' name='[none:REGION:nk]' pivot='key' type='nominal' />
+            <column-instance column='[AMOUNT]' derivation='Sum' name='[sum:AMOUNT:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <panes><pane><view><breakdown value='auto' /></view><mark class='Bar' /></pane></panes>
+        <rows>[federated.5r1s2t].[none:REGION:nk]</rows>
+        <cols>[federated.5r1s2t].[sum:AMOUNT:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Amount vs Target (blend)'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Orders + Returns' name='federated.5r1s2t' />
+            <datasource caption='Targets (CSV in Exasol)' name='exasol.9j9j9j' />
+          </datasources>
+          <datasource-dependencies datasource='federated.5r1s2t'>
+            <column-instance column='[REGION]' derivation='None' name='[none:REGION:nk]' pivot='key' type='nominal' />
+            <column-instance column='[AMOUNT]' derivation='Sum' name='[sum:AMOUNT:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <datasource-dependencies datasource='exasol.9j9j9j'>
+            <column-instance column='[TARGET]' derivation='Sum' name='[sum:TARGET:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <panes><pane><view><breakdown value='auto' /></view><mark class='Bar' /></pane></panes>
+        <rows>[federated.5r1s2t].[none:REGION:nk]</rows>
+        <cols>([federated.5r1s2t].[sum:AMOUNT:qk] + [exasol.9j9j9j].[sum:TARGET:qk])</cols>
+      </table>
+    </worksheet>
+  </worksheets>
+  <windows source-height='30'>
+    <window class='worksheet' name='Amount by Region'><cards /></window>
+    <window class='worksheet' name='Amount vs Target (blend)'><cards /></window>
+  </windows>
+</workbook>

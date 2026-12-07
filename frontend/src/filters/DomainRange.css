@@ -1,0 +1,65 @@
+.fc-domain-range {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 12px;
+  line-height: 1.25;
+  color: #333;
+}
+
+.fc-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+}
+
+.fc-domain-range input[type='range'].fc-slider {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.fc-readout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.fc-readout-value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fc-reset {
+  align-self: flex-end;
+  padding: 1px 6px;
+  border: 1px solid #c8c8c8;
+  border-radius: 3px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.fc-reset:hover {
+  background: #f3f4f6;
+}
+
+.fc-reset:focus-visible {
+  outline: 2px solid #5b8def;
+  outline-offset: 1px;
+}
+
+/* SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Prateek Bhargava */

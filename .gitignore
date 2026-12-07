@@ -1,0 +1,36 @@
+# Secrets
+.env*
+*.pem
+*.key
+*credentials*
+id_rsa*
+
+# Dependencies and build output
+node_modules/
+.venv
+venv/
+dist/
+build/
+__pycache__/
+.cache/
+.DS_Store
+*.duckdb
+frontend/public/embed/
+
+# Code files whose names contain "credentials" are source, not secrets
+!backend/chartlane/**/*credentials*.py
+!backend/migrations/versions/*credentials*.py
+!frontend/src/**/*credentials*.ts
+!frontend/src/**/*Credentials*.tsx
+!frontend/src/**/*Credentials*.test.tsx
+!frontend/src/**/*credentials*
+!frontend/src/**/*Credentials*
+!backend/tests/**/*credentials*
+
+# Hyper API process logs
+hyperd*.log
+**/hyperd*.log
+
+# Tableau's public sample files, fetched by tools/fetch_real_samples.py (not redistributed here)
+demo/synthetic-tableau/real/*
+!demo/synthetic-tableau/real/README.md

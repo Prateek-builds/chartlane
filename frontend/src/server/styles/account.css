@@ -1,0 +1,62 @@
+.srv-account-page {
+  max-width: 560px;
+}
+
+.srv-account-title {
+  margin: 0 0 16px;
+  font-size: 22px;
+}
+
+.srv-account-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.srv-account-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.srv-account-field label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.srv-account-field input,
+.srv-account-field select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 7px 9px;
+}
+
+.srv-account-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.srv-shell-account {
+  display: block;
+  padding: 8px 14px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.srv-shell-account:hover {
+  background: var(--hover, #e6e6e6);
+}
+
+.srv-account-password {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--srv-border, #d9dfe7);
+}
+
+.srv-account-subtitle {
+  margin: 0;
+  font-size: 16px;
+}
+
+/* SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Prateek Bhargava */

@@ -1,0 +1,256 @@
+.tb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--control-height);
+  padding: 0 10px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-control);
+  background: var(--bg-card);
+  color: var(--text-strong);
+  font: inherit;
+  cursor: pointer;
+}
+
+.tb-btn:hover {
+  background: var(--hover);
+}
+
+.tb-btn:active {
+  background: var(--border-card);
+}
+
+.tb-btn:disabled {
+  color: var(--text-disabled);
+  cursor: default;
+  background: var(--bg-card);
+}
+
+.tb-btn-primary {
+  border-color: var(--link);
+  background: var(--link);
+  color: #ffffff;
+}
+
+.tb-btn-primary:hover {
+  background: #14506d;
+}
+
+.tb-btn-icon {
+  width: 28px;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+}
+
+.tb-btn-icon:hover {
+  border-color: var(--border-card);
+  background: var(--hover);
+}
+
+.tb-input {
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-control);
+  background: #ffffff;
+  color: var(--text-strong);
+  font: inherit;
+}
+
+.tb-input:focus {
+  outline: 1px solid var(--pill-discrete);
+  outline-offset: 0;
+}
+
+.tb-select {
+  height: 22px;
+  padding: 0 6px;
+  padding-right: 20px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-control);
+  background: #ffffff;
+  color: var(--text-strong);
+  font: inherit;
+}
+
+.tb-select:focus {
+  outline: 1px solid var(--pill-discrete);
+  outline-offset: 0;
+}
+
+.tb-check,
+.tb-radio {
+  appearance: none;
+  box-sizing: border-box;
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border-card);
+  border-radius: 0;
+  background: #ffffff;
+}
+
+.tb-radio {
+  border-radius: 50%;
+}
+
+.tb-check:checked,
+.tb-radio:checked {
+  background: var(--text-strong);
+  box-shadow: inset 0 0 0 3px #ffffff;
+}
+
+.tb-menu {
+  position: absolute;
+  z-index: 1000;
+  min-width: 160px;
+  padding: 2px 0;
+  background: #ffffff;
+  border: 1px solid var(--border-plot);
+  border-radius: 0;
+  box-shadow: var(--shadow-menu);
+  font-size: 12px;
+  color: var(--text-strong);
+}
+
+.tb-menu-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 28px 0 24px;
+  cursor: default;
+}
+
+.tb-menu-item:hover {
+  background: var(--select);
+}
+
+.tb-menu-item[aria-disabled='true'] {
+  color: var(--text-disabled);
+}
+
+.tb-menu-item .tb-check-mark {
+  position: absolute;
+  left: 6px;
+}
+
+.tb-menu-sep {
+  height: 1px;
+  margin: 3px 0;
+  background: var(--border-card);
+}
+
+.tb-dialog {
+  background: #ffffff;
+  border: 1px solid var(--border-plot);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-dialog);
+  font: 12px var(--font-ui);
+  color: var(--text-strong);
+}
+
+.tb-dialog-title {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  background: var(--bg-shelf);
+  border-bottom: 1px solid var(--border-card);
+  font-weight: 700;
+}
+
+.tb-dialog-body {
+  padding: 12px;
+}
+
+.tb-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border-card);
+  background: var(--bg-card);
+}
+
+.tb-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 0;
+  padding: 6px;
+}
+
+.tb-card-title {
+  font-size: 11px;
+  color: var(--text-body);
+  margin-bottom: 4px;
+}
+
+.tb-shelf {
+  display: flex;
+  align-items: center;
+  min-height: var(--shelf-height);
+  background: var(--bg-shelf);
+  border: 1px solid var(--border-card);
+  padding: 0 4px;
+  gap: 4px;
+}
+
+.tb-pill {
+  display: inline-flex;
+  align-items: center;
+  height: var(--pill-height);
+  padding: 0 10px;
+  border-radius: 10px;
+  color: var(--pill-text);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.tb-pill-discrete {
+  background: var(--pill-discrete);
+}
+
+.tb-pill-continuous {
+  background: var(--pill-continuous);
+}
+
+.tb-link {
+  color: var(--link);
+  text-decoration: none;
+}
+
+.tb-link:hover {
+  text-decoration: underline;
+}
+
+.tb-spinner {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: var(--text-strong);
+  border-right-color: var(--text-strong);
+  animation: tb-spin 0.9s linear infinite;
+}
+
+@keyframes tb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tb-spinner {
+    animation-duration: 3s;
+  }
+}
+
+.tb-error {
+  color: var(--danger);
+}
+
+/* SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Prateek Bhargava */

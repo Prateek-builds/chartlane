@@ -1,0 +1,344 @@
+/* Group administration table and member picker. */
+.srv-groups-page {
+  min-width: 0;
+}
+
+.srv-groups-table {
+  min-width: 640px;
+}
+
+.srv-groups-loading,
+.srv-groups-empty {
+  padding: 32px 16px;
+  color: var(--srv-muted);
+  text-align: center;
+  background: var(--srv-surface);
+}
+
+.srv-group-name-cell {
+  min-width: 220px;
+}
+
+.srv-group-name-display {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.srv-group-name {
+  min-width: 0;
+  color: var(--srv-ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.srv-group-rename-button {
+  flex: none;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.srv-group-rename-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.srv-group-rename-input,
+.srv-group-add-input,
+.srv-group-member-search-input {
+  box-sizing: border-box;
+  min-height: 34px;
+  padding: 7px 9px;
+  color: var(--srv-ink);
+  font: inherit;
+  background: var(--srv-surface);
+  border: 1px solid var(--srv-border);
+  border-radius: 4px;
+}
+
+.srv-group-rename-input {
+  flex: 1 1 180px;
+  min-width: 140px;
+  max-width: 320px;
+}
+
+.srv-group-rename-input:focus,
+.srv-group-add-input:focus,
+.srv-group-member-search-input:focus {
+  border-color: var(--srv-accent);
+  outline: 2px solid var(--srv-accent);
+  outline-offset: 1px;
+}
+
+.srv-group-rename-input:disabled,
+.srv-group-add-input:disabled,
+.srv-group-member-search-input:disabled {
+  color: var(--srv-muted);
+  cursor: not-allowed;
+  background: var(--srv-panel);
+}
+
+.srv-group-rename-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+}
+
+.srv-group-source {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  border: 1px solid var(--srv-border);
+  border-radius: 4px;
+}
+
+.srv-group-source-local {
+  color: var(--srv-accent);
+  background: var(--srv-panel);
+  border-color: var(--srv-accent);
+}
+
+.srv-group-source-ldap {
+  color: var(--srv-muted);
+  background: var(--srv-panel);
+  border-color: var(--srv-border);
+}
+
+.srv-group-member-count {
+  color: var(--srv-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.srv-group-actions-cell {
+  white-space: nowrap;
+}
+
+.srv-group-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.srv-group-actions .srv-btn {
+  white-space: nowrap;
+}
+
+.srv-group-delete {
+  color: var(--srv-danger);
+}
+
+.srv-group-delete:hover:not(:disabled) {
+  color: var(--srv-danger);
+  background: var(--srv-panel);
+}
+
+.srv-group-add-form {
+  display: grid;
+  gap: 7px;
+}
+
+.srv-group-add-form label,
+.srv-group-member-search label {
+  color: var(--srv-ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.srv-group-add-input {
+  width: 100%;
+}
+
+.srv-group-members {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.srv-group-member-note {
+  margin: 0;
+  padding: 10px 12px;
+  color: var(--srv-muted);
+  line-height: 1.5;
+  background: var(--srv-panel);
+  border: 1px solid var(--srv-border);
+  border-left: 3px solid var(--srv-accent);
+  border-radius: 4px;
+}
+
+.srv-group-members-status {
+  margin: 0;
+  color: var(--srv-muted);
+  line-height: 1.5;
+}
+
+.srv-group-member-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-height: 220px;
+  padding: 0;
+  margin: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.srv-group-member-chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: 34px;
+  padding: 4px 5px 4px 10px;
+  color: var(--srv-ink);
+  background: var(--srv-panel);
+  border: 1px solid var(--srv-border);
+  border-radius: 5px;
+}
+
+.srv-group-member-chip-text {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+}
+
+.srv-group-member-chip-name {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.srv-group-member-chip-username {
+  color: var(--srv-muted);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.srv-group-member-chip-remove {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  margin-left: 4px;
+  color: var(--srv-muted);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 3px;
+}
+
+.srv-group-member-chip-remove:hover:not(:disabled) {
+  color: var(--srv-danger);
+  background: var(--srv-surface);
+}
+
+.srv-group-member-chip-remove:focus-visible {
+  outline: 2px solid var(--srv-accent);
+  outline-offset: 1px;
+}
+
+.srv-group-member-chip-remove:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.srv-group-member-search {
+  display: grid;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.srv-group-member-search-input {
+  width: 100%;
+}
+
+.srv-group-member-search-help {
+  margin: 0;
+  color: var(--srv-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.srv-group-member-results {
+  max-height: 240px;
+  overflow-y: auto;
+  background: var(--srv-surface);
+  border: 1px solid var(--srv-border);
+  border-radius: 5px;
+}
+
+.srv-group-member-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--srv-border);
+}
+
+.srv-group-member-result:last-child {
+  border-bottom: 0;
+}
+
+.srv-group-member-result > div {
+  min-width: 0;
+}
+
+.srv-group-member-result-name {
+  color: var(--srv-ink);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.srv-group-member-result-meta {
+  margin-top: 2px;
+  color: var(--srv-muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.srv-group-member-result .srv-btn {
+  flex: none;
+}
+
+@media (max-width: 640px) {
+  .srv-group-name-display {
+    align-items: flex-start;
+  }
+
+  .srv-group-rename-form {
+    align-items: stretch;
+  }
+
+  .srv-group-rename-input {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .srv-group-member-chip-text {
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .srv-group-member-result {
+    align-items: flex-start;
+  }
+}
+
+/* SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Prateek Bhargava */

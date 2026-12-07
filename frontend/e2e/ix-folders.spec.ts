@@ -1,0 +1,33 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Prateek Bhargava
+import { test, expect } from '@playwright/test'
+test('ix-datapane-4: create a folder from two selected dimensions, rename, delete', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByTestId('field-Segment')).toBeVisible()
+  await page.getByTestId('field-Segment').click()
+  await page.keyboard.down('Meta')
+  await page.getByTestId('field-Region').click()
+  await page.keyboard.up('Meta')
+  await page.getByTestId('field-Region').click({ button: 'right' })
+  await page.getByTestId('dp-create-folder').click()
+  await page.keyboard.type('Geo')
+  await page.keyboard.press('Enter')
+  const folder = page.getByTestId('dp-folder-Geo')
+  await expect(folder).toBeVisible()
+  await expect(folder.getByTestId('field-Segment')).toBeVisible()
+  await expect(folder.getByTestId('field-Region')).toBeVisible()
+  await folder.getByRole('button', { name: /Geo/ }).click({ button: 'right' })
+  await page.getByTestId('dp-folder-rename').click()
+  await page.keyboard.type('Places')
+  await page.keyboard.press('Enter')
+  await expect(page.getByTestId('dp-folder-Places')).toBeVisible()
+  await page.getByTestId('dp-folder-Places').getByRole('button', { name: /Places/ }).click({ button: 'right' })
+  await page.getByTestId('dp-folder-delete').click()
+  await expect(page.getByTestId('dp-folder-Places')).toHaveCount(0)
+  await expect(page.getByTestId('field-Segment')).toBeVisible()
+  // view menu: sort by name, hide grouping
+  await page.getByTestId('dp-view-menu').click()
+  await page.getByTestId('dp-view-sort-name').click()
+  const names = await page.locator('.dp-section').first().locator('.dp-item-name').allTextContents()
+  expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' })))
+})

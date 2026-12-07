@@ -1,0 +1,35 @@
+#vg-tooltip-element,
+#vg-tooltip-element.vg-tooltip {
+  font-family: var(--font-chart);
+  font-size: 13px;
+  color: #1b1b1b;
+  background: #ffffff;
+  border: 1px solid var(--border-card);
+  border-radius: 1px;
+  box-shadow: 1px 2px 1px rgba(36,36,36,.22);
+  padding: 6px 8px;
+  max-width: 360px;
+}
+
+#vg-tooltip-element table tr td.key {
+  color: #555555;
+  font-size: 13px;
+}
+
+#vg-tooltip-element table tr td.value {
+  color: #1b1b1b;
+  font-weight: bold;
+  font-size: 13px;
+  max-width: 240px;
+}
+
+#vg-tooltip-element h2 {
+  font-family: var(--font-chart);
+  font-size: 13px;
+  font-weight: bold;
+  margin: 0 0 4px;
+  color: #1b1b1b;
+}
+
+/* SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Prateek Bhargava */

@@ -1,0 +1,243 @@
+.param-overlay,
+.param-control {
+  box-sizing: border-box;
+  color: #1b2430;
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+}
+
+.param-overlay *,
+.param-control * {
+  box-sizing: border-box;
+}
+
+.param-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(27 36 48 / 32%);
+}
+
+.param-dialog {
+  width: min(560px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+  background: #f4f6f9;
+  border: 1px solid #d9dfe7;
+  border-radius: 10px;
+  box-shadow: 0 18px 50px rgb(27 36 48 / 22%);
+}
+
+.param-dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid #d9dfe7;
+}
+
+.param-dialog__header h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.param-form {
+  display: grid;
+  gap: 13px;
+  padding: 16px;
+}
+
+.param-field {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.param-field > span,
+.param-allowed legend {
+  font-weight: 600;
+}
+
+.param-field--current:has(input[type='checkbox']) {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+
+.param-dialog input[type='text'],
+.param-dialog input[type='number'],
+.param-dialog input[type='date'],
+.param-dialog select,
+.param-control input[type='text'],
+.param-control input[type='number'],
+.param-control input[type='date'],
+.param-control select {
+  width: 100%;
+  min-width: 0;
+  padding: 6px 8px;
+  color: #1b2430;
+  font: inherit;
+  background: #fff;
+  border: 1px solid #d9dfe7;
+  border-radius: 5px;
+}
+
+.param-dialog input:focus-visible,
+.param-dialog select:focus-visible,
+.param-dialog button:focus-visible,
+.param-control input:focus-visible,
+.param-control select:focus-visible {
+  outline: 2px solid #2f6fed;
+  outline-offset: 1px;
+}
+
+.param-dialog input[type='checkbox'],
+.param-dialog input[type='radio'],
+.param-control input[type='checkbox'],
+.param-control input[type='range'] {
+  accent-color: #2f6fed;
+}
+
+.param-allowed {
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.param-allowed legend {
+  margin-bottom: 6px;
+}
+
+.param-choices {
+  display: flex;
+  gap: 14px;
+}
+
+.param-choice {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  cursor: pointer;
+}
+
+.param-choice:has(input:disabled) {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.param-list {
+  padding: 10px;
+  background: #fff;
+  border: 1px solid #d9dfe7;
+  border-radius: 6px;
+}
+
+.param-list table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.param-list th {
+  padding: 0 6px 6px;
+  color: #596575;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.param-list td {
+  padding: 3px;
+}
+
+.param-list td:last-child {
+  width: 30px;
+}
+
+.param-list__add {
+  margin-top: 8px;
+}
+
+.param-range {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.param-dialog__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.param-button,
+.param-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: #1b2430;
+  font: inherit;
+  cursor: pointer;
+  background: #fff;
+  border: 1px solid #d9dfe7;
+  border-radius: 5px;
+}
+
+.param-button {
+  min-height: 30px;
+  padding: 5px 12px;
+}
+
+.param-button--primary {
+  color: #fff;
+  background: #2f6fed;
+  border-color: #2f6fed;
+}
+
+.param-button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.param-icon-button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: transparent;
+  border-color: transparent;
+}
+
+.param-icon-button:hover {
+  background: #e8edf4;
+}
+
+.param-control {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.param-control__slider {
+  flex: 1 1 auto;
+  min-width: 70px;
+  margin: 0;
+}
+
+.param-control__number {
+  flex: 0 0 82px;
+}
+
+@media (max-width: 520px) {
+  .param-range {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Prateek Bhargava */

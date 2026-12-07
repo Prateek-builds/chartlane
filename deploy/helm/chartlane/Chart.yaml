@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Prateek Bhargava
+apiVersion: v2
+name: chartlane
+description: ChartLane web BI platform
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+kubeVersion: ">=1.27"
+home: https://github.com/Prateek-builds/chartlane
+sources:
+  - https://github.com/Prateek-builds/chartlane
+maintainers:
+  - name: Prateek Bhargava
+    email: 319783044+Prateek-builds@users.noreply.github.com
+annotations:
+  licenses: Apache-2.0

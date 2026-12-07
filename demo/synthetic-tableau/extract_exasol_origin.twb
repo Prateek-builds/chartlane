@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<!-- Synthetic: an Exasol data source whose data is an EXTRACT refreshed from the live connection (109 of the top 190 workbooks).
+     Both the origin (federated named connection) and the extract (hyper) are present; the extract refresh is incremental on [Order Date]. -->
+<workbook original-version='18.1' source-build='2023.1.0 (20231.23.0309.1544)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <datasources>
+    <datasource caption='Orders Extract' inline='true' name='federated.9o9o9o' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='exasol-prod.example.internal' name='exasol.5e5e5e'>
+            <connection class='exasol' one-time-sql='EXECUTE SCRIPT SECURITY.REGISTER_SESSION(&apos;[TableauServerUser]&apos;)' port='8563' schema='SALES' server='exasol-prod.example.internal' username='svc_chartlane_test' />
+          </named-connection>
+        </named-connections>
+        <relation connection='exasol.5e5e5e' name='ORDERS' table='[SALES].[ORDERS]' type='table' />
+        <metadata-records>
+          <metadata-record class='column'><remote-name>Region</remote-name><local-name>[Region]</local-name><parent-name>[ORDERS]</parent-name><ordinal>1</ordinal><local-type>string</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>Sales</remote-name><local-name>[Sales]</local-name><parent-name>[ORDERS]</parent-name><ordinal>2</ordinal><local-type>real</local-type></metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <extract count='-1' enabled='true' units='records'>
+        <connection class='hyper' dbname='Data/Extracts/orders.hyper' schema='Extract' tablename='Extract' />
+        <refresh increment-key='[Order Date]' incremental-updates='true'>
+          <refresh-event add-from-file-path='' increment-value='2024-12-31' refresh-type='increment' />
+        </refresh>
+      </extract>
+      <column datatype='string' name='[Region]' role='dimension' type='nominal' />
+      <column datatype='real' name='[Sales]' role='measure' type='quantitative' />
+      <column datatype='date' name='[Order Date]' role='dimension' type='ordinal' />
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Sales by Region'>
+      <table>
+        <view>
+          <datasources><datasource caption='Orders Extract' name='federated.9o9o9o' /></datasources>
+          <datasource-dependencies datasource='federated.9o9o9o'>
+            <column-instance column='[Region]' derivation='None' name='[none:Region:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Sales]' derivation='Sum' name='[sum:Sales:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <panes><pane><view><breakdown value='auto' /></view><mark class='Bar' /></pane></panes>
+        <rows>[federated.9o9o9o].[none:Region:nk]</rows>
+        <cols>[federated.9o9o9o].[sum:Sales:qk]</cols>
+      </table>
+    </worksheet>
+  </worksheets>
+  <windows source-height='30'><window class='worksheet' name='Sales by Region'><cards /></window></windows>
+</workbook>

@@ -1,0 +1,104 @@
+.srv-dsd-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.srv-dsd-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.srv-dsd-field label,
+.srv-dsd-fieldset legend {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.srv-dsd-field input,
+.srv-dsd-field select,
+.srv-dsd-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 6px 8px;
+}
+
+.srv-dsd-field textarea {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+
+.srv-dsd-fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.srv-dsd-radio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.srv-dsd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.srv-dsd-table th,
+.srv-dsd-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--srv-border, #d9dfe7);
+  text-align: left;
+}
+
+.srv-dsd-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.srv-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.srv-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 12px;
+  background: var(--srv-panel, #eef3f8);
+  color: var(--srv-ink, #1b2430);
+  font-size: 12px;
+}
+
+.srv-tag button {
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  color: var(--srv-muted, #5b6573);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.srv-tag-list-inline {
+  margin-top: 6px;
+}
+
+/* SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Prateek Bhargava */

@@ -1,0 +1,92 @@
+.srv-status-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.srv-status-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.srv-status-card {
+  padding: 14px 18px;
+  border: 1px solid var(--srv-border, #d9dfe7);
+  border-radius: 8px;
+  background: var(--srv-surface, #ffffff);
+}
+
+.srv-status-card h2 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.srv-status-badges,
+.srv-status-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+
+.srv-status-badge {
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.srv-status-badge-ok {
+  background: #e6f4ea;
+  color: #1e6b3a;
+}
+
+.srv-status-badge-warn {
+  background: #fdecea;
+  color: #b3261e;
+}
+
+.srv-status-stat {
+  display: flex;
+  flex-direction: column;
+  min-width: 96px;
+}
+
+.srv-status-stat-label {
+  color: var(--srv-muted, #5b6573);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.srv-status-stat-value {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.srv-status-table {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.srv-status-table caption {
+  margin-bottom: 4px;
+  text-align: left;
+  font-weight: 600;
+}
+
+.srv-status-table th,
+.srv-status-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--srv-border, #d9dfe7);
+  text-align: left;
+  vertical-align: top;
+}
+
+/* SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Prateek Bhargava */

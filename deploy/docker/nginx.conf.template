@@ -1,0 +1,73 @@
+client_body_temp_path /tmp/nginx_client_temp;
+proxy_temp_path /tmp/nginx_proxy_temp;
+fastcgi_temp_path /tmp/nginx_fastcgi_temp;
+uwsgi_temp_path /tmp/nginx_uwsgi_temp;
+scgi_temp_path /tmp/nginx_scgi_temp;
+
+gzip on;
+gzip_vary on;
+gzip_proxied any;
+gzip_comp_level 6;
+gzip_min_length 256;
+gzip_types
+    application/javascript
+    application/json
+    image/svg+xml
+    text/css
+    text/javascript;
+
+server {
+    listen 8080;
+    server_name _;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    client_max_body_size 200m;
+    server_tokens off;
+
+    location = /healthz {
+        access_log off;
+        default_type text/plain;
+        return 200 "ok";
+    }
+
+    # Old Tableau links on this host name (M14 redirects): /views/..., /t/<site>/views/..., /authoring/... are resolved by the
+    # migration router, which answers 302 to the ChartLane page (404 when the workbook has not been migrated).
+    location ~ ^/(views|t|authoring)/ {
+        proxy_pass http://${CHARTLANE_API_HOST}:8000/api/migrate/go$request_uri;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location /api/ {
+        proxy_pass http://${CHARTLANE_API_HOST}:8000;
+        proxy_http_version 1.1;
+
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-Port $server_port;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        proxy_read_timeout 120s;
+    }
+
+    location /assets/ {
+        try_files $uri =404;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+    }
+
+    location = /index.html {
+        add_header Cache-Control "no-cache, no-store, must-revalidate" always;
+        add_header Content-Security-Policy "frame-ancestors 'self' ${CHARTLANE_EMBED_ANCESTORS}" always;
+    }
+
+    location / {
+        try_files $uri $uri/ /index.html;
+        add_header Content-Security-Policy "frame-ancestors 'self' ${CHARTLANE_EMBED_ANCESTORS}" always;
+    }
+}

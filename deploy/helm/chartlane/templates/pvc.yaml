@@ -1,0 +1,39 @@
+{{- $renderExtracts := and (eq .Values.extracts.storage "pvc") (not .Values.extracts.pvc.existingClaim) -}}
+{{- $renderBackups := and .Values.backup.enabled (not .Values.backup.pvc.existingClaim) -}}
+{{- if $renderExtracts }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ printf "%s-extracts" (include "chartlane.fullname" .) }}
+  labels:
+    {{- include "chartlane.labels" . | nindent 4 }}
+spec:
+  accessModes:
+    - {{ .Values.extracts.pvc.accessMode }}
+{{- if .Values.extracts.pvc.storageClassName }}
+  storageClassName: {{ .Values.extracts.pvc.storageClassName | quote }}
+{{- end }}
+  resources:
+    requests:
+      storage: {{ .Values.extracts.pvc.size }}
+{{- end }}
+{{- if $renderBackups }}
+{{- if $renderExtracts }}
+---
+{{- end }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ printf "%s-backups" (include "chartlane.fullname" .) }}
+  labels:
+    {{- include "chartlane.labels" . | nindent 4 }}
+spec:
+  accessModes:
+    - ReadWriteOnce
+{{- if .Values.backup.pvc.storageClassName }}
+  storageClassName: {{ .Values.backup.pvc.storageClassName | quote }}
+{{- end }}
+  resources:
+    requests:
+      storage: {{ .Values.backup.pvc.size }}
+{{- end }}

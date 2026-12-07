@@ -1,0 +1,61 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Prateek Bhargava
+"""Formula syntax: comments, case-insensitivity, literals, quoting, field and parameter references, calc-in-calc,
+and the errors Tableau reports for malformed formulas."""
+import datetime as dt
+
+from .case import E, R, V
+
+N = [10, 20, 30, 40, 5, 15, 0, -5, 7, 7, 7, 100]
+
+CASES = [
+    R("syntax.comment.line", "1 + // add one\n 1", 2),
+    R("syntax.comment.block", "1 /* one */ + /* two */ 1", 2),
+    R("syntax.comment.inside_string_kept", "'//not a comment'", "//not a comment"),
+    R("syntax.comment.block_inside_string_kept", "'a /* b */ c'", "a /* b */ c"),
+    R("syntax.whitespace.newlines", "IF\n  [N] > 10\nTHEN\n 'a'\nELSE\n 'b'\nEND", ["b", "a", "a", "a", "b", "a", "b", "b", "b", "b", "b", "a"]),
+    R("syntax.case.keywords", "if 1 = 1 then 'y' else 'n' end", "y"),
+    R("syntax.case.function_names", "upper(Left('abc', 2))", "AB"),
+    R("syntax.case.mixed_case_function", "Round(2.5)", 3),
+    R("syntax.case.field_names", "[n] + 1", [n + 1 for n in N]),
+    R("syntax.literal.null_lowercase", "null", None),
+    R("syntax.literal.true_lowercase", "true", True, "boolean"),
+    R("syntax.literal.leading_dot", ".5 + 1", 1.5, "real"),
+    R("syntax.literal.trailing_dot", "5. + 1", 6.0, confirm=True),
+    R("syntax.literal.exponent", "1e3", 1000.0, confirm=True),
+    R("syntax.literal.negative", "-3 + 5", 2),
+    R("syntax.string.double_quotes", '"abc"', "abc", "string"),
+    R("syntax.string.double_in_single", "'say \"hi\"'", 'say "hi"'),
+    R("syntax.string.single_in_double", "\"it's\"", "it's"),
+    R("syntax.string.backslash_quote", "'it\\'s'", "it's", confirm=True),
+    R("syntax.string.doubled_quote", "'it''s'", "it's", confirm=True),
+    R("syntax.string.unicode", "'café ☃'", "café ☃"),
+    R("syntax.string.backslash_kept_for_regex", "LEN('a\\d')", 3, confirm=True),
+    R("syntax.date_literal.in_expression", "DATEADD('day', 1, #2004-02-28#)", dt.date(2004, 2, 29)),
+    R("syntax.field.with_brackets_in_calc", "[N] * [N]", [n * n for n in N]),
+    R("syntax.field.qualified_by_source", "[ref_facts].[N] + 1", [n + 1 for n in N], confirm=True),
+    R("syntax.parameter.qualified", "[N] > [Parameters].[Threshold]", [n > 8 for n in N], params={"Threshold": ("integer", 8)}),
+    R("syntax.parameter.bare", "[N] > [Threshold]", [n > 8 for n in N], params={"Threshold": ("integer", 8)}),
+    R("syntax.parameter.string", "[Grp] = [Parameters].[Pick]", [g == "B" for g in "AAAABBBBCCCC"], params={"Pick": ("string", "B")}),
+    R("syntax.parameter.real", "[N] * [Parameters].[Rate]", [n * 1.5 for n in N], params={"Rate": ("real", 1.5)}),
+    R("syntax.parameter.date", "DATEADD('day', 1, [Parameters].[Start])", dt.date(2004, 2, 29), params={"Start": ("date", dt.date(2004, 2, 28))}),
+    R("syntax.parameter.boolean", "IF [Parameters].[Flag] THEN 'on' ELSE 'off' END", "on", params={"Flag": ("boolean", True)}),
+    R("syntax.parameter.in_calc_threshold", "IF [N] >= [Parameters].[Top] THEN 'top' ELSE 'rest' END",
+      ["top" if n >= 30 else "rest" for n in N], params={"Top": ("integer", 30)}),
+    R("syntax.calc_in_calc.one_level", "[Double] + 1", [n * 2 + 1 for n in N], helpers={"Double": "[N] * 2"}),
+    R("syntax.calc_in_calc.two_levels", "[Triple]", [n * 6 for n in N], helpers={"Double": "[N] * 2", "Triple": "[Double] * 3"}),
+    V("syntax.calc_in_calc.aggregate", "[Total N] / 2", 118.0, helpers={"Total N": "SUM([N])"}),
+    R("syntax.operator.chain_comparison_and", "[N] > 5 AND [N] < 30", [5 < n < 30 for n in N]),
+    R("syntax.operator.nested_parens", "((1 + 2) * (3 + 4)) / 7", 3.0),
+    E("syntax.err.unknown_field", "[Nope] + 1", "Nope"),
+    E("syntax.err.unbalanced_paren", "(1 + 2"),
+    E("syntax.err.extra_paren", "1 + 2)"),
+    E("syntax.err.empty", ""),
+    E("syntax.err.trailing_operator", "1 +"),
+    E("syntax.err.unterminated_string", "'abc"),
+    E("syntax.err.unterminated_comment", "1 /* never closed"),
+    E("syntax.err.calc_cycle", "[B1] + 1", helpers={"B1": "[B2] + 1", "B2": "[B1] + 1"}),
+    E("syntax.err.unknown_parameter", "[Parameters].[Nope]", "Nope"),
+    E("syntax.err.wrong_arity_left", "LEFT('abc')"),
+    E("syntax.err.wrong_arity_too_many", "UPPER('a', 'b')"),
+]

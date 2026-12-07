@@ -1,0 +1,316 @@
+.srv-sso-page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 860px;
+  min-width: 0;
+  color: var(--srv-ink);
+}
+
+.srv-sso-title {
+  margin: 0;
+  color: var(--srv-ink);
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.srv-sso-intro {
+  margin: 6px 0 20px;
+  color: var(--srv-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.srv-sso-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.srv-sso-loading,
+.srv-sso-forbidden {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 860px;
+  padding: 24px 20px;
+  border: 1px solid var(--srv-border);
+  border-radius: 8px;
+  background: var(--srv-surface);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.srv-sso-loading {
+  color: var(--srv-muted);
+}
+
+.srv-sso-forbidden {
+  border-left: 4px solid var(--srv-danger);
+  color: var(--srv-ink);
+  font-weight: 600;
+  text-align: center;
+}
+
+.srv-sso-error,
+.srv-saml-error {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--srv-danger);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.srv-saml-card,
+.srv-sso-card {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--srv-border);
+  border-top: 3px solid var(--srv-bar);
+  border-radius: 8px;
+  background: var(--srv-surface);
+  color: var(--srv-ink);
+}
+
+.srv-saml-title,
+.srv-sso-card-title {
+  margin: 0;
+  color: var(--srv-ink);
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.srv-saml-title {
+  margin-bottom: 16px;
+}
+
+.srv-sso-card-header {
+  margin: 0 0 16px;
+}
+
+.srv-saml-form,
+.srv-sso-form,
+.srv-sso-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+  min-width: 0;
+}
+
+.srv-sso-fields {
+  grid-column: 1 / -1;
+}
+
+.srv-saml-field,
+.srv-sso-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--srv-ink);
+  font-size: 13px;
+}
+
+.srv-saml-field > label,
+.srv-sso-field > label {
+  color: var(--srv-muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.srv-saml-field input:not([type='checkbox']),
+.srv-saml-field select,
+.srv-saml-field textarea,
+.srv-sso-field input:not([type='checkbox']),
+.srv-sso-field select,
+.srv-sso-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  margin: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--srv-border);
+  border-radius: 6px;
+  background: var(--srv-surface);
+  color: var(--srv-ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.srv-saml-field input:not([type='checkbox']):hover:not(:disabled),
+.srv-saml-field select:hover:not(:disabled),
+.srv-saml-field textarea:hover:not(:disabled),
+.srv-sso-field input:not([type='checkbox']):hover:not(:disabled),
+.srv-sso-field select:hover:not(:disabled),
+.srv-sso-field textarea:hover:not(:disabled) {
+  border-color: var(--srv-muted);
+}
+
+.srv-saml-field input:not([type='checkbox']):focus-visible,
+.srv-saml-field select:focus-visible,
+.srv-saml-field textarea:focus-visible,
+.srv-sso-field input:not([type='checkbox']):focus-visible,
+.srv-sso-field select:focus-visible,
+.srv-sso-field textarea:focus-visible {
+  border-color: var(--srv-accent);
+  outline: 2px solid var(--srv-accent);
+  outline-offset: 1px;
+}
+
+.srv-saml-field input:disabled,
+.srv-saml-field select:disabled,
+.srv-saml-field textarea:disabled,
+.srv-sso-field input:disabled,
+.srv-sso-field select:disabled,
+.srv-sso-field textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.srv-saml-field textarea,
+.srv-sso-field textarea {
+  min-height: 120px;
+  resize: vertical;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.srv-saml-form > .srv-saml-field:has(> textarea),
+.srv-saml-form > .srv-saml-field:has(> input[type='file']) {
+  grid-column: 1 / -1;
+}
+
+.srv-saml-checkbox-field,
+.srv-sso-enabled {
+  display: flex;
+  grid-column: 1 / -1;
+  min-width: 0;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.srv-saml-checkbox-field input[type='checkbox'],
+.srv-sso-enabled input[type='checkbox'] {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--srv-accent);
+  cursor: pointer;
+}
+
+.srv-saml-checkbox-field input[type='checkbox']:focus-visible,
+.srv-sso-enabled input[type='checkbox']:focus-visible {
+  outline: 2px solid var(--srv-accent);
+  outline-offset: 2px;
+}
+
+.srv-saml-checkbox-field > label,
+.srv-sso-checkbox-label {
+  margin: 0;
+  color: var(--srv-ink);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.srv-saml-sp,
+.srv-saml-idp-summary,
+.srv-sso-issuer {
+  box-sizing: border-box;
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--srv-border);
+  border-radius: 6px;
+  background: var(--srv-panel);
+  color: var(--srv-ink);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.srv-saml-sp,
+.srv-saml-idp-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.srv-saml-sp legend {
+  padding: 0 4px;
+  color: var(--srv-ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.srv-saml-sp input[readonly],
+.srv-saml-idp-summary input[readonly],
+.srv-sso-field input[readonly],
+.srv-sso-issuer input[readonly] {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12px;
+}
+
+.srv-saml-sp-metadata-link {
+  grid-column: 1 / -1;
+  justify-self: start;
+  color: var(--srv-accent);
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.srv-saml-sp-metadata-link:hover {
+  text-decoration: underline;
+}
+
+.srv-saml-sp-metadata-link:focus-visible {
+  outline: 2px solid var(--srv-accent);
+  outline-offset: 2px;
+}
+
+.srv-sso-issuer {
+  overflow-wrap: anywhere;
+}
+
+.srv-saml-actions,
+.srv-sso-actions {
+  display: flex;
+  grid-column: 1 / -1;
+  min-width: 0;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.srv-saml-actions .srv-btn-primary,
+.srv-sso-actions .srv-btn-primary {
+  margin-left: auto;
+}
+
+@media (max-width: 720px) {
+  .srv-saml-form,
+  .srv-sso-form,
+  .srv-sso-fields,
+  .srv-saml-sp,
+  .srv-saml-idp-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Prateek Bhargava */

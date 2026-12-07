@@ -1,0 +1,189 @@
+.shelf, .marks-slot {
+  box-sizing: border-box;
+  max-width: 100%;
+  font-family: var(--font-ui, Arial, "Helvetica Neue", Helvetica, sans-serif);
+  font-size: 12px;
+  color: var(--text-body, #4b4848);
+  background: var(--bg-shelf, #f5f5f5);
+  border: 1px solid var(--border-card, #d4d4d4);
+  border-radius: 0;
+  transition: border-color 100ms ease, background-color 100ms ease;
+}
+
+.shelf {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 28px;
+  padding: 0 4px;
+  border-radius: 0;
+}
+
+.shelf-label {
+  flex: none;
+  min-width: 70px;
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--text-body, #4b4848);
+}
+
+.shelf-pills {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-width: 28px;
+  min-height: 20px;
+  margin: 3px 0;
+}
+
+.shelf.vertical {
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  padding: 4px;
+}
+
+.shelf.vertical .shelf-label {
+  min-width: 0;
+}
+
+.shelf.vertical .shelf-pills {
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+}
+
+.shelf-pill {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.shelf.vertical .shelf-pill {
+  width: 100%;
+}
+
+.shelf-pill .pill {
+  max-width: 100%;
+  margin: 0;
+  font: inherit;
+  border: 0;
+  border-radius: 10px;
+}
+
+.shelf-pill[data-discrete="true"] .pill {
+  margin: 0;
+}
+
+.shelf-pill[data-discrete="false"] .pill {
+  margin: 0;
+}
+
+.rows-shelf .shelf {
+  padding: 0 4px;
+}
+
+.rows-shelf .shelf-label {
+  min-width: 0;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.rows-shelf .shelf-pill .pill {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shelf.drag-over, .marks-slot.drag-over {
+  outline: 2px solid var(--pill-discrete, #4996b2);
+  outline-offset: -2px;
+  background: var(--bg-shelf, #f5f5f5);
+}
+
+.marks-slot {
+  width: 76px;
+  padding: 4px;
+  text-align: center;
+  background: var(--bg-marks-slot, #faf8f7);
+  border-radius: 0;
+}
+
+.marks-slot-tile {
+  display: flex;
+  aspect-ratio: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.marks-slot-icon {
+  display: inline-flex;
+  color: var(--text-muted, #666666);
+  line-height: 0;
+}
+
+.marks-slot-label {
+  overflow: hidden;
+  max-width: 100%;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.marks-slot-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.marks-slot-pills:empty {
+  margin-top: 0;
+}
+
+.marks-slot-pills .pill {
+  overflow: hidden;
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+
+/* Date and hierarchy drill buttons appear on hover like Tableau's +/- */
+.shelf-pill .pill-drill {
+  opacity: 0;
+  width: 14px;
+  height: 14px;
+  margin-left: 2px;
+  padding: 0;
+  line-height: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #4e79a7;
+  background: #ffffff;
+  border: 1px solid #b6c4d6;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: opacity 0.1s;
+}
+.shelf-pill:hover .pill-drill,
+.shelf-pill .pill-drill:focus-visible {
+  opacity: 1;
+}
+.shelf-pill .pill-drill:hover {
+  background: #e8eef6;
+}
+
+/* Date and hierarchy drill buttons sit inside the pill, at its left (Tableau). */
+.shelf-pill { display: flex; align-items: center; }
+.shelf-pill .pill-drill { order: -1; margin: 0 2px 0 0; }
+
+/* SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Prateek Bhargava */

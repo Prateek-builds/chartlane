@@ -1,0 +1,166 @@
+# A tag attached to a workbook or published datasource.
+type Tag {
+  name: String!
+}
+
+# A sheet or dashboard view exposed through the Tableau-shaped metadata API.
+type View {
+  id: ID!
+  luid: ID
+  name: String!
+  path: String
+  workbook: Workbook
+}
+
+# Additional project, ownership, lineage, and view metadata for workbooks.
+extend type Workbook {
+  luid: ID
+  projectName: String
+  projectLuid: ID
+  createdAt: String
+  updatedAt: String
+  tags: [Tag!]!
+  views: [View!]!
+  upstreamDatasources: [PublishedDatasource!]!
+  embeddedDatasources: [Datasource!]!
+}
+
+# Additional project, extract, certification, and lineage metadata for published datasources.
+extend type PublishedDatasource {
+  luid: ID
+  projectName: String
+  projectLuid: ID
+  owner: Owner
+  hasExtracts: Boolean!
+  extractLastRefreshTime: String
+  isCertified: Boolean!
+  createdAt: String
+  updatedAt: String
+  tags: [Tag!]!
+  upstreamTables: [Table!]!
+  downstreamWorkbooks: [Workbook!]!
+}
+
+# Extract and source-table metadata for embedded datasources.
+extend type Datasource {
+  hasExtracts: Boolean!
+  upstreamTables: [Table!]!
+}
+
+# Database-qualified naming and connection metadata for tables.
+extend type Table {
+  fullName: String
+  connectionType: String
+  luid: ID
+}
+
+# Pagination information shared by all metadata connections.
+type PageInfo {
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+  startCursor: String
+  endCursor: String
+}
+
+# Filters available when querying published datasources.
+input PublishedDatasourceFilter {
+  name: String
+  nameWithin: [String!]
+  luid: String
+  projectName: String
+}
+
+# Filters available when querying database tables.
+input DatabaseTableFilter {
+  name: String
+  schema: String
+  fullName: String
+  connectionType: String
+}
+
+# Filters available when querying datasource fields.
+input FieldFilter {
+  name: String
+  nameWithin: [String!]
+  isCalculated: Boolean
+}
+
+# A workbook and its opaque pagination cursor.
+type WorkbookEdge {
+  cursor: String!
+  node: Workbook!
+}
+
+# A paginated collection of workbooks.
+type WorkbookConnection {
+  nodes: [Workbook!]!
+  edges: [WorkbookEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+# A published datasource and its opaque pagination cursor.
+type PublishedDatasourceEdge {
+  cursor: String!
+  node: PublishedDatasource!
+}
+
+# A paginated collection of published datasources.
+type PublishedDatasourceConnection {
+  nodes: [PublishedDatasource!]!
+  edges: [PublishedDatasourceEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+# A database table and its opaque pagination cursor.
+type DatabaseTableEdge {
+  cursor: String!
+  node: Table!
+}
+
+# A paginated collection of database tables.
+type DatabaseTableConnection {
+  nodes: [Table!]!
+  edges: [DatabaseTableEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+# A field and its opaque pagination cursor.
+type FieldEdge {
+  cursor: String!
+  node: Field!
+}
+
+# A paginated collection of datasource fields.
+type FieldConnection {
+  nodes: [Field!]!
+  edges: [FieldEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+# Cursor-based metadata queries matching the Tableau-shaped API.
+extend type Query {
+  workbooksConnection(
+    first: Int
+    after: String
+    filter: WorkbookFilter
+  ): WorkbookConnection!
+  publishedDatasourcesConnection(
+    first: Int
+    after: String
+    filter: PublishedDatasourceFilter
+  ): PublishedDatasourceConnection!
+  databaseTablesConnection(
+    first: Int
+    after: String
+    filter: DatabaseTableFilter
+  ): DatabaseTableConnection!
+  fieldsConnection(
+    first: Int
+    after: String
+    filter: FieldFilter
+  ): FieldConnection!
+}

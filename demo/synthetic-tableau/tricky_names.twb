@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<!-- Synthetic: unicode and escaped names, hidden fields, a calc dependency cycle, a dashboard inside a dashboard. -->
+<workbook original-version='18.1' source-build='2023.1.0 (20231.23.0309.1544)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <datasources>
+    <datasource caption='Données (FR)' inline='true' name='postgres.1a2b3c' version='18.1'>
+      <connection class='postgres' dbname='app' port='5432' schema='public' server='pg.example.internal' username='svc'>
+        <relation name='ventes' table='[public].[ventes]' type='table' />
+        <metadata-records>
+          <metadata-record class='column'><remote-name>Région</remote-name><local-name>[Région]</local-name><parent-name>[ventes]</parent-name><ordinal>1</ordinal><local-type>string</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>Prix (€)</remote-name><local-name>[Prix (€)]</local-name><parent-name>[ventes]</parent-name><ordinal>2</ordinal><local-type>real</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>Café [x]</remote-name><local-name>[Café [x]]]</local-name><parent-name>[ventes]</parent-name><ordinal>3</ordinal><local-type>integer</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>interne</remote-name><local-name>[interne]</local-name><parent-name>[ventes]</parent-name><ordinal>4</ordinal><local-type>string</local-type></metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='string' name='[Région]' role='dimension' type='nominal' />
+      <column datatype='real' name='[Prix (€)]' role='measure' type='quantitative' />
+      <column datatype='integer' name='[Café [x]]]' role='measure' type='quantitative' />
+      <column datatype='string' hidden='true' name='[interne]' role='dimension' type='nominal' />
+      <column caption='Marge €' datatype='real' name='[Calculation_9001]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM([Prix (€)]) - SUM([Café [x]]])' />
+      </column>
+      <column caption='Cycle A' datatype='real' name='[Calculation_9002]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='[Calculation_9003] + 1' />
+      </column>
+      <column caption='Cycle B' datatype='real' name='[Calculation_9003]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='[Calculation_9002] * 2' />
+      </column>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Marge par région'>
+      <table>
+        <view>
+          <datasources><datasource caption='Données (FR)' name='postgres.1a2b3c' /></datasources>
+          <datasource-dependencies datasource='postgres.1a2b3c'>
+            <column-instance column='[Région]' derivation='None' name='[none:Région:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_9001]' derivation='User' name='[usr:Calculation_9001:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <panes><pane><view><breakdown value='auto' /></view><mark class='Bar' /></pane></panes>
+        <rows>[postgres.1a2b3c].[none:Région:nk]</rows>
+        <cols>[postgres.1a2b3c].[usr:Calculation_9001:qk]</cols>
+      </table>
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='Détail'>
+      <size sizing-mode='automatic' />
+      <zones><zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'>
+        <zone h='100000' id='2' name='Marge par région' w='100000' x='0' y='0' /></zone></zones>
+    </dashboard>
+    <dashboard name='Accueil'>
+      <size sizing-mode='automatic' />
+      <zones><zone h='100000' id='10' type-v2='layout-basic' w='100000' x='0' y='0'>
+        <zone h='50000' id='11' name='Marge par région' w='100000' x='0' y='0' />
+        <zone h='50000' id='12' name='Détail' w='100000' x='0' y='50000' /></zone></zones>
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'><window class='worksheet' name='Marge par région'><cards /></window></windows>
+</workbook>

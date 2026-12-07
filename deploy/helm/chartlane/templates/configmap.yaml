@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "chartlane.configName" . }}
+  labels:
+    {{- include "chartlane.labels" . | nindent 4 }}
+{{- if not .Values.secrets.existingSecret }}
+  annotations:
+    "helm.sh/hook": pre-install,pre-upgrade
+    "helm.sh/hook-weight": "-10"
+    "helm.sh/hook-delete-policy": before-hook-creation
+{{- end }}
+data:
+{{- range $key, $value := .Values.config }}
+  {{ $key }}: {{ $value | quote }}
+{{- end }}
+  CHARTLANE_RENDER_BASE_URL: {{ default (printf "http://%s-web:%v" (include "chartlane.fullname" .) .Values.service.port) .Values.worker.renderBaseUrl | quote }}
+{{- if eq .Values.extracts.storage "s3" }}
+  CHARTLANE_EXTRACT_S3_ENDPOINT: {{ .Values.extracts.s3.endpoint | quote }}
+  CHARTLANE_EXTRACT_S3_BUCKET: {{ .Values.extracts.s3.bucket | quote }}
+  CHARTLANE_EXTRACT_S3_REGION: {{ .Values.extracts.s3.region | quote }}
+{{- end }}
+{{- if .Values.redis.enabled }}
+  CHARTLANE_REDIS_URL: {{ printf "redis://%s-redis:6379/0" (include "chartlane.fullname" .) | quote }}
+{{- end }}

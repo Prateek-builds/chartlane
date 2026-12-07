@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<!-- Synthetic: Postgres, a classic join of two tables inside one connection (D12: imported as a SQL join). -->
+<workbook original-version='18.1' source-build='2023.1.0 (20231.23.0309.1544)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <datasources>
+    <datasource caption='events + users' inline='true' name='federated.2p4q6r' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='pg.example.internal' name='postgres.3a5b7c'>
+            <connection authentication='username-password' class='postgres' dbname='app' port='5432' schema='public' server='pg.example.internal' sslmode='require' username='svc_chartlane_test' />
+          </named-connection>
+        </named-connections>
+        <relation join='inner' type='join'>
+          <clause type='join'>
+            <expression op='='>
+              <expression op='[events].[user_id]' />
+              <expression op='[users].[id]' />
+            </expression>
+          </clause>
+          <relation connection='postgres.3a5b7c' name='events' table='[public].[events]' type='table' />
+          <relation connection='postgres.3a5b7c' name='users' table='[public].[users]' type='table' />
+        </relation>
+        <metadata-records>
+          <metadata-record class='column'><remote-name>event_type</remote-name><local-name>[event_type]</local-name><parent-name>[events]</parent-name><ordinal>1</ordinal><local-type>string</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>user_id</remote-name><local-name>[user_id]</local-name><parent-name>[events]</parent-name><ordinal>2</ordinal><local-type>integer</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>id</remote-name><local-name>[id]</local-name><parent-name>[users]</parent-name><ordinal>3</ordinal><local-type>integer</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>plan</remote-name><local-name>[plan]</local-name><parent-name>[users]</parent-name><ordinal>4</ordinal><local-type>string</local-type></metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='string' name='[event_type]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[user_id]' role='dimension' type='ordinal' />
+      <column datatype='integer' name='[id]' role='dimension' type='ordinal' />
+      <column datatype='string' name='[plan]' role='dimension' type='nominal' />
+      <column caption='Events' datatype='integer' name='[Calculation_3001]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='COUNT([event_type])' />
+      </column>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Events by Plan'>
+      <table>
+        <view>
+          <datasources><datasource caption='events + users' name='federated.2p4q6r' /></datasources>
+          <datasource-dependencies datasource='federated.2p4q6r'>
+            <column-instance column='[plan]' derivation='None' name='[none:plan:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_3001]' derivation='User' name='[usr:Calculation_3001:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <panes><pane><view><breakdown value='auto' /></view><mark class='Bar' /></pane></panes>
+        <rows>[federated.2p4q6r].[none:plan:nk]</rows>
+        <cols>[federated.2p4q6r].[usr:Calculation_3001:qk]</cols>
+      </table>
+    </worksheet>
+  </worksheets>
+  <windows source-height='30'><window class='worksheet' name='Events by Plan'><cards /></window></windows>
+</workbook>

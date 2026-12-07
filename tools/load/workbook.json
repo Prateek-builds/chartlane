@@ -1,0 +1,490 @@
+{
+ "chartlane": "0.1",
+ "name": "Sample Sales overview",
+ "datasources": [
+  {
+   "id": "ds_sample_sales",
+   "name": "Sample Sales"
+  }
+ ],
+ "calcs": [
+  {
+   "datasource": "ds_sample_sales",
+   "name": "Profit Ratio",
+   "formula": "SUM([Profit]) / SUM([Sales])"
+  },
+  {
+   "datasource": "ds_sample_sales",
+   "name": "Region Share",
+   "formula": "SUM([Sales]) / SUM({FIXED : SUM([Sales])})"
+  },
+  {
+   "datasource": "ds_sample_sales",
+   "name": "Sales Rank",
+   "formula": "RANK(SUM([Sales]))"
+  }
+ ],
+ "parameters": [
+  {
+   "name": "Top N",
+   "type": "integer",
+   "value": 10,
+   "allowed": {
+    "kind": "range",
+    "min": 1,
+    "max": 50,
+    "step": 1
+   }
+  }
+ ],
+ "sheets": {
+  "Sales by Region": {
+   "datasource": "ds_sample_sales",
+   "columns": [
+    {
+     "field": "Sales",
+     "agg": "SUM",
+     "discrete": false,
+     "date": null,
+     "tableCalc": null,
+     "alias": null
+    }
+   ],
+   "rows": [
+    {
+     "field": "Region",
+     "agg": "NONE",
+     "discrete": true,
+     "date": null,
+     "tableCalc": null,
+     "alias": null
+    }
+   ],
+   "marks": {
+    "type": "bar",
+    "color": null,
+    "size": null,
+    "shape": null,
+    "angle": null,
+    "label": [
+     {
+      "field": "Sales",
+      "agg": "SUM",
+      "discrete": false,
+      "date": null,
+      "tableCalc": {
+       "type": "percent_of_total",
+       "computeUsing": "table_down"
+      },
+      "alias": null
+     }
+    ],
+    "detail": [],
+    "tooltip": []
+   },
+   "measureValues": [],
+   "filters": [],
+   "sort": [
+    {
+     "field": "Region",
+     "by": "field",
+     "pill": {
+      "field": "Sales",
+      "agg": "SUM",
+      "discrete": false,
+      "date": null,
+      "tableCalc": null,
+      "alias": null
+     },
+     "direction": "desc",
+     "order": []
+    }
+   ],
+   "totals": {
+    "grandRow": true,
+    "grandColumn": false,
+    "subtotals": false
+   },
+   "dualAxis": false,
+   "format": {},
+   "title": "Sales by Region"
+  },
+  "Monthly Sales": {
+   "datasource": "ds_sample_sales",
+   "columns": [
+    {
+     "field": "Order Date",
+     "agg": "NONE",
+     "discrete": false,
+     "date": {
+      "part": "month",
+      "mode": "trunc"
+     },
+     "tableCalc": null,
+     "alias": null
+    }
+   ],
+   "rows": [
+    {
+     "field": "Sales",
+     "agg": "SUM",
+     "discrete": false,
+     "date": null,
+     "tableCalc": null,
+     "alias": null
+    },
+    {
+     "field": "Profit",
+     "agg": "SUM",
+     "discrete": false,
+     "date": null,
+     "tableCalc": null,
+     "alias": null
+    }
+   ],
+   "marks": {
+    "type": "line",
+    "color": {
+     "field": "Category",
+     "agg": "NONE",
+     "discrete": true,
+     "date": null,
+     "tableCalc": null,
+     "alias": null
+    },
+    "size": null,
+    "shape": null,
+    "angle": null,
+    "label": [],
+    "detail": [],
+    "tooltip": []
+   },
+   "measureValues": [],
+   "filters": [
+    {
+     "field": {
+      "field": "Order Date",
+      "agg": "NONE",
+      "discrete": true,
+      "date": {
+       "part": "year",
+       "mode": "part"
+      },
+      "tableCalc": null,
+      "alias": null
+     },
+     "kind": "categorical",
+     "context": false,
+     "values": [
+      2023,
+      2024
+     ],
+     "exclude": false,
+     "show": true
+    }
+   ],
+   "sort": [],
+   "totals": {
+    "grandRow": false,
+    "grandColumn": false,
+    "subtotals": false
+   },
+   "dualAxis": false,
+   "format": {},
+   "title": "Monthly Sales"
+  },
+  "Category by Segment": {
+   "datasource": "ds_sample_sales",
+   "columns": [
+    {
+     "field": ":Measure Names",
+     "agg": "NONE",
+     "discrete": true,
+     "date": null,
+     "tableCalc": null,
+     "alias": null
+    }
+   ],
+   "rows": [
+    {
+     "field": "Category",
+     "agg": "NONE",
+     "discrete": true,
+     "date": null,
+     "tableCalc": null,
+     "alias": null
+    },
+    {
+     "field": "Segment",
+     "agg": "NONE",
+     "discrete": true,
+     "date": null,
+     "tableCalc": null,
+     "alias": null
+    }
+   ],
+   "marks": {
+    "type": "text",
+    "color": null,
+    "size": null,
+    "shape": null,
+    "angle": null,
+    "label": [
+     {
+      "field": ":Measure Values",
+      "agg": "NONE",
+      "discrete": false,
+      "date": null,
+      "tableCalc": null,
+      "alias": null
+     }
+    ],
+    "detail": [],
+    "tooltip": []
+   },
+   "measureValues": [
+    {
+     "field": "Sales",
+     "agg": "SUM",
+     "discrete": false,
+     "date": null,
+     "tableCalc": null,
+     "alias": null
+    },
+    {
+     "field": "Profit",
+     "agg": "SUM",
+     "discrete": false,
+     "date": null,
+     "tableCalc": null,
+     "alias": null
+    },
+    {
+     "field": "Profit Ratio",
+     "agg": "NONE",
+     "discrete": false,
+     "date": null,
+     "tableCalc": null,
+     "alias": null
+    }
+   ],
+   "filters": [],
+   "sort": [],
+   "totals": {
+    "grandRow": true,
+    "grandColumn": false,
+    "subtotals": true
+   },
+   "dualAxis": false,
+   "format": {},
+   "title": "Category by Segment"
+  },
+  "Top Customers": {
+   "datasource": "ds_sample_sales",
+   "columns": [
+    {
+     "field": "Sales",
+     "agg": "SUM",
+     "discrete": false,
+     "date": null,
+     "tableCalc": null,
+     "alias": null
+    }
+   ],
+   "rows": [
+    {
+     "field": "Customer Name",
+     "agg": "NONE",
+     "discrete": true,
+     "date": null,
+     "tableCalc": null,
+     "alias": null
+    }
+   ],
+   "marks": {
+    "type": "bar",
+    "color": {
+     "field": "Region Share",
+     "agg": "NONE",
+     "discrete": false,
+     "date": null,
+     "tableCalc": null,
+     "alias": null
+    },
+    "size": null,
+    "shape": null,
+    "angle": null,
+    "label": [],
+    "detail": [],
+    "tooltip": []
+   },
+   "measureValues": [],
+   "filters": [
+    {
+     "field": {
+      "field": "Customer Name",
+      "agg": "NONE",
+      "discrete": true,
+      "date": null,
+      "tableCalc": null,
+      "alias": null
+     },
+     "kind": "top",
+     "context": false,
+     "top": {
+      "n": 10,
+      "nParam": "Top N",
+      "by": {
+       "field": "Sales",
+       "agg": "SUM",
+       "discrete": false,
+       "date": null,
+       "tableCalc": null,
+       "alias": null
+      },
+      "direction": "top"
+     },
+     "show": false
+    },
+    {
+     "field": {
+      "field": "Region",
+      "agg": "NONE",
+      "discrete": true,
+      "date": null,
+      "tableCalc": null,
+      "alias": null
+     },
+     "kind": "categorical",
+     "context": true,
+     "values": [
+      "West",
+      "East"
+     ],
+     "exclude": false,
+     "show": true
+    }
+   ],
+   "sort": [
+    {
+     "field": "Customer Name",
+     "by": "field",
+     "pill": {
+      "field": "Sales",
+      "agg": "SUM",
+      "discrete": false,
+      "date": null,
+      "tableCalc": null,
+      "alias": null
+     },
+     "direction": "desc",
+     "order": []
+    }
+   ],
+   "totals": {
+    "grandRow": false,
+    "grandColumn": false,
+    "subtotals": false
+   },
+   "dualAxis": false,
+   "format": {},
+   "title": "Top Customers"
+  }
+ },
+ "dashboards": {
+  "Overview": {
+   "size": {
+    "mode": "fixed",
+    "w": 1200,
+    "h": 800
+   },
+   "zones": [
+    {
+     "id": "root",
+     "type": "container",
+     "direction": "vertical",
+     "children": [
+      "top",
+      "bottom"
+     ]
+    },
+    {
+     "id": "top",
+     "type": "container",
+     "direction": "horizontal",
+     "children": [
+      "z1",
+      "z2"
+     ]
+    },
+    {
+     "id": "bottom",
+     "type": "container",
+     "direction": "horizontal",
+     "children": [
+      "z3",
+      "z4",
+      "zf",
+      "zp"
+     ]
+    },
+    {
+     "id": "z1",
+     "type": "sheet",
+     "sheet": "Sales by Region"
+    },
+    {
+     "id": "z2",
+     "type": "sheet",
+     "sheet": "Monthly Sales"
+    },
+    {
+     "id": "z3",
+     "type": "sheet",
+     "sheet": "Category by Segment"
+    },
+    {
+     "id": "z4",
+     "type": "sheet",
+     "sheet": "Top Customers"
+    },
+    {
+     "id": "zf",
+     "type": "filter",
+     "sheet": "Sales by Region",
+     "field": "Region"
+    },
+    {
+     "id": "zp",
+     "type": "parameter",
+     "field": "Top N"
+    }
+   ],
+   "actions": [
+    {
+     "type": "filter",
+     "source": [
+      "Sales by Region"
+     ],
+     "targets": [
+      "Monthly Sales",
+      "Category by Segment",
+      "Top Customers"
+     ],
+     "on": "select",
+     "fields": [
+      "Region"
+     ],
+     "clear": "show_all"
+    }
+   ]
+  }
+ },
+ "order": [
+  "Sales by Region",
+  "Monthly Sales",
+  "Category by Segment",
+  "Top Customers",
+  "Overview"
+ ]
+}

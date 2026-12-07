@@ -1,0 +1,303 @@
+{
+ "name": "Overview",
+ "size": {
+  "mode": "fixed",
+  "w": 1200,
+  "h": 800
+ },
+ "root": "4",
+ "zones": [
+  {
+   "id": "4",
+   "type": "container",
+   "x": 0,
+   "y": 0,
+   "w": 1200,
+   "h": 800,
+   "floating": false,
+   "children": [
+    "5",
+    "15",
+    "16",
+    "17",
+    "18"
+   ],
+   "direction": "vertical"
+  },
+  {
+   "id": "5",
+   "type": "container",
+   "x": 12,
+   "y": 8,
+   "w": 1176,
+   "h": 784,
+   "floating": false,
+   "children": [
+    "14",
+    "6",
+    "9"
+   ],
+   "direction": "vertical"
+  },
+  {
+   "id": "14",
+   "type": "text",
+   "x": 12,
+   "y": 8,
+   "w": 1176,
+   "h": 64,
+   "floating": false,
+   "text": "Sales overview (synthetic)"
+  },
+  {
+   "id": "6",
+   "type": "container",
+   "x": 12,
+   "y": 72,
+   "w": 1176,
+   "h": 360,
+   "floating": false,
+   "children": [
+    "7",
+    "8"
+   ],
+   "direction": "horizontal"
+  },
+  {
+   "id": "7",
+   "type": "sheet",
+   "x": 12,
+   "y": 72,
+   "w": 588,
+   "h": 360,
+   "floating": false,
+   "sheet": "Sales by Category"
+  },
+  {
+   "id": "8",
+   "type": "sheet",
+   "x": 600,
+   "y": 72,
+   "w": 588,
+   "h": 360,
+   "floating": false,
+   "sheet": "Monthly Trend"
+  },
+  {
+   "id": "9",
+   "type": "container",
+   "x": 12,
+   "y": 432,
+   "w": 1176,
+   "h": 360,
+   "floating": false,
+   "children": [
+    "10",
+    "19"
+   ],
+   "direction": "horizontal"
+  },
+  {
+   "id": "10",
+   "type": "sheet",
+   "x": 12,
+   "y": 432,
+   "w": 768,
+   "h": 360,
+   "floating": false,
+   "sheet": "Top Customers"
+  },
+  {
+   "id": "19",
+   "type": "container",
+   "x": 780,
+   "y": 432,
+   "w": 408,
+   "h": 360,
+   "floating": false,
+   "children": [
+    "11",
+    "12",
+    "13"
+   ],
+   "direction": "vertical"
+  },
+  {
+   "id": "11",
+   "type": "filter",
+   "x": 780,
+   "y": 432,
+   "w": 408,
+   "h": 120,
+   "floating": false,
+   "field": "Region",
+   "sheet": "Sales by Category"
+  },
+  {
+   "id": "12",
+   "type": "parameter",
+   "x": 780,
+   "y": 552,
+   "w": 408,
+   "h": 120,
+   "floating": false,
+   "field": "Top N"
+  },
+  {
+   "id": "13",
+   "type": "legend",
+   "x": 780,
+   "y": 672,
+   "w": 408,
+   "h": 120,
+   "floating": false,
+   "field": "Profit",
+   "sheet": "Sales by Category"
+  },
+  {
+   "id": "15",
+   "type": "image",
+   "x": 1080,
+   "y": 4,
+   "w": 96,
+   "h": 48,
+   "floating": true,
+   "src": "Image/logo.png"
+  },
+  {
+   "id": "16",
+   "type": "web",
+   "x": 900,
+   "y": 560,
+   "w": 240,
+   "h": 160,
+   "floating": true,
+   "url": "https://example.test/help"
+  },
+  {
+   "id": "17",
+   "type": "sheet",
+   "x": 360,
+   "y": 480,
+   "w": 360,
+   "h": 160,
+   "floating": true,
+   "sheet": "Crosstab"
+  },
+  {
+   "id": "18",
+   "type": "blank",
+   "x": 12,
+   "y": 752,
+   "w": 60,
+   "h": 40,
+   "floating": true
+  }
+ ],
+ "deviceLayouts": [
+  {
+   "device": "phone",
+   "root": "30",
+   "size": {
+    "mode": "automatic",
+    "h": 700
+   },
+   "zones": [
+    {
+     "id": "30",
+     "type": "container",
+     "x": 0,
+     "y": 0,
+     "w": 100000,
+     "h": 100000,
+     "floating": false,
+     "children": [
+      "31"
+     ],
+     "direction": "vertical"
+    },
+    {
+     "id": "31",
+     "type": "container",
+     "x": 0,
+     "y": 0,
+     "w": 100000,
+     "h": 100000,
+     "floating": false,
+     "children": [
+      "7",
+      "10"
+     ],
+     "direction": "vertical"
+    },
+    {
+     "id": "7",
+     "type": "sheet",
+     "x": 0,
+     "y": 0,
+     "w": 100000,
+     "h": 50000,
+     "floating": false,
+     "sheet": "Sales by Category"
+    },
+    {
+     "id": "10",
+     "type": "sheet",
+     "x": 0,
+     "y": 50000,
+     "w": 100000,
+     "h": 50000,
+     "floating": false,
+     "sheet": "Top Customers"
+    }
+   ]
+  }
+ ],
+ "actions": [
+  {
+   "name": "Filter: category to others",
+   "type": "filter",
+   "source": [
+    "Sales by Category"
+   ],
+   "targets": [
+    "Monthly Trend",
+    "Crosstab"
+   ],
+   "on": "select",
+   "fields": [],
+   "clear": "show_all",
+   "url": ""
+  },
+  {
+   "name": "Highlight region",
+   "type": "highlight",
+   "source": [
+    "Monthly Trend"
+   ],
+   "targets": [
+    "Sales by Category",
+    "Top Customers",
+    "Crosstab"
+   ],
+   "on": "hover",
+   "fields": [
+    "Segment"
+   ],
+   "clear": "keep",
+   "url": ""
+  },
+  {
+   "name": "Open help",
+   "type": "url",
+   "source": [
+    "Top Customers"
+   ],
+   "targets": [],
+   "on": "menu",
+   "fields": [],
+   "clear": "keep",
+   "url": "https://example.test/customer?name=<Customer Name>"
+  }
+ ]
+}

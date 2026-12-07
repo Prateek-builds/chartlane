@@ -1,0 +1,86 @@
+.layout-tree {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.layout-tree__item {
+  list-style: none;
+  outline: none;
+  color: var(--text-strong, #333333);
+  font: 12px var(--font-ui, Arial, sans-serif);
+}
+
+.layout-tree__item.is-selected > .layout-tree__row {
+  background: var(--select, #cfe3f3);
+}
+
+.layout-tree__item.is-hidden > .layout-tree__row {
+  color: #999999;
+  font-style: italic;
+}
+
+.layout-tree__item:focus-visible > .layout-tree__row {
+  outline: 1px dotted var(--text-strong, #333333);
+  outline-offset: -1px;
+}
+
+.layout-tree__row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 22px;
+  padding-right: 4px;
+  cursor: default;
+}
+
+.layout-tree__row:hover {
+  background: var(--hover, #e6e6e6);
+}
+
+.layout-tree__item.is-selected > .layout-tree__row:hover {
+  background: var(--select, #cfe3f3);
+}
+
+.layout-tree__type {
+  color: var(--text-muted, #666666);
+  min-width: 52px;
+  font-size: 11px;
+}
+
+.layout-tree__name {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.layout-tree__visibility {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--text-muted, #666666);
+  cursor: pointer;
+}
+
+.layout-tree__visibility:hover {
+  background: var(--border-card, #d4d4d4);
+}
+
+.layout-tree__visibility[aria-pressed='false'] {
+  color: var(--border-plot, #bebebe);
+}
+
+.layout-tree__visibility svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Prateek Bhargava */

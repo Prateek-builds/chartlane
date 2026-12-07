@@ -1,0 +1,193 @@
+.srv-view-filters {
+  width: 100%;
+  color: #1b2430;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.srv-view-filters__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.srv-view-filters__title {
+  font-weight: 600;
+}
+
+.srv-view-filters__clear {
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: #2f6fed;
+  cursor: pointer;
+  font: inherit;
+}
+
+.srv-view-filters__clear:hover {
+  text-decoration: underline;
+}
+
+.srv-view-filters__sections {
+  display: grid;
+  gap: 8px;
+}
+
+.srv-view-filters__message {
+  padding: 8px 0;
+  color: #687385;
+  font-size: 12px;
+}
+
+.srv-view-filters__message--error {
+  color: #b42318;
+}
+
+.srv-view-filter {
+  overflow: hidden;
+  border: 1px solid #d9dfe7;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.srv-view-filter__toggle {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border: 0;
+  background: #f4f6f9;
+  color: #1b2430;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+}
+
+.srv-view-filter__toggle:hover {
+  background: #edf2f8;
+}
+
+.srv-view-filter__chevron {
+  width: 12px;
+  flex: 0 0 12px;
+  color: #687385;
+  text-align: center;
+}
+
+.srv-view-filter__body {
+  padding: 10px;
+  border-top: 1px solid #d9dfe7;
+}
+
+.srv-view-filter__toolbar {
+  margin-bottom: 8px;
+}
+
+.srv-view-filter__bulk {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.srv-view-filter__bulk-button,
+.srv-view-filter__retry {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #2f6fed;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+
+.srv-view-filter__bulk-button:hover,
+.srv-view-filter__retry:hover {
+  text-decoration: underline;
+}
+
+.srv-view-filter__values {
+  display: grid;
+  max-height: 220px;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.srv-view-filter__value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 3px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.srv-view-filter__value:hover {
+  background: #f4f6f9;
+}
+
+.srv-view-filter__value input,
+.srv-view-filter__exclude input {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  accent-color: #2f6fed;
+  cursor: pointer;
+}
+
+.srv-view-filter__value span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.srv-view-filter__status {
+  padding: 4px 0;
+  color: #687385;
+  font-size: 12px;
+}
+
+.srv-view-filter__note {
+  margin-top: 8px;
+  color: #687385;
+  font-size: 12px;
+}
+
+.srv-view-filter__exclude {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #d9dfe7;
+  cursor: pointer;
+}
+
+.srv-view-filter__error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #b42318;
+  font-size: 12px;
+}
+
+.srv-view-filters__clear:focus-visible,
+.srv-view-filter__toggle:focus-visible,
+.srv-view-filter__bulk-button:focus-visible,
+.srv-view-filter__retry:focus-visible,
+.srv-view-filter__value input:focus-visible,
+.srv-view-filter__exclude input:focus-visible {
+  outline: 2px solid #2f6fed;
+  outline-offset: 2px;
+}
+
+/* SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Prateek Bhargava */

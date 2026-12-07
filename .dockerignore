@@ -1,0 +1,31 @@
+# Version control and local configuration
+.git/
+.gitignore
+.env
+**/.env
+**/.env.*
+
+# Python virtual environments, tests, and generated files
+**/.venv/
+**/venv/
+**/tests/
+**/__pycache__/
+**/*.py[cod]
+**/*.egg-info/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.coverage
+**/htmlcov/
+
+# Frontend build outputs and dependencies
+frontend/node_modules/
+frontend/dist/
+
+# Local data and backup artifacts
+**/extracts/
+# but the code package backend/chartlane/extracts/ must be shipped
+!backend/chartlane/extracts/
+**/*.dump
+**/*.sqlite
+**/*.sqlite3

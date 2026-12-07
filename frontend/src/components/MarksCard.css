@@ -1,0 +1,287 @@
+.marks-card,
+.legend-panel {
+  box-sizing: border-box;
+  color: var(--text-strong, #333333);
+  font-family: var(--font-ui, Arial, "Helvetica Neue", Helvetica, sans-serif);
+  font-size: 12px;
+}
+
+.marks-card {
+  min-width: 0;
+  padding: 6px;
+  background: var(--bg-card, #fafafa);
+  border: 1px solid var(--border-card, #d4d4d4);
+  border-radius: 0;
+}
+
+.marks-card-header {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 4px;
+}
+
+.marks-card-title {
+  color: #454141;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.mark-type-control {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.mark-type-control select {
+  box-sizing: border-box;
+  width: 100%;
+  height: 22px;
+  padding: 1px 22px 1px 24px;
+  color: var(--text-strong, #333333);
+  font-family: var(--font-ui, Arial, "Helvetica Neue", Helvetica, sans-serif);
+  font-size: 12px;
+  background: #ffffff;
+  border: 1px solid var(--border-card, #d4d4d4);
+  border-radius: 2px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.mark-type-control select:focus-visible {
+  outline: 1px solid var(--pill-discrete, #4996b2);
+  outline-offset: 0;
+}
+
+.mark-type-control > svg {
+  position: absolute;
+  top: 3px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.mark-type-icon {
+  left: 6px;
+  color: var(--text-muted, #666666);
+}
+
+.mark-type-chevron {
+  right: 6px;
+  color: var(--text-muted, #666666);
+}
+
+.marks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.marks-card .marks-slot {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 2px;
+  color: var(--text-strong, #333333);
+  font-family: var(--font-ui, Arial, "Helvetica Neue", Helvetica, sans-serif);
+  font-size: 12px;
+  text-align: center;
+  background: #faf8f7;
+  border: 1px solid var(--border-card, #d4d4d4);
+  border-radius: 0;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.marks-card .marks-slot.is-over,
+.marks-card .marks-slot.drag-over {
+  background: var(--select, #cfe3f3);
+  border-color: var(--pill-discrete, #4996b2);
+}
+
+.marks-card .marks-slot-tile {
+  display: flex;
+  aspect-ratio: auto;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  min-width: 0;
+  min-height: 20px;
+}
+
+.marks-card .marks-slot-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted, #666666);
+  font-size: 16px;
+  line-height: 16px;
+}
+
+.marks-card .marks-slot-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.marks-card .marks-slot-label {
+  overflow: hidden;
+  max-width: 100%;
+  color: var(--text-strong, #333333);
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.marks-card .marks-slot-pills {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+  margin-top: 4px;
+}
+
+.marks-card .marks-slot-pills:empty {
+  display: none;
+}
+
+.marks-card .marks-slot-pills .shelf-pill {
+  width: 100%;
+}
+
+.marks-card .pill {
+  box-sizing: border-box;
+  overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+  color: var(--text-strong, #333333);
+  font-family: var(--font-ui, Arial, "Helvetica Neue", Helvetica, sans-serif);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 10px;
+}
+
+.marks-card .shelf-pill.is-discrete .pill {
+  color: #ffffff;
+  background: var(--pill-discrete, #4996b2);
+  border: 1px solid var(--pill-discrete, #4996b2);
+}
+
+.marks-card .shelf-pill.is-continuous .pill {
+  color: #ffffff;
+  background: var(--pill-continuous, #00b180);
+  border: 1px solid var(--pill-continuous, #00b180);
+}
+
+.legend-panel {
+  display: grid;
+  gap: 0;
+  min-width: 160px;
+  max-width: 250px;
+  padding: 6px;
+  color: var(--text-strong, #333333);
+  font-family: var(--font-ui, Arial, "Helvetica Neue", Helvetica, sans-serif);
+  font-size: 12px;
+  background: var(--bg-card, #fafafa);
+  border: 1px solid var(--border-card, #d4d4d4);
+  border-radius: 0;
+}
+
+.legend-section {
+  min-width: 0;
+}
+
+.legend-section + .legend-section {
+  padding-top: 0;
+  margin-top: 8px;
+  border-top: 0;
+}
+
+.legend-title {
+  overflow: hidden;
+  margin: 0;
+  margin-bottom: 4px;
+  color: var(--text-strong, #333333);
+  font-family: var(--font-medium, Arial, sans-serif);
+  font-size: 12px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.legend-list {
+  max-height: 230px;
+  padding: 0;
+  margin: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 16px;
+}
+
+.legend-swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 0;
+}
+
+.legend-value {
+  overflow: hidden;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.legend-gradient {
+  width: 16px;
+  height: 120px;
+  background: linear-gradient(180deg, var(--pill-discrete, #4996b2) 0%, var(--select, #cfe3f3) 100%);
+  border: 1px solid var(--border-plot, #bebebe);
+  border-radius: 0;
+}
+
+.legend-range {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+  color: var(--text-muted, #666666);
+  font-size: 11px;
+}
+
+.legend-item--click {
+  cursor: pointer;
+}
+
+.legend-item--on .legend-value {
+  font-weight: 600;
+}
+
+.legend-item--dim {
+  opacity: 0.5;
+}
+
+/* SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Prateek Bhargava */

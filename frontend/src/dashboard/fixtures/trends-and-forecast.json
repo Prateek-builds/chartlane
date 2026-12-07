@@ -1,0 +1,48 @@
+{
+  "chartlane": "0.1",
+  "name": "Retail Trends and Forecast",
+  "datasources": [{"id":"ds_retail","name":"Retail Orders"}],
+  "calcs": [
+    {"datasource":"ds_retail","name":"Selected Measure","formula":"CASE [Measure] WHEN 'Sales' THEN SUM([Sales]) WHEN 'Profit' THEN SUM([Profit]) ELSE SUM([Quantity]) END"},
+    {"datasource":"ds_retail","name":"Highlight","formula":"IF [Category] = [Highlight Category] THEN 'Selected' ELSE 'Other' END"}
+  ],
+  "parameters": [
+    {"name":"Measure","type":"string","value":"Sales","allowed":{"kind":"list","list":[{"value":"Sales","alias":"Sales"},{"value":"Profit","alias":"Profit"},{"value":"Quantity","alias":"Quantity"}]}},
+    {"name":"Highlight Category","type":"string","value":"Technology","allowed":{"kind":"list","list":[{"value":"Furniture","alias":"Furniture"},{"value":"Office Supplies","alias":"Office Supplies"},{"value":"Technology","alias":"Technology"}]}}
+  ],
+  "sheets": {
+    "Trend by Month": {"datasource":"ds_retail","columns":[{"field":"Order Date","agg":"NONE","discrete":false,"date":{"part":"month","mode":"trunc"},"tableCalc":null,"alias":null}],"rows":[{"field":"Selected Measure","agg":"NONE","discrete":false,"date":null,"tableCalc":null,"alias":null}],"marks":{"type":"line","color":{"field":"Highlight","agg":"NONE","discrete":true,"date":null,"tableCalc":null,"alias":null},"size":null,"shape":null,"angle":null,"label":[],"detail":[],"tooltip":[]},"measureValues":[],"filters":[],"sort":[],"totals":{"grandRow":false,"grandColumn":false,"subtotals":false},"dualAxis":false,"format":{},"title":"Trend by Month"},
+    "Year over Year": {"datasource":"ds_retail","columns":[{"field":"Order Date","agg":"NONE","discrete":true,"date":{"part":"year","mode":"part"},"tableCalc":null,"alias":null}],"rows":[{"field":"Sales","agg":"SUM","discrete":false,"date":null,"tableCalc":{"type":"percent_difference","computeUsing":"table_across","relativeTo":"previous"},"alias":"Sales YoY %"}],"marks":{"type":"bar","color":null,"size":null,"shape":null,"angle":null,"label":[{"field":"Sales","agg":"SUM","discrete":false,"date":null,"tableCalc":{"type":"percent_difference","computeUsing":"table_across","relativeTo":"previous"},"alias":"Sales YoY %"}],"detail":[],"tooltip":[]},"measureValues":[],"filters":[],"sort":[],"totals":{"grandRow":false,"grandColumn":false,"subtotals":false},"dualAxis":false,"format":{"Sales":{"number":"percent","decimals":1}},"title":"Year over Year"},
+    "Running Total by Year": {"datasource":"ds_retail","columns":[{"field":"Order Date","agg":"NONE","discrete":true,"date":{"part":"month","mode":"part"},"tableCalc":null,"alias":null}],"rows":[{"field":"Sales","agg":"SUM","discrete":false,"date":null,"tableCalc":{"type":"running_total","agg":"SUM","computeUsing":"table_across"},"alias":"Running Total of Sales"}],"marks":{"type":"line","color":{"field":"Order Date","agg":"NONE","discrete":true,"date":{"part":"year","mode":"part"},"tableCalc":null,"alias":null},"size":null,"shape":null,"angle":null,"label":[],"detail":[],"tooltip":[]},"measureValues":[],"filters":[],"sort":[],"totals":{"grandRow":false,"grandColumn":false,"subtotals":false},"dualAxis":false,"format":{"Sales":{"number":"currency","decimals":0}},"title":"Running Total by Year"},
+    "Moving Average": {"datasource":"ds_retail","columns":[{"field":"Order Date","agg":"NONE","discrete":false,"date":{"part":"month","mode":"trunc"},"tableCalc":null,"alias":null}],"rows":[{"field":"Sales","agg":"SUM","discrete":false,"date":null,"tableCalc":null,"alias":null},{"field":"Sales","agg":"SUM","discrete":false,"date":null,"tableCalc":{"type":"moving_average","agg":"SUM","computeUsing":"table_across","window":{"prev":2,"next":0}},"alias":"3-Month Moving Average"}],"marks":{"type":"line","color":null,"size":null,"shape":null,"angle":null,"label":[],"detail":[],"tooltip":[]},"measureValues":[],"filters":[],"sort":[],"totals":{"grandRow":false,"grandColumn":false,"subtotals":false},"dualAxis":false,"format":{"Sales":{"number":"currency","decimals":0}},"title":"Moving Average"},
+    "Sales Forecast": {"datasource":"ds_retail","columns":[{"field":"Order Date","agg":"NONE","discrete":false,"date":{"part":"month","mode":"trunc"},"tableCalc":null,"alias":null}],"rows":[{"field":"Sales","agg":"SUM","discrete":false,"date":null,"tableCalc":null,"alias":null}],"marks":{"type":"line","color":null,"size":null,"shape":null,"angle":null,"label":[],"detail":[],"tooltip":[]},"measureValues":[],"filters":[],"sort":[],"totals":{"grandRow":false,"grandColumn":false,"subtotals":false},"dualAxis":false,"format":{"Sales":{"number":"currency","decimals":0}},"title":"Sales Forecast","trendLines":[{"id":"t1","model":"linear","field":{"field":"Sales","agg":"SUM","discrete":false,"date":null,"tableCalc":null,"alias":null},"confidence":false,"perColor":false}],"forecast":{"periods":6,"model":"auto","confidence":95}},
+    "Sales by Year and Quarter": {"datasource":"ds_retail","columns":[{"field":"Order Date","agg":"NONE","discrete":true,"date":{"part":"quarter","mode":"part"},"tableCalc":null,"alias":null}],"rows":[{"field":"Order Date","agg":"NONE","discrete":true,"date":{"part":"year","mode":"part"},"tableCalc":null,"alias":null}],"marks":{"type":"text","color":{"field":"Sales","agg":"SUM","discrete":false,"date":null,"tableCalc":null,"alias":null},"size":null,"shape":null,"angle":null,"label":[{"field":"Sales","agg":"SUM","discrete":false,"date":null,"tableCalc":null,"alias":null}],"detail":[],"tooltip":[],"colorPalette":{"type":"sequential"}},"measureValues":[],"filters":[],"sort":[],"totals":{"grandRow":false,"grandColumn":false,"subtotals":false},"dualAxis":false,"format":{"Sales":{"number":"currency","decimals":0}},"title":"Sales by Year and Quarter"}
+  },
+  "dashboards": {
+    "Trends and Forecast": {
+      "size": {"mode":"fixed","w":1200,"h":900},
+      "zones": [
+        {"id":"root","type":"container","direction":"vertical","children":["header","z_trend","middle_row","bottom_row"],"w":1200,"h":900},
+        {"id":"header","type":"container","direction":"horizontal","children":["z_title","parameter_row"],"w":1200,"h":40},
+        {"id":"z_title","type":"text","text":"Trends and Forecast","w":400,"h":40},
+        {"id":"parameter_row","type":"container","direction":"horizontal","children":["z_measure","z_highlight_category"],"w":800,"h":40},
+        {"id":"z_measure","type":"parameter","field":"Measure","w":400,"h":40},
+        {"id":"z_highlight_category","type":"parameter","field":"Highlight Category","w":400,"h":40},
+        {"id":"z_trend","type":"sheet","sheet":"Trend by Month","w":1200,"h":300},
+        {"id":"middle_row","type":"container","direction":"horizontal","children":["z_yoy","z_running","z_moving"],"w":1200,"h":300},
+        {"id":"z_yoy","type":"sheet","sheet":"Year over Year","w":400,"h":300},
+        {"id":"z_running","type":"sheet","sheet":"Running Total by Year","w":400,"h":300},
+        {"id":"z_moving","type":"sheet","sheet":"Moving Average","w":400,"h":300},
+        {"id":"bottom_row","type":"container","direction":"horizontal","children":["z_forecast","z_year_quarter"],"w":1200,"h":260},
+        {"id":"z_forecast","type":"sheet","sheet":"Sales Forecast","w":700,"h":260},
+        {"id":"z_year_quarter","type":"sheet","sheet":"Sales by Year and Quarter","w":500,"h":260}
+      ],
+      "actions": [
+        {"type":"parameter","name":"Pick category","source":["Year over Year"],"on":"select","param":"Highlight Category","fields":["Category"]},
+        {"type":"filter","source":["Year over Year"],"targets":["Trend by Month"],"on":"select","fields":["Order Date"],"clear":"show_all"}
+      ]
+    }
+  },
+  "order": ["Trend by Month","Year over Year","Running Total by Year","Moving Average","Sales Forecast","Sales by Year and Quarter","Trends and Forecast"],
+  "notes": []
+}

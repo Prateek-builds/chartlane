@@ -1,0 +1,357 @@
+.calc-editor-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center end;
+  /* The data pane stays usable: fields can be dragged into the formula. */
+  padding: 24px 24px 24px 270px;
+  background: transparent;
+  pointer-events: none;
+}
+
+.calc-editor-dialog {
+  display: flex;
+  flex-direction: column;
+  pointer-events: auto;
+  width: min(880px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow: hidden;
+  color: #1b2430;
+  background: #fff;
+  border: 1px solid #d9dfe7;
+  border-radius: 10px;
+  box-shadow: 0 18px 50px rgb(27 36 48 / 22%);
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+}
+
+.calc-editor-dialog *,
+.calc-editor-dialog *::before,
+.calc-editor-dialog *::after {
+  box-sizing: border-box;
+}
+
+.calc-editor-dialog button,
+.calc-editor-dialog input,
+.calc-editor-dialog textarea {
+  font: inherit;
+}
+
+.calc-editor-header,
+.calc-editor-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+}
+
+.calc-editor-header {
+  border-bottom: 1px solid #d9dfe7;
+}
+
+.calc-editor-header h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.calc-icon-button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  color: #1b2430;
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.calc-icon-button:hover {
+  background: #f4f6f9;
+}
+
+.calc-editor-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 16px;
+  min-height: 0;
+  padding: 16px;
+  overflow: auto;
+}
+
+.calc-editor-main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.calc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-weight: 600;
+}
+
+.calc-field input,
+.calc-search input {
+  width: 100%;
+  color: #1b2430;
+  background: #fff;
+  border: 1px solid #d9dfe7;
+  border-radius: 5px;
+  outline: none;
+}
+
+.calc-field input {
+  height: 32px;
+  padding: 5px 8px;
+  font-weight: 400;
+}
+
+.calc-field input:focus,
+.calc-search input:focus,
+.calc-formula-input:focus {
+  border-color: #2f6fed;
+  box-shadow: 0 0 0 2px rgb(47 111 237 / 14%);
+}
+
+.calc-formula-input {
+  width: 100%;
+  min-height: 270px;
+  padding: 10px;
+  resize: vertical;
+  color: #1b2430;
+  background: #fff;
+  border: 1px solid #d9dfe7;
+  border-radius: 5px;
+  outline: none;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.55;
+  tab-size: 2;
+}
+
+.calc-status {
+  min-height: 38px;
+  padding: 9px 10px;
+  border: 1px solid #d9dfe7;
+  border-radius: 5px;
+  line-height: 1.4;
+}
+
+.calc-status.pending {
+  color: #5b6673;
+  background: #f4f6f9;
+}
+
+.calc-status.valid {
+  color: #146c43;
+  background: #d6f2e3;
+  border-color: #2fb57a;
+}
+
+.calc-status.error {
+  color: #b42318;
+  background: #fdeceb;
+  border-color: #d92d20;
+}
+
+.calc-functions {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 10px;
+  background: #f4f6f9;
+  border: 1px solid #d9dfe7;
+  border-radius: 7px;
+}
+
+.calc-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.calc-search > svg {
+  position: absolute;
+  left: 8px;
+  color: #687586;
+  pointer-events: none;
+}
+
+.calc-search input {
+  height: 30px;
+  padding: 4px 8px 4px 28px;
+}
+
+.calc-fn-list {
+  max-height: 285px;
+  margin-top: 10px;
+  overflow: auto;
+}
+
+.calc-fn-group h3 {
+  margin: 10px 0 4px;
+  color: #687586;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.calc-fn-group:first-child h3 {
+  margin-top: 0;
+}
+
+.calc-fn-item {
+  display: block;
+  width: 100%;
+  padding: 5px 7px;
+  color: #1b2430;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.calc-fn-item:hover,
+.calc-fn-item.active {
+  background: #dbe7ff;
+  border-color: #2f6fed;
+}
+
+.calc-fn-item span {
+  font-weight: 650;
+}
+
+.calc-fn-item code {
+  display: block;
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+  color: #526071;
+  font-size: 11px;
+}
+
+.calc-fn-description {
+  min-height: 96px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #d9dfe7;
+}
+
+.calc-fn-description code {
+  display: block;
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+
+.calc-fn-description p,
+.calc-fn-message {
+  margin: 6px 0 0;
+  color: #5b6673;
+  line-height: 1.45;
+}
+
+.calc-fn-message.error {
+  color: #b42318;
+}
+
+.calc-editor-footer {
+  border-top: 1px solid #d9dfe7;
+}
+
+.calc-footer-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.calc-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 68px;
+  height: 31px;
+  padding: 4px 12px;
+  border: 1px solid #d9dfe7;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.calc-button.primary {
+  color: #fff;
+  background: #2f6fed;
+  border-color: #2f6fed;
+}
+
+.calc-button.secondary {
+  color: #1b2430;
+  background: #fff;
+}
+
+.calc-button.danger {
+  color: #b42318;
+  background: #fff;
+  border-color: #d92d20;
+}
+
+.calc-button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.calc-button:focus-visible,
+.calc-icon-button:focus-visible,
+.calc-fn-item:focus-visible {
+  outline: 2px solid #2f6fed;
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .calc-editor-body {
+    grid-template-columns: 1fr;
+  }
+
+  .calc-formula-input {
+    min-height: 180px;
+  }
+
+  .calc-fn-list {
+    max-height: 190px;
+  }
+}
+
+.calc-formula-wrap { position: relative; display: block; width: 100%; }
+.calc-formula-hl {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+  pointer-events: none;
+  padding: 10px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  color: #1b2430;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+.calc-formula-wrap .calc-formula-input { position: relative; color: transparent; background: transparent; caret-color: #1b2430; }
+.calc-tok-comment { color: #8a8f98; font-style: italic; }
+.calc-tok-string { color: #1a7f37; }
+.calc-tok-field { color: #0b5cad; }
+.calc-tok-number { color: #b35900; }
+.calc-tok-keyword { color: #8250df; font-weight: 600; }
+.calc-tok-function { color: #0a7a7a; }
+
+/* SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Prateek Bhargava */

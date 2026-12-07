@@ -1,0 +1,70 @@
+{
+  "chartlane": "0.1",
+  "name": "Retail Executive Overview",
+  "datasources": [{"id":"ds_retail","name":"Retail Orders"}],
+  "calcs": [
+    {"datasource":"ds_retail","name":"Profit Ratio","formula":"SUM([Profit]) / SUM([Sales])"},
+    {"datasource":"ds_retail","name":"Avg Order Value","formula":"SUM([Sales]) / COUNTD([Order ID])"}
+  ],
+  "parameters": [
+    {"name":"Top N","type":"integer","value":10,"allowed":{"kind":"range","min":1,"max":50,"step":1}}
+  ],
+  "sheets": {
+    "KPI Sales": {"datasource":"ds_retail","columns":[],"rows":[],"marks":{"type":"text","color":null,"size":null,"shape":null,"angle":null,"label":[{"field":"Sales","agg":"SUM","discrete":false,"date":null,"tableCalc":null,"alias":null}],"detail":[],"tooltip":[]},"measureValues":[],"filters":[],"sort":[],"totals":{"grandRow":false,"grandColumn":false,"subtotals":false},"dualAxis":false,"format":{"Sales":{"number":"currency","decimals":0}},"title":"KPI Sales"},
+    "KPI Profit": {"datasource":"ds_retail","columns":[],"rows":[],"marks":{"type":"text","color":null,"size":null,"shape":null,"angle":null,"label":[{"field":"Profit","agg":"SUM","discrete":false,"date":null,"tableCalc":null,"alias":null}],"detail":[],"tooltip":[]},"measureValues":[],"filters":[],"sort":[],"totals":{"grandRow":false,"grandColumn":false,"subtotals":false},"dualAxis":false,"format":{"Profit":{"number":"currency","decimals":0}},"title":"KPI Profit"},
+    "KPI Profit Ratio": {"datasource":"ds_retail","columns":[],"rows":[],"marks":{"type":"text","color":null,"size":null,"shape":null,"angle":null,"label":[{"field":"Profit Ratio","agg":"NONE","discrete":false,"date":null,"tableCalc":null,"alias":null}],"detail":[],"tooltip":[]},"measureValues":[],"filters":[],"sort":[],"totals":{"grandRow":false,"grandColumn":false,"subtotals":false},"dualAxis":false,"format":{"Profit Ratio":{"number":"percent","decimals":1}},"title":"KPI Profit Ratio"},
+    "KPI Orders": {"datasource":"ds_retail","columns":[],"rows":[],"marks":{"type":"text","color":null,"size":null,"shape":null,"angle":null,"label":[{"field":"Order ID","agg":"COUNTD","discrete":false,"date":null,"tableCalc":null,"alias":null}],"detail":[],"tooltip":[]},"measureValues":[],"filters":[],"sort":[],"totals":{"grandRow":false,"grandColumn":false,"subtotals":false},"dualAxis":false,"format":{},"title":"KPI Orders"},
+    "KPI Customers": {"datasource":"ds_retail","columns":[],"rows":[],"marks":{"type":"text","color":null,"size":null,"shape":null,"angle":null,"label":[{"field":"Customer ID","agg":"COUNTD","discrete":false,"date":null,"tableCalc":null,"alias":null}],"detail":[],"tooltip":[]},"measureValues":[],"filters":[],"sort":[],"totals":{"grandRow":false,"grandColumn":false,"subtotals":false},"dualAxis":false,"format":{},"title":"KPI Customers"},
+    "Monthly Sales": {"datasource":"ds_retail","columns":[{"field":"Order Date","agg":"NONE","discrete":false,"date":{"part":"month","mode":"trunc"},"tableCalc":null,"alias":null}],"rows":[{"field":"Sales","agg":"SUM","discrete":false,"date":null,"tableCalc":null,"alias":null}],"marks":{"type":"line","color":{"field":"Category","agg":"NONE","discrete":true,"date":null,"tableCalc":null,"alias":null},"size":null,"shape":null,"angle":null,"label":[],"detail":[],"tooltip":[]},"measureValues":[],"filters":[{"field":{"field":"Order Date","agg":"NONE","discrete":false,"date":{"part":"year","mode":"trunc"},"tableCalc":null,"alias":null},"kind":"range","context":false,"min":"2023-01-01","max":"2026-12-31","show":true}],"sort":[],"totals":{"grandRow":false,"grandColumn":false,"subtotals":false},"dualAxis":false,"format":{"Sales":{"number":"currency","decimals":0}},"title":"Monthly Sales"},
+    "Sales by Category": {"datasource":"ds_retail","columns":[{"field":"Sales","agg":"SUM","discrete":false,"date":null,"tableCalc":null,"alias":null}],"rows":[{"field":"Category","agg":"NONE","discrete":true,"date":null,"tableCalc":null,"alias":null}],"marks":{"type":"bar","color":{"field":"Category","agg":"NONE","discrete":true,"date":null,"tableCalc":null,"alias":null},"size":null,"shape":null,"angle":null,"label":[{"field":"Sales","agg":"SUM","discrete":false,"date":null,"tableCalc":null,"alias":null}],"detail":[],"tooltip":[]},"measureValues":[],"filters":[],"sort":[{"field":"Category","by":"field","pill":{"field":"Sales","agg":"SUM","discrete":false,"date":null,"tableCalc":null,"alias":null},"direction":"desc","order":[]}],"totals":{"grandRow":false,"grandColumn":false,"subtotals":false},"dualAxis":false,"format":{"Sales":{"number":"currency","decimals":0}},"title":"Sales by Category"},
+    "Sales by Region": {"datasource":"ds_retail","columns":[{"field":"Region","agg":"NONE","discrete":true,"date":null,"tableCalc":null,"alias":null}],"rows":[{"field":"Sales","agg":"SUM","discrete":false,"date":null,"tableCalc":null,"alias":null}],"marks":{"type":"bar","color":{"field":"Segment","agg":"NONE","discrete":true,"date":null,"tableCalc":null,"alias":null},"size":null,"shape":null,"angle":null,"label":[],"detail":[],"tooltip":[]},"measureValues":[],"filters":[{"field":{"field":"Region","agg":"NONE","discrete":true,"date":null,"tableCalc":null,"alias":null},"kind":"categorical","context":false,"values":["Central","East","South","West"],"exclude":false,"show":true},{"field":{"field":"Segment","agg":"NONE","discrete":true,"date":null,"tableCalc":null,"alias":null},"kind":"categorical","context":false,"values":["Consumer","Corporate","Home Office"],"exclude":false,"show":true}],"sort":[],"totals":{"grandRow":false,"grandColumn":false,"subtotals":false},"dualAxis":false,"format":{"Sales":{"number":"currency","decimals":0}},"title":"Sales by Region"},
+    "Top 10 Sub-Categories": {"datasource":"ds_retail","columns":[{"field":"Sales","agg":"SUM","discrete":false,"date":null,"tableCalc":null,"alias":null}],"rows":[{"field":"Sub-Category","agg":"NONE","discrete":true,"date":null,"tableCalc":null,"alias":null}],"marks":{"type":"bar","color":null,"size":null,"shape":null,"angle":null,"label":[],"detail":[],"tooltip":[]},"measureValues":[],"filters":[{"field":{"field":"Sub-Category","agg":"NONE","discrete":true,"date":null,"tableCalc":null,"alias":null},"kind":"top","context":false,"top":{"n":10,"nParam":"Top N","by":{"field":"Sales","agg":"SUM","discrete":false,"date":null,"tableCalc":null,"alias":null},"direction":"top"},"show":true}],"sort":[{"field":"Sub-Category","by":"field","pill":{"field":"Sales","agg":"SUM","discrete":false,"date":null,"tableCalc":null,"alias":null},"direction":"desc","order":[]}],"totals":{"grandRow":false,"grandColumn":false,"subtotals":false},"dualAxis":false,"format":{"Sales":{"number":"currency","decimals":0}},"title":"Top 10 Sub-Categories"}
+  },
+  "dashboards": {
+    "Executive Overview": {
+      "size": {"mode":"fixed","w":1200,"h":900},
+      "zones": [
+        {"id":"z1","type":"container","direction":"vertical","children":["z2","z3","z9","z13","z20"],"x":0,"y":0,"w":1200,"h":900,"floating":false},
+        {"id":"z2","type":"text","text":"Executive Overview","x":0,"y":0,"w":1200,"h":50,"floating":false},
+        {"id":"z3","type":"container","direction":"horizontal","children":["z4","z5","z6","z7","z8"],"x":0,"y":50,"w":1200,"h":90,"floating":false},
+        {"id":"z4","type":"sheet","sheet":"KPI Sales","x":0,"y":50,"w":240,"h":90,"showTitle":false,"floating":false},
+        {"id":"z5","type":"sheet","sheet":"KPI Profit","x":240,"y":50,"w":240,"h":90,"showTitle":false,"floating":false},
+        {"id":"z6","type":"sheet","sheet":"KPI Profit Ratio","x":480,"y":50,"w":240,"h":90,"showTitle":false,"floating":false},
+        {"id":"z7","type":"sheet","sheet":"KPI Orders","x":720,"y":50,"w":240,"h":90,"showTitle":false,"floating":false},
+        {"id":"z8","type":"sheet","sheet":"KPI Customers","x":960,"y":50,"w":240,"h":90,"showTitle":false,"floating":false},
+        {"id":"z9","type":"container","direction":"horizontal","children":["z10","z11","z12"],"x":0,"y":140,"w":1200,"h":60,"floating":false},
+        {"id":"z10","type":"filter","sheet":"Sales by Region","field":"Region","x":0,"y":140,"w":400,"h":60,"floating":false},
+        {"id":"z11","type":"filter","sheet":"Sales by Region","field":"Segment","x":400,"y":140,"w":400,"h":60,"floating":false},
+        {"id":"z12","type":"filter","sheet":"Monthly Sales","field":"Order Date","x":800,"y":140,"w":400,"h":60,"floating":false},
+        {"id":"z13","type":"container","direction":"horizontal","children":["z14","z17"],"x":0,"y":200,"w":1200,"h":640,"floating":false},
+        {"id":"z14","type":"container","direction":"vertical","children":["z15","z16"],"x":0,"y":200,"w":760,"h":640,"floating":false},
+        {"id":"z15","type":"sheet","sheet":"Monthly Sales","x":0,"y":200,"w":760,"h":320,"showTitle":true,"floating":false},
+        {"id":"z16","type":"sheet","sheet":"Sales by Category","x":0,"y":520,"w":760,"h":320,"showTitle":true,"floating":false},
+        {"id":"z17","type":"container","direction":"vertical","children":["z18","z19"],"x":760,"y":200,"w":440,"h":640,"floating":false},
+        {"id":"z18","type":"sheet","sheet":"Sales by Region","x":760,"y":200,"w":440,"h":320,"showTitle":true,"floating":false},
+        {"id":"z19","type":"sheet","sheet":"Top 10 Sub-Categories","x":760,"y":520,"w":440,"h":320,"showTitle":true,"floating":false},
+        {"id":"z20","type":"legend","sheet":"Sales by Category","field":"Category","x":960,"y":840,"w":240,"h":60,"floating":true}
+      ],
+      "actions": [
+        {"type":"filter","name":"Filter by Category","source":["Sales by Category"],"targets":["Monthly Sales","Sales by Region","Top 10 Sub-Categories"],"on":"select","fields":["Category"],"clear":"show_all"},
+        {"type":"filter","name":"Filter by Region","source":["Sales by Region"],"targets":["Monthly Sales","Sales by Category"],"on":"select","fields":["Region"],"clear":"show_all"}
+      ],
+      "deviceLayouts": [
+        {
+          "device": "phone",
+          "size": {"mode":"fixed","w":375,"h":812},
+          "zones": [
+            {"id":"z21","type":"container","direction":"vertical","children":["z22","z23","z24","z25","z26","z27"],"x":0,"y":0,"w":375,"h":812,"floating":false},
+            {"id":"z22","type":"text","text":"Executive Overview","x":0,"y":0,"w":375,"h":50,"floating":false},
+            {"id":"z23","type":"sheet","sheet":"KPI Sales","x":0,"y":50,"w":375,"h":90,"showTitle":false,"floating":false},
+            {"id":"z24","type":"sheet","sheet":"KPI Profit","x":0,"y":140,"w":375,"h":90,"showTitle":false,"floating":false},
+            {"id":"z25","type":"sheet","sheet":"Monthly Sales","x":0,"y":230,"w":375,"h":260,"showTitle":true,"floating":false},
+            {"id":"z26","type":"sheet","sheet":"Sales by Category","x":0,"y":490,"w":375,"h":260,"showTitle":true,"floating":false},
+            {"id":"z27","type":"sheet","sheet":"Top 10 Sub-Categories","x":0,"y":750,"w":375,"h":300,"showTitle":true,"floating":false}
+          ]
+        }
+      ]
+    }
+  },
+  "order": ["KPI Sales","KPI Profit","KPI Profit Ratio","KPI Orders","KPI Customers","Monthly Sales","Sales by Category","Sales by Region","Top 10 Sub-Categories","Executive Overview"]
+}

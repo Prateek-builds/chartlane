@@ -1,0 +1,195 @@
+.pill-host {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  color: var(--text-strong, #333333);
+  font: 12px var(--font-ui, Arial, "Helvetica Neue", Helvetica, sans-serif);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-sizing: border-box;
+  max-width: 220px;
+  height: 20px;
+  min-height: 20px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  font: 12px var(--font-ui, Arial, "Helvetica Neue", Helvetica, sans-serif);
+  line-height: 20px;
+  color: #ffffff;
+  cursor: grab;
+  user-select: none;
+}
+
+.pill:active {
+  cursor: grabbing;
+}
+
+.pill-discrete {
+  background: var(--pill-discrete, #4996b2);
+}
+
+.pill-continuous {
+  background: var(--pill-continuous, #00b180);
+}
+
+.pill-icon {
+  flex: none;
+}
+
+.pill-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pill-menu {
+  position: absolute;
+  z-index: 1000;
+  top: calc(100% + 4px);
+  left: 0;
+  box-sizing: border-box;
+  width: 224px;
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 2px 0;
+  color: var(--text-strong, #333333);
+  background: #ffffff;
+  border: 1px solid var(--border-plot, #bebebe);
+  border-radius: 0;
+  box-shadow: 0 2px 6px rgba(0,0,0,.25);
+  font: 12px var(--font-ui, Arial, "Helvetica Neue", Helvetica, sans-serif);
+}
+
+.pill-menu-heading {
+  padding: 3px 8px;
+  font: 12px var(--font-ui, Arial, "Helvetica Neue", Helvetica, sans-serif);
+  font-weight: 700;
+}
+
+.pill-menu-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 22px;
+  padding: 0 28px 0 24px;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pill-menu-item:hover {
+  background: var(--select, #cfe3f3);
+}
+
+.pill-menu-item:focus-visible {
+  outline: 1px dotted var(--text-strong, #333333);
+  outline-offset: -2px;
+}
+
+.pill-menu-check {
+  position: absolute;
+  top: 50%;
+  left: 6px;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  color: var(--text-strong, #333333);
+  transform: translateY(-50%);
+}
+
+.pill-menu-chevron {
+  flex: none;
+  margin-left: auto;
+}
+
+.pill-menu-chevron.is-open {
+  transform: rotate(90deg);
+}
+
+.pill-menu-subitems {
+  padding-left: 12px;
+}
+
+.pill-menu-separator {
+  height: 1px;
+  margin: 3px 0;
+  background: var(--border-card, #d4d4d4);
+}
+
+/* Pill caret (hover), selection */
+.pill .pill-caret {
+  /* Space is reserved so showing the caret on hover never moves the drill +/- under the cursor. */
+  display: inline-block;
+  visibility: hidden;
+  width: 14px;
+  height: 14px;
+  margin-left: 4px;
+  padding: 0;
+  color: inherit;
+  font-size: 10px;
+  line-height: 12px;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 2px;
+}
+.pill:hover .pill-caret,
+.pill[data-selected='true'] .pill-caret,
+.pill:focus-visible .pill-caret {
+  visibility: visible;
+}
+.pill .pill-caret:hover {
+  background: rgba(0, 0, 0, 0.15);
+}
+.pill[data-selected='true'],
+.pill:focus-visible {
+  outline: 2px solid #1f4e79;
+  outline-offset: 0;
+}
+
+.pill .pill-delta { margin-left: 4px; font-size: 10px; font-weight: 700; opacity: .8; }
+
+.pill.pill-invalid {
+  background: #d9363e;
+  color: #fff;
+}
+.pill-invalid-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.pill-inline-input {
+  min-width: 120px;
+  font: inherit;
+  color: #1f2430;
+  background: #fff;
+  border: 1px solid #4e79a7;
+  border-radius: 2px;
+  padding: 0 4px;
+  height: 18px;
+}
+.pill-inline-input.pill-inline-error {
+  border-color: #d9363e;
+  outline: 1px solid #d9363e;
+}
+
+/* SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Prateek Bhargava */

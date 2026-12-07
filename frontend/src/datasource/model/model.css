@@ -1,0 +1,172 @@
+.ds-m-venn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 60px;
+  height: 44px;
+  padding: 3px;
+  color: #475569;
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+.ds-m-venn-button { cursor: pointer; background: #ffffff; border-color: #cbd5e1; }
+.ds-m-venn-button:hover { color: #1d4ed8; border-color: #60a5fa; }
+.ds-m-venn-button:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+.ds-m-venn-selected { color: #1d4ed8; background: #eff6ff; border-color: #2563eb; }
+.ds-m-venn-svg { display: block; width: 54px; height: 36px; }
+.ds-m-venn-region { opacity: 0.34; }
+.ds-m-venn-outline { stroke-width: 1.4; }
+.ds-m-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgb(15 23 42 / 45%);
+}
+.ds-m-dialog {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(720px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow: hidden;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgb(15 23 42 / 25%);
+}
+.ds-m-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.ds-m-dialog-title { margin: 0; color: #0f172a; font-size: 18px; }
+.ds-m-dialog-close {
+  padding: 4px 9px;
+  color: #64748b;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+}
+.ds-m-dialog-close:hover { color: #0f172a; background: #f1f5f9; }
+.ds-m-dialog-body { display: grid; gap: 18px; padding: 20px 22px; overflow-y: auto; }
+.ds-m-dialog-section { padding: 0; }
+.ds-m-dialog-heading { margin: 0 0 12px; color: #1e293b; font-size: 14px; }
+.ds-m-clause-list { display: grid; gap: 10px; }
+.ds-m-clause-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 76px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+.ds-m-field-select,
+.ds-m-operator-select,
+.ds-m-performance-field select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 34px;
+  padding: 5px 8px;
+  color: #0f172a;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+}
+.ds-m-clause-remove,
+.ds-m-button {
+  min-height: 34px;
+  padding: 6px 12px;
+  color: #334155;
+  cursor: pointer;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+}
+.ds-m-clause-remove:hover,
+.ds-m-button:hover { background: #f8fafc; }
+.ds-m-add-clause { margin-top: 12px; }
+.ds-m-dialog-empty { margin: 0; color: #64748b; font-size: 13px; }
+.ds-m-performance-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.ds-m-performance-group { min-width: 0; padding: 12px; margin: 0; border: 1px solid #e2e8f0; border-radius: 6px; }
+.ds-m-performance-group legend { padding: 0 4px; color: #1e293b; font-weight: 600; }
+.ds-m-performance-field { display: grid; gap: 5px; margin-top: 10px; color: #475569; font-size: 13px; }
+.ds-m-dialog-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 22px; border-top: 1px solid #e2e8f0; }
+.ds-m-dialog-actions { display: flex; gap: 8px; }
+.ds-m-button-primary { color: #ffffff; background: #2563eb; border-color: #2563eb; }
+.ds-m-button-primary:hover { background: #1d4ed8; }
+.ds-m-button-danger { color: #b91c1c; }
+.ds-m-button:disabled { cursor: not-allowed; opacity: 0.5; }
+.ds-m-field-select:focus-visible,
+.ds-m-operator-select:focus-visible,
+.ds-m-performance-field select:focus-visible,
+.ds-m-button:focus-visible,
+.ds-m-clause-remove:focus-visible,
+.ds-m-dialog-close:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+@media (max-width: 640px) {
+  .ds-m-clause-row { grid-template-columns: minmax(0, 1fr) 70px; }
+  .ds-m-clause-row .ds-m-field-select:last-of-type { grid-column: 1; }
+  .ds-m-performance-grid { grid-template-columns: 1fr; }
+}
+
+
+/* The model editor fills the canvas area: relationships/joins on top, the preview grid below (it used to collapse to nothing) */
+.ds-m-model-editor {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.ds-m-model-editor-canvas {
+  flex: 1 1 55%;
+  min-height: 200px;
+  overflow: auto;
+}
+
+.ds-m-model-preview {
+  flex: 1 1 45%;
+  min-height: 140px;
+  overflow: auto;
+  border-top: 1px solid var(--border-card, #d4d4d4);
+}
+
+.ds-canvas > .ds-m-model-editor {
+  width: 100%;
+  align-self: stretch;
+}
+
+/* Physical layer: breadcrumb, table cards, union nodes, join icons (like the logical canvas boxes) */
+.ds-m-physical { display: flex; flex-direction: column; gap: 10px; padding: 10px 14px; font-size: 12px; color: var(--text-strong, #333333); }
+.ds-m-physical-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ds-m-physical-breadcrumb { display: flex; align-items: center; gap: 6px; }
+.ds-m-physical-back,
+.ds-m-physical-new-union { padding: 3px 10px; border: 1px solid var(--border-card, #d4d4d4); border-radius: 2px; color: #1f4e79; background: #ffffff; font: inherit; cursor: pointer; }
+.ds-m-physical-back:hover,
+.ds-m-physical-new-union:hover { background: #eef3f8; }
+.ds-m-physical-logical-name { font-weight: 700; }
+.ds-m-physical-help { margin: 0; color: var(--text-muted, #666666); }
+.ds-m-physical-flow { display: flex; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+.ds-m-physical-root-stack { display: flex; flex-direction: column; gap: 6px; }
+.ds-m-physical-table { display: flex; flex-direction: column; gap: 2px; min-width: 150px; padding: 8px 12px; border: 1px solid var(--border-card, #d4d4d4); border-radius: 2px; background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.ds-m-physical-table-root { border-color: #4e79a7; background: #f3f7fb; }
+.ds-m-physical-table-name { font-weight: 700; }
+.ds-m-physical-table-detail { color: var(--text-muted, #666666); font-size: 11px; }
+.ds-m-physical-table-badge { align-self: flex-start; padding: 0 6px; border-radius: 8px; color: #ffffff; background: #4e79a7; font-size: 10px; }
+.ds-m-physical-union { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 6px 12px; border: 1px dashed #4e79a7; border-radius: 2px; background: #f9fbfd; font: inherit; text-align: left; cursor: pointer; }
+.ds-m-physical-join { align-self: center; display: inline-flex; }
+
+/* the Model preview scrolls inside its box instead of clipping its rows */
+.ds-m-model-preview { display: flex; flex-direction: column; min-height: 0; }
+.ds-m-model-preview .ds-data-grid { flex: 1 1 auto; height: auto; min-height: 0; overflow: auto; }
+.ds-m-model-preview .ds-data-grid-scroll { height: auto; max-height: 100%; overflow: auto; }
+
+/* SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Prateek Bhargava */

@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChartLane embedding harness</title>
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #172033;
+      background: #f4f6fa;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.8rem;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 1.15rem;
+    }
+
+    p {
+      line-height: 1.5;
+    }
+
+    .intro {
+      margin: 0 0 24px;
+      color: #536078;
+    }
+
+    .card {
+      margin-bottom: 20px;
+      padding: 20px;
+      border: 1px solid #d9e0ec;
+      border-radius: 10px;
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(23, 32, 51, 0.04);
+    }
+
+    .fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      min-width: 0;
+    }
+
+    .field-wide {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #b9c5d8;
+      border-radius: 6px;
+      color: inherit;
+      background: #ffffff;
+      font: inherit;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus,
+    button:focus {
+      outline: 3px solid rgba(45, 108, 223, 0.25);
+      outline-offset: 1px;
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.85rem;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 38px;
+      margin-top: 24px;
+      font-weight: 500;
+    }
+
+    .checkbox-label input {
+      width: 17px;
+      height: 17px;
+      margin: 0;
+    }
+
+    .actions,
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .actions {
+      margin-top: 16px;
+    }
+
+    button {
+      padding: 9px 14px;
+      border: 1px solid #b9c5d8;
+      border-radius: 6px;
+      color: #172033;
+      background: #eef2f8;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 600;
+    }
+
+    button:hover:not(:disabled) {
+      background: #e2e9f4;
+    }
+
+    button:disabled {
+      cursor: wait;
+      opacity: 0.6;
+    }
+
+    button.primary {
+      border-color: #245bb5;
+      color: #ffffff;
+      background: #2d6cdf;
+    }
+
+    button.primary:hover:not(:disabled) {
+      background: #245bb5;
+    }
+
+    .api-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+
+    .api-section {
+      margin-bottom: 18px;
+    }
+
+    .api-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .api-section h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+    }
+
+    .host {
+      min-height: 420px;
+      overflow: hidden;
+      border: 1px solid #d9e0ec;
+      border-radius: 8px;
+      background: #f8faff;
+    }
+
+    .host > .empty {
+      margin: 0;
+      padding: 28px;
+      color: #68758c;
+    }
+
+    #host chartlane-viz {
+      display: block;
+      width: 100%;
+      height: 640px;
+    }
+
+    #log {
+      min-height: 180px;
+      max-height: 360px;
+      margin: 0;
+      padding: 14px;
+      overflow: auto;
+      border: 1px solid #d9e0ec;
+      border-radius: 8px;
+      color: #dce7fa;
+      background: #172033;
+      font: 0.82rem/1.45 ui-monospace, SFMono-Regular, Consolas, monospace;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .hint {
+      margin: 8px 0 0;
+      color: #68758c;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 640px) {
+      main {
+        padding: 14px;
+      }
+
+      .card {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>ChartLane embedding harness</h1>
+      <p class="intro">
+        Load an embedded view, exercise the <code>&lt;chartlane-viz&gt;</code> API,
+        and inspect events and results below.
+      </p>
+    </header>
+
+    <section class="card" aria-labelledby="view-settings-heading">
+      <h2 id="view-settings-heading">View settings</h2>
+      <div class="fields">
+        <div class="field field-wide">
+          <label for="chartlane-url">ChartLane URL</label>
+          <input id="chartlane-url" type="url" value="http://localhost:8750" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="wb-id">Workbook id</label>
+          <input id="wb-id" type="text" autocomplete="off" placeholder="Workbook id">
+        </div>
+        <div class="field">
+          <label for="view-name">View name</label>
+          <input id="view-name" type="text" autocomplete="off" placeholder="View name">
+        </div>
+        <div class="field">
+          <label for="toolbar">Toolbar</label>
+          <select id="toolbar">
+            <option value="top" selected>top</option>
+            <option value="bottom">bottom</option>
+            <option value="no">no</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="device">Device</label>
+          <select id="device">
+            <option value="desktop" selected>desktop</option>
+            <option value="tablet">tablet</option>
+            <option value="phone">phone</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="checkbox-label" for="hide-tabs">
+            <input id="hide-tabs" type="checkbox">
+            Hide tabs
+          </label>
+        </div>
+        <div class="field field-wide">
+          <label for="token">JWT token <span class="hint">(optional)</span></label>
+          <textarea id="token" autocomplete="off" spellcheck="false" placeholder="Paste a connected-app JWT here"></textarea>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="load" class="primary" type="button">Load</button>
+      </div>
+      <p class="hint">
+        The embed library is loaded once. Clicking Load again replaces the view in the host.
+      </p>
+    </section>
+
+    <section class="card" aria-labelledby="api-heading">
+      <h2 id="api-heading">Element API</h2>
+
+      <div class="api-section">
+        <h3>Filters</h3>
+        <div class="api-grid">
+          <div class="field">
+            <label for="f-field">Filter field</label>
+            <input id="f-field" type="text" autocomplete="off" placeholder="Field name">
+          </div>
+          <div class="field">
+            <label for="f-values">Values (comma separated)</label>
+            <input id="f-values" type="text" autocomplete="off" placeholder="East, West">
+          </div>
+          <div class="button-row">
+            <button id="f-apply" type="button">Apply filter</button>
+            <button id="f-clear" type="button">Clear filter</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="api-section">
+        <h3>Parameters</h3>
+        <div class="api-grid">
+          <div class="field">
+            <label for="p-name">Parameter name</label>
+            <input id="p-name" type="text" autocomplete="off" placeholder="Parameter name">
+          </div>
+          <div class="field">
+            <label for="p-value">Parameter value</label>
+            <input id="p-value" type="text" autocomplete="off" placeholder="Value">
+          </div>
+          <div class="button-row">
+            <button id="p-set" type="button">Change parameter</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="api-section">
+        <h3>Data and exports</h3>
+        <div class="button-row">
+          <button id="summary" type="button">Get summary data</button>
+          <button id="exp-png" type="button">Export image</button>
+          <button id="exp-pdf" type="button">Export PDF</button>
+          <button id="refresh" type="button">Refresh</button>
+          <button id="revert" type="button">Revert all</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="embedded-view-heading">
+      <h2 id="embedded-view-heading">Embedded view</h2>
+      <div id="host" class="host">
+        <p class="empty">Enter a workbook id and view name, then click Load.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="log-heading">
+      <h2 id="log-heading">Event log</h2>
+      <pre id="log" aria-live="polite"></pre>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var eventNames = [
+        "ready",
+        "firstinteractive",
+        "filterchanged",
+        "parameterchanged",
+        "markselectionchanged"
+      ];
+      var activeViz = null;
+      var embedScriptPromise = null;
+      var embedScriptUrl = null;
+
+      function byId(id) {
+        return document.getElementById(id);
+      }
+
+      function formatValue(value) {
+        if (value === undefined) {
+          return "undefined";
+        }
+        try {
+          var json = JSON.stringify(value);
+          return json === undefined ? String(value) : json;
+        } catch (error) {
+          return String(value);
+        }
+      }
+
+      function errorText(error) {
+        if (error && typeof error.message === "string") {
+          return error.message;
+        }
+        return formatValue(error);
+      }
+
+      function appendLog(message) {
+        var log = byId("log");
+        log.textContent += "[" + new Date().toISOString() + "] " + message + "\n";
+        log.scrollTop = log.scrollHeight;
+      }
+
+      function normalizedChartLaneUrl() {
+        return byId("chartlane-url").value.trim().replace(/\/+$/, "");
+      }
+
+      function ensureEmbedScript(chartlaneUrl) {
+        var scriptUrl = chartlaneUrl + "/embed/chartlane-embed.js";
+
+        if (embedScriptPromise) {
+          if (embedScriptUrl !== scriptUrl) {
+            appendLog(
+              "load: reusing the already loaded embed library from " + embedScriptUrl
+            );
+          }
+          return embedScriptPromise;
+        }
+
+        embedScriptUrl = scriptUrl;
+        embedScriptPromise = new Promise(function (resolve, reject) {
+          var script = document.createElement("script");
+          script.id = "chartlane-embed-library";
+          script.src = scriptUrl;
+          script.async = true;
+
+          script.onload = function () {
+            appendLog("library result: loaded " + scriptUrl);
+            resolve();
+          };
+
+          script.onerror = function () {
+            embedScriptPromise = null;
+            embedScriptUrl = null;
+            if (script.parentNode) {
+              script.parentNode.removeChild(script);
+            }
+            reject(new Error("Unable to load " + scriptUrl));
+          };
+
+          document.head.appendChild(script);
+        });
+
+        return embedScriptPromise;
+      }
+
+      function buildEmbedSrc(chartlaneUrl, workbookId, viewName, toolbar, hideTabs, device) {
+        var query = [":toolbar=" + encodeURIComponent(toolbar)];
+        if (hideTabs) {
+          query.push(":tabs=no");
+        }
+        query.push(":device=" + encodeURIComponent(device));
+
+        return chartlaneUrl +
+          "/server#/embed/" +
+          encodeURIComponent(workbookId) +
+          "/" +
+          encodeURIComponent(viewName) +
+          "?" +
+          query.join("&");
+      }
+
+      function wireEvents(viz) {
+        eventNames.forEach(function (eventName) {
+          viz.addEventListener(eventName, function (event) {
+            var detail = event && event.detail;
+            var suffix = detail === undefined ? "" : " " + formatValue(detail);
+            appendLog("event " + eventName + suffix);
+          });
+        });
+      }
+
+      async function callApi(label, methodName, args) {
+        try {
+          if (!activeViz) {
+            throw new Error("No embedded view is loaded");
+          }
+          if (typeof activeViz[methodName] !== "function") {
+            throw new Error("The embedded element does not provide " + methodName);
+          }
+
+          var result = await activeViz[methodName].apply(activeViz, args);
+          appendLog(label + " result: " + formatValue(result));
+        } catch (error) {
+          appendLog(label + " error: " + errorText(error));
+        }
+      }
+
+      byId("load").addEventListener("click", async function () {
+        var loadButton = byId("load");
+        loadButton.disabled = true;
+
+        try {
+          var chartlaneUrl = normalizedChartLaneUrl();
+          var workbookId = byId("wb-id").value.trim();
+          var viewName = byId("view-name").value.trim();
+
+          if (!chartlaneUrl) {
+            throw new Error("ChartLane URL is required");
+          }
+          if (!workbookId) {
+            throw new Error("Workbook id is required");
+          }
+          if (!viewName) {
+            throw new Error("View name is required");
+          }
+
+          var toolbar = byId("toolbar").value;
+          var hideTabs = byId("hide-tabs").checked;
+          var device = byId("device").value;
+          var token = byId("token").value.trim();
+          var src = buildEmbedSrc(
+            chartlaneUrl,
+            workbookId,
+            viewName,
+            toolbar,
+            hideTabs,
+            device
+          );
+
+          await ensureEmbedScript(chartlaneUrl);
+
+          var viz = document.createElement("chartlane-viz");
+          viz.setAttribute("src", src);
+          viz.setAttribute("toolbar", toolbar);
+          viz.setAttribute("device", device);
+          if (hideTabs) {
+            viz.setAttribute("hide-tabs", "");
+          }
+          if (token) {
+            viz.setAttribute("token", token);
+          }
+          wireEvents(viz);
+
+          var host = byId("host");
+          while (host.firstChild) {
+            host.removeChild(host.firstChild);
+          }
+          host.appendChild(viz);
+          activeViz = viz;
+          appendLog("load result: created <chartlane-viz> with src " + src);
+        } catch (error) {
+          appendLog("load error: " + errorText(error));
+        } finally {
+          loadButton.disabled = false;
+        }
+      });
+
+      byId("f-apply").addEventListener("click", function () {
+        var field = byId("f-field").value.trim();
+        var values = byId("f-values").value
+          .split(",")
+          .map(function (value) { return value.trim(); })
+          .filter(function (value) { return value.length > 0; });
+        callApi("Apply filter", "applyFilterAsync", [
+          field,
+          values,
+          { exclude: false }
+        ]);
+      });
+
+      byId("f-clear").addEventListener("click", function () {
+        callApi("Clear filter", "clearFilterAsync", [
+          byId("f-field").value.trim()
+        ]);
+      });
+
+      byId("p-set").addEventListener("click", function () {
+        callApi("Change parameter", "changeParameterValueAsync", [
+          byId("p-name").value.trim(),
+          byId("p-value").value
+        ]);
+      });
+
+      byId("summary").addEventListener("click", function () {
+        callApi("Get summary data", "getSummaryDataAsync", []);
+      });
+
+      byId("exp-png").addEventListener("click", function () {
+        callApi("Export image", "exportImageAsync", []);
+      });
+
+      byId("exp-pdf").addEventListener("click", function () {
+        callApi("Export PDF", "exportPDFAsync", []);
+      });
+
+      byId("refresh").addEventListener("click", function () {
+        callApi("Refresh", "refreshDataAsync", []);
+      });
+
+      byId("revert").addEventListener("click", function () {
+        callApi("Revert all", "revertAllAsync", []);
+      });
+
+      appendLog("Harness ready.");
+    }());
+  </script>
+</body>
+</html>

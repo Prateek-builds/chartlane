@@ -1,0 +1,177 @@
+.srv-import-button,
+.srv-import-action {
+  border: 1px solid #c7cfda;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #243447;
+  cursor: pointer;
+  font: inherit;
+  padding: 0.45rem 0.8rem;
+}
+
+.srv-import-button:hover,
+.srv-import-action:hover:not(:disabled) {
+  background: #f2f6fa;
+}
+
+.srv-import-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.srv-import-action-primary {
+  border-color: #276fbf;
+  background: #276fbf;
+  color: #ffffff;
+}
+
+.srv-import-action-primary:hover:not(:disabled) {
+  background: #1f5fa7;
+}
+
+.srv-import-backdrop {
+  align-items: center;
+  background: rgba(20, 31, 44, 0.45);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 1.5rem;
+  position: fixed;
+  z-index: 1000;
+}
+
+.srv-import-dialog {
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 16px 48px rgba(20, 31, 44, 0.25);
+  max-height: calc(100vh - 3rem);
+  max-width: 42rem;
+  overflow: auto;
+  width: 100%;
+}
+
+.srv-import-panel {
+  color: #243447;
+  padding: 1.25rem;
+}
+
+.srv-import-title {
+  font-size: 1.2rem;
+  margin: 0 0 1rem;
+}
+
+.srv-import-file {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+}
+
+.srv-import-alert {
+  background: #fff0f0;
+  border-left: 3px solid #c43d3d;
+  color: #8d2626;
+  margin: 1rem 0 0;
+  padding: 0.65rem 0.8rem;
+}
+
+.srv-import-report {
+  border: 1px solid #dce2ea;
+  border-radius: 6px;
+  margin-top: 1rem;
+  padding: 0.85rem;
+}
+
+.srv-import-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  font-weight: 600;
+}
+
+.srv-import-count-green {
+  color: #287a46;
+}
+
+.srv-import-count-amber {
+  color: #9a6500;
+}
+
+.srv-import-count-red {
+  color: #b33232;
+}
+
+.srv-import-entries {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+
+.srv-import-entry {
+  border-top: 1px solid #e7ebf0;
+  padding: 0.65rem 0;
+}
+
+.srv-import-entry-head {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.srv-import-entry-kind {
+  color: #65758b;
+}
+
+.srv-import-entry-name {
+  overflow-wrap: anywhere;
+}
+
+.srv-import-entry-code {
+  background: #f2f4f7;
+  border-radius: 3px;
+  display: inline-block;
+  margin-top: 0.35rem;
+  padding: 0.15rem 0.35rem;
+}
+
+.srv-import-entry-message {
+  margin: 0.35rem 0 0;
+  white-space: pre-wrap;
+}
+
+.srv-import-green {
+  color: #65758b;
+  margin: 0.5rem 0 0;
+}
+
+.srv-import-replace {
+  align-items: center;
+  display: flex;
+  gap: 0.55rem;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+
+.srv-import-actions {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.srv-import-saved {
+  border-top: 1px solid #dce2ea;
+  margin-top: 1rem;
+  padding-top: 0.8rem;
+}
+
+.srv-import-links {
+  display: flex;
+  gap: 1rem;
+}
+
+.srv-import-link {
+  color: #276fbf;
+  font-weight: 600;
+}
+
+/* SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Prateek Bhargava */

@@ -1,0 +1,144 @@
+.srv-project-tree {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  color: var(--text-strong, #333333);
+  background: transparent;
+  font-family: var(--font-ui, Arial, "Helvetica Neue", Helvetica, sans-serif);
+  font-size: 12px;
+}
+
+.srv-tree-all {
+  display: flex;
+  width: 100%;
+  min-height: 26px;
+  align-items: center;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 0;
+  color: var(--text-strong, #333333);
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.srv-tree-all-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.srv-tree-list,
+.srv-tree-children {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.srv-tree-children {
+  padding-left: 14px;
+}
+
+.srv-tree-item {
+  margin: 0;
+  padding: 0;
+}
+
+.srv-tree-node {
+  display: flex;
+  min-height: 26px;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  border-radius: 0;
+  color: var(--text-strong, #333333);
+  background: transparent;
+  outline: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.srv-tree-all:hover,
+.srv-tree-node:hover {
+  background: var(--hover, #e6e6e6);
+}
+
+.srv-tree-all-selected,
+.srv-tree-node-selected {
+  color: var(--text-strong, #333333);
+  background: var(--select, #cfe3f3);
+  font-weight: 400;
+}
+
+.srv-tree-all:focus-visible,
+.srv-tree-node:focus-visible,
+.srv-tree-toggle:focus-visible {
+  outline: 1px dotted var(--text-strong, #333333);
+  outline-offset: -1px;
+}
+
+.srv-tree-toggle {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  color: var(--text-muted, #666666);
+  background: transparent;
+  cursor: pointer;
+}
+
+.srv-tree-toggle:hover {
+  color: var(--text-strong, #333333);
+}
+
+.srv-tree-toggle-spacer {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+}
+
+.srv-tree-name {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.srv-tree-lock {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  color: var(--text-muted, #666666);
+}
+
+.srv-tree-count {
+  min-width: 20px;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--text-muted, #666666);
+  background: transparent;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  line-height: 16px;
+  text-align: center;
+}
+
+.srv-tree-node-selected .srv-tree-count {
+  color: var(--text-muted, #666666);
+  background: transparent;
+}
+
+/* SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Prateek Bhargava */

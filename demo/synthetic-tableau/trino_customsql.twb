@@ -1,0 +1,136 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<!-- Synthetic: Trino, custom SQL with a parameter inside, initial SQL with placeholders, datetime parameter, table-calc formulas. -->
+<workbook original-version='18.1' source-build='2023.1.0 (20231.23.0309.1544)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <column caption='Region Filter' datatype='string' name='[Parameter 1]' param-domain-type='list' role='measure' type='nominal' value='&quot;EMEA&quot;'>
+        <calculation class='tableau' formula='&quot;EMEA&quot;' />
+        <members>
+          <member value='&quot;EMEA&quot;' />
+          <member value='&quot;APAC&quot;' />
+        </members>
+      </column>
+      <column caption='Cutoff' datatype='datetime' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-01-01 00:00:00#'>
+        <calculation class='tableau' formula='#2024-01-01 00:00:00#' />
+      </column>
+      <column caption='Rate' datatype='real' name='[Parameter 3]' param-domain-type='range' role='measure' type='quantitative' value='0.5'>
+        <calculation class='tableau' formula='0.5' />
+        <range granularity='0.1' max='1' min='0' />
+      </column>
+    </datasource>
+    <datasource caption='Revenue (custom SQL)' inline='true' name='federated.1t9x3k' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='trino.example.internal' name='trino.0k2m8p'>
+            <connection authentication='username' catalog='hive' class='trino' one-time-sql='CALL audit.register_user(&apos;[TableauServerUser]&apos;)' port='8443' schema='finance' server='trino.example.internal' sslmode='require' username='svc_chartlane_test' />
+          </named-connection>
+        </named-connections>
+        <relation connection='trino.0k2m8p' name='Custom SQL Query' type='text'>WITH base AS (
+  SELECT region, product, order_date, revenue
+  FROM hive.finance.revenue
+  WHERE region = &lt;[Parameters].[Parameter 1]&gt;
+)
+SELECT region, product, order_date, revenue FROM base</relation>
+        <metadata-records>
+          <metadata-record class='column'><remote-name>region</remote-name><local-name>[region]</local-name><parent-name>[Custom SQL Query]</parent-name><ordinal>1</ordinal><local-type>string</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>product</remote-name><local-name>[product]</local-name><parent-name>[Custom SQL Query]</parent-name><ordinal>2</ordinal><local-type>string</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>order_date</remote-name><local-name>[order_date]</local-name><parent-name>[Custom SQL Query]</parent-name><ordinal>3</ordinal><local-type>date</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>revenue</remote-name><local-name>[revenue]</local-name><parent-name>[Custom SQL Query]</parent-name><ordinal>4</ordinal><local-type>real</local-type></metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <date-options start-of-week='monday' />
+      <filter class='categorical' column='[federated.1t9x3k].[none:region:nk]'>
+        <groupfilter function='member' level='[none:region:nk]' member='&quot;EMEA&quot;' />
+      </filter>
+      <column datatype='string' name='[region]' role='dimension' type='nominal' />
+      <column datatype='string' name='[product]' role='dimension' type='nominal' />
+      <column datatype='date' name='[order_date]' role='dimension' type='ordinal' />
+      <column datatype='real' name='[revenue]' role='measure' type='quantitative' />
+      <column caption='Moving Revenue' datatype='real' name='[Calculation_2001]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='WINDOW_AVG(SUM([revenue]), -2, 0)' />
+      </column>
+      <column caption='Revenue Rank' datatype='integer' name='[Calculation_2002]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='RANK(SUM([revenue]), &apos;desc&apos;)' />
+      </column>
+      <column caption='Prior Month' datatype='real' name='[Calculation_2003]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='LOOKUP(SUM([revenue]), -1)' />
+      </column>
+      <column caption='Revenue Share' datatype='real' name='[Calculation_2004]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM([revenue]) / TOTAL(SUM([revenue])) * [Parameters].[Parameter 3]' />
+      </column>
+      <column caption='After Cutoff' datatype='boolean' name='[Calculation_2005]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[order_date] &gt; [Parameters].[Parameter 2]' />
+      </column>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Revenue by Product'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Revenue (custom SQL)' name='federated.1t9x3k' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1t9x3k'>
+            <column-instance column='[product]' derivation='None' name='[none:product:nk]' pivot='key' type='nominal' />
+            <column-instance column='[order_date]' derivation='Month-Trunc' name='[tmn:order_date:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_2001]' derivation='User' name='[usr:Calculation_2001:qk]' pivot='key' type='quantitative'>
+              <table-calc ordering-type='Field'><order field='[federated.1t9x3k].[tmn:order_date:qk]' /></table-calc>
+            </column-instance>
+            <column-instance column='[Calculation_2002]' derivation='User' name='[usr:Calculation_2002:qk]' pivot='key' type='quantitative'>
+              <table-calc ordering-type='Columns' />
+            </column-instance>
+            <column-instance column='[Calculation_2003]' derivation='User' name='[usr:Calculation_2003:qk]' pivot='key' type='quantitative'>
+              <table-calc ordering-type='RowsInPane' />
+            </column-instance>
+            <column-instance column='[revenue]' derivation='Sum' name='[sum:revenue:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[revenue]' derivation='Stdev' name='[std:revenue:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Line' />
+            <encodings>
+              <detail column='[federated.1t9x3k].[none:product:nk]' />
+              <detail column='[federated.1t9x3k].[std:revenue:qk]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([federated.1t9x3k].[usr:Calculation_2001:qk] + [federated.1t9x3k].[usr:Calculation_2002:qk] + [federated.1t9x3k].[usr:Calculation_2003:qk])</rows>
+        <cols>[federated.1t9x3k].[tmn:order_date:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Share Table'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Revenue (custom SQL)' name='federated.1t9x3k' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1t9x3k'>
+            <column-instance column='[region]' derivation='None' name='[none:region:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_2004]' derivation='User' name='[usr:Calculation_2004:qk]' pivot='key' type='quantitative'>
+              <table-calc ordering-type='Rows' />
+            </column-instance>
+            <column-instance column='[Calculation_2005]' derivation='None' name='[none:Calculation_2005:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.1t9x3k].[none:Calculation_2005:nk]'>
+            <groupfilter function='member' level='[none:Calculation_2005:nk]' member='true' />
+          </filter>
+          <aggregation value='true' />
+        </view>
+        <panes>
+          <pane><view><breakdown value='auto' /></view><mark class='Text' />
+            <encodings><text column='[federated.1t9x3k].[usr:Calculation_2004:qk]' /></encodings></pane>
+        </panes>
+        <rows>[federated.1t9x3k].[none:region:nk]</rows>
+        <cols>[federated.1t9x3k].[none:Calculation_2005:nk]</cols>
+      </table>
+    </worksheet>
+  </worksheets>
+  <windows source-height='30'>
+    <window class='worksheet' name='Revenue by Product'><cards /></window>
+    <window class='worksheet' name='Share Table'><cards /></window>
+  </windows>
+</workbook>

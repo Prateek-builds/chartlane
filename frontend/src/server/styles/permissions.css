@@ -1,0 +1,194 @@
+.srv-permission-matrix {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--srv-border, #d9dfe7);
+  border-radius: 6px;
+  background: var(--srv-surface, #ffffff);
+  color: var(--srv-ink, #1b2430);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+}
+
+.srv-permission-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+.srv-permission-table th,
+.srv-permission-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--srv-border, #d9dfe7);
+  vertical-align: middle;
+}
+
+.srv-permission-table thead th {
+  background: var(--srv-panel, #f4f6f9);
+  color: var(--srv-muted, #6b7787);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.srv-permission-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.srv-permission-table tbody tr:hover {
+  background: var(--srv-panel, #f4f6f9);
+}
+
+.srv-permission-grantee-heading {
+  min-width: 200px;
+  text-align: left !important;
+}
+
+.srv-permission-capability-heading {
+  min-width: 84px;
+  max-width: 110px;
+  padding-right: 6px !important;
+  padding-left: 6px !important;
+  font-size: 11px !important;
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-align: center;
+}
+
+.srv-permission-grantee-cell {
+  min-width: 200px;
+}
+
+.srv-permission-grantee {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.srv-permission-grantee-icon {
+  flex: 0 0 auto;
+  color: var(--srv-muted, #6b7787);
+}
+
+.srv-permission-grantee-name {
+  overflow: hidden;
+  color: var(--srv-ink, #1b2430);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.srv-permission-value {
+  min-width: 64px;
+  text-align: center;
+}
+
+.srv-permission-cell,
+.srv-permission-remove {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  appearance: none;
+}
+
+.srv-permission-cell {
+  width: 32px;
+  height: 28px;
+  color: var(--srv-muted, #6b7787);
+  cursor: pointer;
+}
+
+.srv-permission-cell:not(:disabled):hover {
+  border-color: var(--srv-border, #d9dfe7);
+  background: var(--srv-surface, #ffffff);
+}
+
+.srv-permission-cell--allow {
+  color: var(--srv-ok, #1e8e5a);
+}
+
+.srv-permission-cell--deny {
+  color: var(--srv-danger, #c0392b);
+}
+
+.srv-permission-cell:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.srv-permission-cell:focus-visible,
+.srv-permission-remove:focus-visible {
+  outline: 2px solid var(--srv-accent, #2f6fed);
+  outline-offset: 2px;
+}
+
+.srv-permission-actions-heading,
+.srv-permission-remove-cell {
+  width: 44px;
+  min-width: 44px;
+  text-align: center;
+}
+
+.srv-permission-remove {
+  width: 28px;
+  height: 28px;
+  color: var(--srv-muted, #6b7787);
+  cursor: pointer;
+}
+
+.srv-permission-remove:hover {
+  background: #fdf0ef;
+  color: var(--srv-danger, #c0392b);
+}
+
+.srv-permission-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.srv-permission-template-row {
+  margin-top: 4px;
+  padding-left: 24px;
+}
+
+.srv-permission-template {
+  min-width: 96px;
+  max-width: 100%;
+  padding: 2px 4px;
+  font-size: 12px;
+}
+
+.srv-permission-empty {
+  margin: 12px 4px;
+  color: var(--srv-muted, #5b6573);
+  font-size: 13px;
+}
+
+.srv-permission-grantee-heading,
+.srv-permission-grantee-cell {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--srv-surface, #ffffff);
+}
+
+.srv-permission-table thead .srv-permission-grantee-heading {
+  background: var(--srv-panel, #f4f6f9);
+}
+
+/* SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Prateek Bhargava */

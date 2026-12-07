@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Prateek Bhargava
+appId: com.chartlane.desktop
+productName: ChartLane Desktop
+
+directories:
+  output: release
+
+files:
+  - dist/**
+
+extraResources:
+  - from: backend-bin/
+    to: backend/
+  - from: ../frontend/dist
+    to: web/
+
+mac:
+  identity: null
+  target:
+    - target: dmg
+      arch:
+        - arm64
+        - x64
+
+win:
+  target:
+    - nsis
+    - msi
+
+publish:
+  provider: generic
+  url: https://updates.example.invalid/chartlane-desktop

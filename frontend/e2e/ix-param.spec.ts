@@ -1,0 +1,30 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Prateek Bhargava
+import { test, expect } from '@playwright/test'
+test('ix-param-1: parameter menu shows a control card, edits, duplicates, deletes with confirmation', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByTestId('field-Sales')).toBeVisible()
+  await page.getByRole('button', { name: /create|add|\+/i }).first().click()
+  await page.getByText('Create Parameter…').first().click()
+  await page.getByTestId('param-name').fill('Top N')
+  await page.getByTestId('param-ok').click()
+  const item = page.getByTestId('param-Top N')
+  await expect(item).toBeVisible()
+  await item.click({ button: 'right' })
+  await page.getByTestId('dp-param-show').click()
+  await expect(page.getByTestId('param-card-Top N')).toBeVisible()
+  await expect(page.getByTestId('param-card-title')).toHaveText('Top N')
+  await item.click({ button: 'right' })
+  await page.getByTestId('dp-param-edit').click()
+  await expect(page.getByTestId('param-name')).toHaveValue('Top N')
+  await page.keyboard.press('Escape')
+  await item.click({ button: 'right' })
+  await page.getByTestId('dp-param-duplicate').click()
+  await expect(page.getByTestId('param-Top N (copy)')).toBeVisible()
+  let asked = ''
+  page.once('dialog', (d) => { asked = d.message(); void d.accept() })
+  await page.getByTestId('param-Top N (copy)').click({ button: 'right' })
+  await page.getByTestId('dp-param-delete').click()
+  await expect(page.getByTestId('param-Top N (copy)')).toHaveCount(0)
+  expect(asked).toContain('Delete parameter')
+})

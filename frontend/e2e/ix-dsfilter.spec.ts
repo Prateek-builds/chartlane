@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Prateek Bhargava
+import { test, expect } from '@playwright/test'
+test.skip(process.env.MOCK === '1', 'needs the real Sample Sales backend (E2E_API_PORT=8761 with a real uvicorn)')
+test('ix-datasource-4: data source filters apply to the preview grid; Edit and Remove work', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByTestId('field-Sales')).toBeVisible()
+  await page.getByText('Data Source', { exact: true }).click()
+  const grid = page.getByTestId('ds-grid')
+  await expect(grid).toContainText('Central', { timeout: 15000 }).catch(() => undefined)
+  await page.getByTestId('ds-filters-button').click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Add…' }).click()
+  await page.getByTestId('dsf-field-Region').click()
+  await page.getByTestId('dsf-members').getByLabel('East').check()
+  await page.getByTestId('dsf-members').getByLabel('South').check()
+  await page.getByRole('button', { name: 'Add filter' }).click()
+  await expect(page.getByTestId('dsf-row')).toContainText('Region: East, South')
+  await expect(page.getByTestId('dsf-edit')).toBeVisible()
+  await page.getByRole('button', { name: 'OK', exact: true }).click()
+  await expect.poll(async () => (await grid.innerText()).includes('Central') || (await grid.innerText()).includes('West'), { timeout: 15000 }).toBe(false)
+  await expect(grid).toContainText('East')
+  await page.getByTestId('ds-filters-button').click()
+  await page.getByTestId('dsf-remove').click()
+  await page.getByRole('button', { name: 'OK', exact: true }).click()
+  await expect.poll(async () => (await grid.innerText()).includes('Central') || (await grid.innerText()).includes('West'), { timeout: 15000 }).toBe(true)
+})

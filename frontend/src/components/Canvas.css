@@ -1,0 +1,238 @@
+.chartlane-canvas {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  color: var(--text-strong, #333333);
+  background: #ffffff;
+  border: 1px solid var(--border-card, #d4d4d4);
+  border-radius: 0;
+  font-family: var(--font-chart, Arial, "Helvetica Neue", Helvetica, sans-serif);
+  font-size: 12px;
+}
+
+.chartlane-canvas * {
+  box-sizing: border-box;
+}
+
+.chartlane-canvas__header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  min-height: 42px;
+  padding: 8px 8px 0;
+  background: #ffffff;
+  border: 0;
+}
+
+.chartlane-canvas__title {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-title, Arial, "Helvetica Neue", Helvetica, sans-serif);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--text-strong, #333333);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chartlane-canvas__caption {
+  flex: none;
+  margin-left: auto;
+  color: var(--text-muted, #666666);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.chartlane-canvas__body {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  background: #ffffff;
+}
+
+.chartlane-canvas__body > * {
+  min-width: 0;
+  min-height: 0;
+}
+
+/* The canvas body owns the available size. Vega's intrinsic pixel dimensions
+   must not establish a second, larger layout area. */
+.chartlane-canvas__body [data-testid="vega-view"] {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.chartlane-canvas__body [data-testid="vega-view"] > * {
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+}
+
+.chartlane-canvas__body [data-testid="vega-view"] > :first-child,
+.chartlane-canvas__body [data-testid="vega-view"] .vega-view__chart,
+.chartlane-canvas__body [data-testid="vega-view"] .vega-embed {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.chartlane-canvas__body [data-testid="vega-view"] svg {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+}
+
+.chartlane-canvas__empty {
+  display: grid;
+  flex: 1 1 auto;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 24px;
+  color: var(--text-muted, #666666);
+  font-size: 14px;
+  text-align: center;
+}
+
+.chartlane-canvas__error {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 12px 0;
+  padding: 8px 10px;
+  color: var(--text-strong, #333333);
+  font-size: 14px;
+  background: #ffffff;
+  border: 0;
+  border-top: 3px solid #b60a1c;
+  border-radius: 0;
+}
+
+.chartlane-canvas__error span {
+  flex: 1;
+  min-width: 0;
+}
+
+.chartlane-canvas__error button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 10px;
+  color: var(--text-strong, #333333);
+  background: var(--bg-card, #fafafa);
+  border: 1px solid var(--border-card, #d4d4d4);
+  border-radius: 2px;
+  font-family: var(--font-ui, Arial, "Helvetica Neue", Helvetica, sans-serif);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.chartlane-canvas__error button:hover {
+  background: var(--hover, #e6e6e6);
+}
+
+.chartlane-canvas__error button:focus-visible {
+  outline: 2px solid var(--link, #196085);
+  outline-offset: 2px;
+}
+
+.chartlane-canvas__loading {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  gap: 14px;
+  padding: 0;
+  padding-top: 60px;
+}
+
+.chartlane-canvas__loading::before {
+  content: '';
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: var(--text-strong, #333333);
+  border-right-color: var(--text-strong, #333333);
+  animation: chartlane-spin 0.9s linear infinite;
+}
+
+.chartlane-canvas__shimmer {
+  display: none;
+}
+
+.chartlane-canvas__shimmer:nth-child(2) {
+  display: none;
+}
+
+.chartlane-canvas__shimmer:nth-child(3) {
+  display: none;
+}
+
+@keyframes chartlane-canvas-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes chartlane-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chartlane-canvas__shimmer {
+    display: none;
+  }
+
+  .chartlane-canvas__loading::before {
+    animation-duration: 3s;
+  }
+}
+
+.chartlane-canvas__body { position: relative; }
+.chartlane-axis-sort { position: absolute; top: 4px; left: 4px; z-index: 5; opacity: 0; border: 1px solid #bbb; background: #fff; border-radius: 3px; font-size: 12px; line-height: 1; padding: 2px 5px; cursor: pointer; }
+.chartlane-canvas__body:hover .chartlane-axis-sort, .chartlane-axis-sort:focus { opacity: 1; }
+
+.chartlane-canvas__body svg { user-select: none; -webkit-user-select: none; }
+
+/* SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Prateek Bhargava */

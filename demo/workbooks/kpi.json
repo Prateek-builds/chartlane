@@ -1,0 +1,919 @@
+{
+  "chartlane": "0.1",
+  "name": "KPI scorecard",
+  "datasources": [
+    {
+      "id": "ds_sample_sales",
+      "name": "Sample Sales"
+    }
+  ],
+  "calcs": [
+    {
+      "datasource": "ds_sample_sales",
+      "name": "Profit Ratio",
+      "formula": "SUM([Profit]) / SUM([Sales])"
+    },
+    {
+      "datasource": "ds_sample_sales",
+      "name": "Region Sales Share",
+      "formula": "SUM([Sales]) / AVG({FIXED [Region] : SUM([Sales])})"
+    },
+    {
+      "datasource": "ds_sample_sales",
+      "name": "Average Order Value",
+      "formula": "{INCLUDE [Order ID] : SUM([Sales])}"
+    },
+    {
+      "datasource": "ds_sample_sales",
+      "name": "Category Total Profit",
+      "formula": "{EXCLUDE [Sub-Category] : SUM([Profit])}"
+    },
+    {
+      "datasource": "ds_sample_sales",
+      "name": "Selected Metric",
+      "formula": "IF [Parameters].[Metric] = 'Sales' THEN SUM([Sales]) ELSE SUM([Profit]) END"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Top N",
+      "type": "integer",
+      "value": 5,
+      "allowed": {
+        "kind": "range",
+        "min": 3,
+        "max": 25,
+        "step": 1
+      }
+    },
+    {
+      "name": "Metric",
+      "type": "string",
+      "value": "Sales",
+      "allowed": {
+        "kind": "list",
+        "list": [
+          {
+            "value": "Sales",
+            "alias": "Sales"
+          },
+          {
+            "value": "Profit",
+            "alias": "Profit"
+          }
+        ]
+      }
+    }
+  ],
+  "sheets": {
+    "KPI Selected Metric": {
+      "datasource": "ds_sample_sales",
+      "columns": [],
+      "rows": [],
+      "marks": {
+        "type": "text",
+        "color": null,
+        "size": null,
+        "shape": null,
+        "angle": null,
+        "label": [
+          {
+            "field": "Selected Metric",
+            "agg": "NONE",
+            "discrete": false,
+            "date": null,
+            "tableCalc": null,
+            "alias": null
+          }
+        ],
+        "detail": [],
+        "tooltip": []
+      },
+      "measureValues": [],
+      "filters": [
+        {
+          "field": {
+            "field": "Order Date",
+            "agg": "NONE",
+            "discrete": true,
+            "date": null,
+            "tableCalc": null,
+            "alias": null
+          },
+          "kind": "relative_date",
+          "context": false,
+          "relative": {
+            "unit": "month",
+            "last": 12,
+            "anchor": "2024-12-31",
+            "includeCurrent": true
+          },
+          "show": true
+        }
+      ],
+      "sort": [],
+      "totals": {
+        "grandRow": false,
+        "grandColumn": false,
+        "subtotals": false
+      },
+      "dualAxis": false,
+      "format": {},
+      "title": "KPI Selected Metric"
+    },
+    "KPI Profit Ratio": {
+      "datasource": "ds_sample_sales",
+      "columns": [],
+      "rows": [],
+      "marks": {
+        "type": "text",
+        "color": null,
+        "size": null,
+        "shape": null,
+        "angle": null,
+        "label": [
+          {
+            "field": "Profit Ratio",
+            "agg": "NONE",
+            "discrete": false,
+            "date": null,
+            "tableCalc": null,
+            "alias": null
+          }
+        ],
+        "detail": [],
+        "tooltip": []
+      },
+      "measureValues": [],
+      "filters": [
+        {
+          "field": {
+            "field": "Order Date",
+            "agg": "NONE",
+            "discrete": true,
+            "date": null,
+            "tableCalc": null,
+            "alias": null
+          },
+          "kind": "relative_date",
+          "context": false,
+          "relative": {
+            "unit": "month",
+            "last": 12,
+            "anchor": "2024-12-31",
+            "includeCurrent": true
+          },
+          "show": true
+        }
+      ],
+      "sort": [],
+      "totals": {
+        "grandRow": false,
+        "grandColumn": false,
+        "subtotals": false
+      },
+      "dualAxis": false,
+      "format": {
+        "Profit Ratio": {
+          "number": "percent",
+          "decimals": 1
+        }
+      },
+      "title": "KPI Profit Ratio"
+    },
+    "KPI Average Order Value": {
+      "datasource": "ds_sample_sales",
+      "columns": [],
+      "rows": [],
+      "marks": {
+        "type": "text",
+        "color": null,
+        "size": null,
+        "shape": null,
+        "angle": null,
+        "label": [
+          {
+            "field": "Average Order Value",
+            "agg": "NONE",
+            "discrete": false,
+            "date": null,
+            "tableCalc": null,
+            "alias": null
+          }
+        ],
+        "detail": [],
+        "tooltip": []
+      },
+      "measureValues": [],
+      "filters": [
+        {
+          "field": {
+            "field": "Order Date",
+            "agg": "NONE",
+            "discrete": true,
+            "date": null,
+            "tableCalc": null,
+            "alias": null
+          },
+          "kind": "relative_date",
+          "context": false,
+          "relative": {
+            "unit": "month",
+            "last": 12,
+            "anchor": "2024-12-31",
+            "includeCurrent": true
+          },
+          "show": true
+        }
+      ],
+      "sort": [],
+      "totals": {
+        "grandRow": false,
+        "grandColumn": false,
+        "subtotals": false
+      },
+      "dualAxis": false,
+      "format": {
+        "Average Order Value": {
+          "number": "currency",
+          "decimals": 2
+        }
+      },
+      "title": "KPI Average Order Value"
+    },
+    "Monthly Running Sales": {
+      "datasource": "ds_sample_sales",
+      "columns": [
+        {
+          "field": "Order Date",
+          "agg": "NONE",
+          "discrete": false,
+          "date": {
+            "part": "month",
+            "mode": "trunc"
+          },
+          "tableCalc": null,
+          "alias": null
+        }
+      ],
+      "rows": [
+        {
+          "field": "Sales",
+          "agg": "SUM",
+          "discrete": false,
+          "date": null,
+          "tableCalc": {
+            "type": "running_total",
+            "agg": "SUM",
+            "computeUsing": "table_across"
+          },
+          "alias": "Running Total of Sales"
+        }
+      ],
+      "marks": {
+        "type": "line",
+        "color": null,
+        "size": null,
+        "shape": null,
+        "angle": null,
+        "label": [],
+        "detail": [],
+        "tooltip": []
+      },
+      "measureValues": [],
+      "filters": [
+        {
+          "field": {
+            "field": "Order Date",
+            "agg": "NONE",
+            "discrete": true,
+            "date": null,
+            "tableCalc": null,
+            "alias": null
+          },
+          "kind": "relative_date",
+          "context": false,
+          "relative": {
+            "unit": "month",
+            "last": 12,
+            "anchor": "2024-12-31",
+            "includeCurrent": true
+          },
+          "show": true
+        }
+      ],
+      "sort": [],
+      "totals": {
+        "grandRow": false,
+        "grandColumn": false,
+        "subtotals": false
+      },
+      "dualAxis": false,
+      "format": {
+        "Sales": {
+          "number": "currency",
+          "decimals": 0
+        }
+      },
+      "title": "Monthly Running Sales"
+    },
+    "Yearly Sales YoY": {
+      "datasource": "ds_sample_sales",
+      "columns": [
+        {
+          "field": "Order Date",
+          "agg": "NONE",
+          "discrete": false,
+          "date": {
+            "part": "year",
+            "mode": "trunc"
+          },
+          "tableCalc": null,
+          "alias": null
+        }
+      ],
+      "rows": [
+        {
+          "field": "Sales",
+          "agg": "SUM",
+          "discrete": false,
+          "date": null,
+          "tableCalc": {
+            "type": "percent_difference",
+            "computeUsing": "table_across",
+            "relativeTo": "previous"
+          },
+          "alias": "Sales YoY %"
+        }
+      ],
+      "marks": {
+        "type": "line",
+        "color": null,
+        "size": null,
+        "shape": null,
+        "angle": null,
+        "label": [],
+        "detail": [],
+        "tooltip": []
+      },
+      "measureValues": [],
+      "filters": [],
+      "sort": [],
+      "totals": {
+        "grandRow": false,
+        "grandColumn": false,
+        "subtotals": false
+      },
+      "dualAxis": false,
+      "format": {},
+      "title": "Yearly Sales YoY"
+    },
+    "Sub-Category Rank": {
+      "datasource": "ds_sample_sales",
+      "columns": [
+        {
+          "field": "Sales",
+          "agg": "SUM",
+          "discrete": false,
+          "date": null,
+          "tableCalc": null,
+          "alias": null
+        }
+      ],
+      "rows": [
+        {
+          "field": "Sub-Category",
+          "agg": "NONE",
+          "discrete": true,
+          "date": null,
+          "tableCalc": null,
+          "alias": null
+        }
+      ],
+      "marks": {
+        "type": "bar",
+        "color": null,
+        "size": null,
+        "shape": null,
+        "angle": null,
+        "label": [
+          {
+            "field": "Sales",
+            "agg": "SUM",
+            "discrete": false,
+            "date": null,
+            "tableCalc": {
+              "type": "rank",
+              "computeUsing": "table_down",
+              "rankType": "dense",
+              "direction": "desc"
+            },
+            "alias": "Sales Rank"
+          }
+        ],
+        "detail": [],
+        "tooltip": []
+      },
+      "measureValues": [],
+      "filters": [
+        {
+          "field": {
+            "field": "Sub-Category",
+            "agg": "NONE",
+            "discrete": true,
+            "date": null,
+            "tableCalc": null,
+            "alias": null
+          },
+          "kind": "top",
+          "context": false,
+          "top": {
+            "n": 5,
+            "nParam": "Top N",
+            "by": {
+              "field": "Sales",
+              "agg": "SUM",
+              "discrete": false,
+              "date": null,
+              "tableCalc": null,
+              "alias": null
+            },
+            "direction": "top"
+          },
+          "show": true
+        }
+      ],
+      "sort": [
+        {
+          "field": "Sub-Category",
+          "by": "field",
+          "pill": {
+            "field": "Sales",
+            "agg": "SUM",
+            "discrete": false,
+            "date": null,
+            "tableCalc": null,
+            "alias": null
+          },
+          "direction": "desc",
+          "order": []
+        }
+      ],
+      "totals": {
+        "grandRow": false,
+        "grandColumn": false,
+        "subtotals": false
+      },
+      "dualAxis": false,
+      "format": {
+        "Sales": {
+          "number": "currency",
+          "decimals": 0
+        }
+      },
+      "title": "Sub-Category Rank"
+    },
+    "Moving Average Sales": {
+      "datasource": "ds_sample_sales",
+      "columns": [
+        {
+          "field": "Order Date",
+          "agg": "NONE",
+          "discrete": false,
+          "date": {
+            "part": "month",
+            "mode": "trunc"
+          },
+          "tableCalc": null,
+          "alias": null
+        }
+      ],
+      "rows": [
+        {
+          "field": "Sales",
+          "agg": "SUM",
+          "discrete": false,
+          "date": null,
+          "tableCalc": {
+            "type": "moving_average",
+            "agg": "SUM",
+            "computeUsing": "table_across",
+            "window": {
+              "prev": 2,
+              "next": 0
+            }
+          },
+          "alias": "3-Month Moving Average"
+        }
+      ],
+      "marks": {
+        "type": "line",
+        "color": null,
+        "size": null,
+        "shape": null,
+        "angle": null,
+        "label": [],
+        "detail": [],
+        "tooltip": []
+      },
+      "measureValues": [],
+      "filters": [],
+      "sort": [],
+      "totals": {
+        "grandRow": false,
+        "grandColumn": false,
+        "subtotals": false
+      },
+      "dualAxis": false,
+      "format": {
+        "Sales": {
+          "number": "currency",
+          "decimals": 0
+        }
+      },
+      "title": "Moving Average Sales"
+    },
+    "Region Sales Share": {
+      "datasource": "ds_sample_sales",
+      "columns": [
+        {
+          "field": "Sales",
+          "agg": "SUM",
+          "discrete": false,
+          "date": null,
+          "tableCalc": null,
+          "alias": null
+        }
+      ],
+      "rows": [
+        {
+          "field": "Region",
+          "agg": "NONE",
+          "discrete": true,
+          "date": null,
+          "tableCalc": null,
+          "alias": null
+        },
+        {
+          "field": "Category",
+          "agg": "NONE",
+          "discrete": true,
+          "date": null,
+          "tableCalc": null,
+          "alias": null
+        }
+      ],
+      "marks": {
+        "type": "bar",
+        "color": null,
+        "size": null,
+        "shape": null,
+        "angle": null,
+        "label": [
+          {
+            "field": "Region Sales Share",
+            "agg": "NONE",
+            "discrete": false,
+            "date": null,
+            "tableCalc": null,
+            "alias": null
+          }
+        ],
+        "detail": [],
+        "tooltip": []
+      },
+      "measureValues": [],
+      "filters": [],
+      "sort": [],
+      "totals": {
+        "grandRow": false,
+        "grandColumn": false,
+        "subtotals": false
+      },
+      "dualAxis": false,
+      "format": {
+        "Region Sales Share": {
+          "number": "percent",
+          "decimals": 1
+        }
+      },
+      "title": "Region Sales Share"
+    },
+    "Profit vs Category": {
+      "datasource": "ds_sample_sales",
+      "columns": [
+        {
+          "field": "Profit",
+          "agg": "SUM",
+          "discrete": false,
+          "date": null,
+          "tableCalc": null,
+          "alias": null
+        }
+      ],
+      "rows": [
+        {
+          "field": "Category",
+          "agg": "NONE",
+          "discrete": true,
+          "date": null,
+          "tableCalc": null,
+          "alias": null
+        },
+        {
+          "field": "Sub-Category",
+          "agg": "NONE",
+          "discrete": true,
+          "date": null,
+          "tableCalc": null,
+          "alias": null
+        }
+      ],
+      "marks": {
+        "type": "bar",
+        "color": null,
+        "size": null,
+        "shape": null,
+        "angle": null,
+        "label": [
+          {
+            "field": "Category Total Profit",
+            "agg": "NONE",
+            "discrete": false,
+            "date": null,
+            "tableCalc": null,
+            "alias": null
+          }
+        ],
+        "detail": [],
+        "tooltip": []
+      },
+      "measureValues": [],
+      "filters": [
+        {
+          "field": {
+            "field": "Category",
+            "agg": "NONE",
+            "discrete": true,
+            "date": null,
+            "tableCalc": null,
+            "alias": null
+          },
+          "kind": "condition",
+          "context": false,
+          "condition": "SUM([Sales]) > 1000",
+          "show": true
+        }
+      ],
+      "sort": [],
+      "totals": {
+        "grandRow": false,
+        "grandColumn": false,
+        "subtotals": false
+      },
+      "dualAxis": false,
+      "format": {
+        "Category Total Profit": {
+          "number": "currency",
+          "decimals": 0
+        }
+      },
+      "title": "Profit vs Category"
+    },
+    "Category Segment Heat": {
+      "datasource": "ds_sample_sales",
+      "columns": [
+        {
+          "field": "Segment",
+          "agg": "NONE",
+          "discrete": true,
+          "date": null,
+          "tableCalc": null,
+          "alias": null
+        }
+      ],
+      "rows": [
+        {
+          "field": "Category",
+          "agg": "NONE",
+          "discrete": true,
+          "date": null,
+          "tableCalc": null,
+          "alias": null
+        }
+      ],
+      "marks": {
+        "type": "square",
+        "color": {
+          "field": "Profit Ratio",
+          "agg": "NONE",
+          "discrete": false,
+          "date": null,
+          "tableCalc": null,
+          "alias": null
+        },
+        "size": null,
+        "shape": null,
+        "angle": null,
+        "label": [
+          {
+            "field": "Profit Ratio",
+            "agg": "NONE",
+            "discrete": false,
+            "date": null,
+            "tableCalc": null,
+            "alias": null
+          }
+        ],
+        "detail": [],
+        "tooltip": []
+      },
+      "measureValues": [],
+      "filters": [
+        {
+          "field": {
+            "field": "Order Date",
+            "agg": "NONE",
+            "discrete": true,
+            "date": null,
+            "tableCalc": null,
+            "alias": null
+          },
+          "kind": "relative_date",
+          "context": false,
+          "relative": {
+            "unit": "month",
+            "last": 12,
+            "anchor": "2024-12-31",
+            "includeCurrent": true
+          },
+          "show": true
+        },
+        {
+          "field": {
+            "field": "Category",
+            "agg": "NONE",
+            "discrete": true,
+            "date": null,
+            "tableCalc": null,
+            "alias": null
+          },
+          "kind": "categorical",
+          "context": false,
+          "values": [
+            "Furniture",
+            "Office Supplies",
+            "Technology"
+          ],
+          "exclude": false,
+          "show": true
+        }
+      ],
+      "sort": [],
+      "totals": {
+        "grandRow": false,
+        "grandColumn": false,
+        "subtotals": false
+      },
+      "dualAxis": false,
+      "format": {
+        "Profit Ratio": {
+          "number": "percent",
+          "decimals": 1
+        }
+      },
+      "title": "Category Segment Heat"
+    }
+  },
+  "dashboards": {
+    "KPI Dashboard": {
+      "size": {
+        "mode": "fixed",
+        "w": 1500,
+        "h": 900
+      },
+      "zones": [
+        {
+          "id": "root",
+          "type": "container",
+          "direction": "vertical",
+          "children": [
+            "kpi_row",
+            "content_row",
+            "control_row"
+          ]
+        },
+        {
+          "id": "kpi_row",
+          "type": "container",
+          "direction": "horizontal",
+          "children": [
+            "z_kpi_metric",
+            "z_kpi_profit",
+            "z_kpi_aov"
+          ]
+        },
+        {
+          "id": "content_row",
+          "type": "container",
+          "direction": "horizontal",
+          "children": [
+            "z_trend",
+            "z_rank",
+            "z_heat"
+          ]
+        },
+        {
+          "id": "control_row",
+          "type": "container",
+          "direction": "horizontal",
+          "children": [
+            "z_filter",
+            "z_top_n",
+            "z_metric"
+          ]
+        },
+        {
+          "id": "z_kpi_metric",
+          "type": "sheet",
+          "sheet": "KPI Selected Metric"
+        },
+        {
+          "id": "z_kpi_profit",
+          "type": "sheet",
+          "sheet": "KPI Profit Ratio"
+        },
+        {
+          "id": "z_kpi_aov",
+          "type": "sheet",
+          "sheet": "KPI Average Order Value"
+        },
+        {
+          "id": "z_trend",
+          "type": "sheet",
+          "sheet": "Monthly Running Sales"
+        },
+        {
+          "id": "z_rank",
+          "type": "sheet",
+          "sheet": "Sub-Category Rank"
+        },
+        {
+          "id": "z_heat",
+          "type": "sheet",
+          "sheet": "Category Segment Heat"
+        },
+        {
+          "id": "z_filter",
+          "type": "filter",
+          "sheet": "Category Segment Heat",
+          "field": "Category"
+        },
+        {
+          "id": "z_top_n",
+          "type": "parameter",
+          "field": "Top N"
+        },
+        {
+          "id": "z_metric",
+          "type": "parameter",
+          "field": "Metric"
+        }
+      ],
+      "actions": [
+        {
+          "type": "filter",
+          "source": [
+            "Category Segment Heat"
+          ],
+          "targets": [
+            "KPI Selected Metric",
+            "KPI Profit Ratio",
+            "KPI Average Order Value",
+            "Monthly Running Sales",
+            "Sub-Category Rank"
+          ],
+          "on": "select",
+          "fields": [
+            "Category",
+            "Segment"
+          ],
+          "clear": "show_all"
+        }
+      ]
+    }
+  },
+  "order": [
+    "KPI Selected Metric",
+    "KPI Profit Ratio",
+    "KPI Average Order Value",
+    "Monthly Running Sales",
+    "Yearly Sales YoY",
+    "Sub-Category Rank",
+    "Moving Average Sales",
+    "Region Sales Share",
+    "Profit vs Category",
+    "Category Segment Heat",
+    "KPI Dashboard"
+  ]
+}

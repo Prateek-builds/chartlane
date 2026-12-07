@@ -1,0 +1,377 @@
+.srv-admin-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  width: 100%;
+  min-height: 100%;
+  padding: 24px;
+  box-sizing: border-box;
+  background: var(--srv-panel);
+  color: var(--srv-ink);
+}
+
+.srv-admin-sidebar {
+  flex: 0 0 208px;
+  box-sizing: border-box;
+  padding: 16px 12px;
+  background: var(--srv-surface);
+  border: 1px solid var(--srv-border);
+  border-top: 3px solid var(--srv-bar);
+  border-radius: 8px;
+}
+
+.srv-admin-heading {
+  margin: 0;
+  color: var(--srv-ink);
+  font-size: 22px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.srv-admin-sidebar .srv-admin-heading {
+  margin: 0 8px 14px;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.srv-admin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.srv-admin-nav-link {
+  display: block;
+  padding: 8px 10px;
+  color: var(--srv-ink);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.srv-admin-nav-link:hover {
+  background: var(--srv-panel);
+  color: var(--srv-accent);
+}
+
+.srv-admin-nav-link:focus-visible {
+  outline: 2px solid var(--srv-accent);
+  outline-offset: 2px;
+}
+
+.srv-admin-nav-link[aria-current='page'] {
+  background: var(--srv-panel);
+  color: var(--srv-accent);
+  font-weight: 650;
+}
+
+.srv-admin-content,
+.srv-admin-page {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.srv-admin-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+
+.srv-admin-subtitle {
+  margin: 6px 0 0;
+  color: var(--srv-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.srv-admin-actions {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.srv-admin-search {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--srv-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.srv-admin-input {
+  box-sizing: border-box;
+  min-height: 34px;
+  padding: 7px 9px;
+  background: var(--srv-surface);
+  border: 1px solid var(--srv-border);
+  border-radius: 5px;
+  color: var(--srv-ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.srv-admin-input:hover:not(:disabled) {
+  border-color: var(--srv-muted);
+}
+
+.srv-admin-input:focus-visible {
+  border-color: var(--srv-accent);
+  outline: 2px solid var(--srv-accent);
+  outline-offset: 1px;
+}
+
+.srv-admin-input:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.srv-admin-search-input {
+  width: 260px;
+  max-width: 100%;
+}
+
+.srv-admin-add {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.srv-admin-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--srv-surface);
+  border: 1px solid var(--srv-border);
+  border-radius: 8px;
+}
+
+.srv-admin-table {
+  width: 100%;
+  min-width: 780px;
+  border-collapse: collapse;
+  color: var(--srv-ink);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.srv-admin-table th,
+.srv-admin-table td {
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--srv-border);
+}
+
+.srv-admin-table thead th {
+  background: var(--srv-panel);
+  color: var(--srv-muted);
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.srv-admin-table tbody tr:hover {
+  background: var(--srv-panel);
+}
+
+.srv-admin-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.srv-admin-username {
+  color: var(--srv-ink);
+  font-weight: 650;
+}
+
+.srv-admin-muted {
+  margin-top: 2px;
+  color: var(--srv-muted);
+  font-size: 12px;
+}
+
+.srv-admin-role {
+  width: 100%;
+  min-width: 190px;
+}
+
+.srv-admin-active {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--srv-ok);
+  cursor: pointer;
+}
+
+.srv-admin-active:focus-visible {
+  outline: 2px solid var(--srv-accent);
+  outline-offset: 2px;
+}
+
+.srv-admin-active:disabled {
+  cursor: not-allowed;
+}
+
+.srv-admin-row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.srv-admin-save {
+  min-width: 68px;
+}
+
+.srv-admin-delete {
+  color: var(--srv-danger);
+}
+
+.srv-admin-delete:hover:not(:disabled) {
+  background: var(--srv-panel);
+  color: var(--srv-danger);
+}
+
+.srv-admin-status {
+  padding: 32px 16px !important;
+  color: var(--srv-muted);
+  text-align: center !important;
+}
+
+.srv-admin-no-access {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 32px;
+  background: var(--srv-surface);
+  border: 1px solid var(--srv-border);
+  border-left: 4px solid var(--srv-danger);
+  border-radius: 8px;
+  color: var(--srv-ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.srv-admin-form {
+  display: grid;
+  gap: 14px;
+}
+
+.srv-admin-field {
+  display: grid;
+  gap: 6px;
+  color: var(--srv-ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.srv-admin-field .srv-admin-input {
+  width: 100%;
+  font-weight: 400;
+}
+
+@media (max-width: 860px) {
+  .srv-admin-layout {
+    flex-direction: column;
+    gap: 18px;
+    padding: 18px;
+  }
+
+  .srv-admin-sidebar {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .srv-admin-sidebar .srv-admin-heading {
+    margin-bottom: 10px;
+  }
+
+  .srv-admin-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .srv-admin-content {
+    width: 100%;
+  }
+
+  .srv-admin-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .srv-admin-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 560px) {
+  .srv-admin-layout {
+    padding: 12px;
+  }
+
+  .srv-admin-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .srv-admin-search,
+  .srv-admin-search-input {
+    width: 100%;
+  }
+
+  .srv-admin-add {
+    align-self: flex-start;
+  }
+}
+
+/* 1024 px and below: the administration menu runs across the top so the tables get the full width (Site role was clipped) */
+@media (max-width: 1200px) {
+  .srv-admin-layout {
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .srv-admin-sidebar {
+    flex: none;
+    width: 100%;
+    padding: 8px 10px;
+  }
+
+  .srv-admin-sidebar .srv-admin-heading {
+    display: none;
+  }
+
+  .srv-admin-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 2px 4px;
+  }
+
+  .srv-admin-layout > :not(.srv-admin-sidebar) {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .srv-admin-table {
+    min-width: 0;
+  }
+
+  .srv-admin-table th,
+  .srv-admin-table td {
+    padding: 10px 9px;
+  }
+}
+
+/* SPDX-License-Identifier: Apache-2.0
+ * Copyright 2026 Prateek Bhargava */

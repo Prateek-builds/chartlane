@@ -1,0 +1,82 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "chartlane.fullname" . }}-web
+  labels:
+    {{- include "chartlane.labels" . | nindent 4 }}
+    app.kubernetes.io/component: web
+spec:
+  replicas: {{ .Values.web.replicas }}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      {{- include "chartlane.selectorLabels" (dict "ctx" . "component" "web") | nindent 6 }}
+  template:
+    metadata:
+      # No config checksum here on purpose: the nginx file is static in the image and the api host comes from the
+      # release name, so a ConfigMap change must not restart (and briefly drop) the web pods.
+      labels:
+        {{- include "chartlane.selectorLabels" (dict "ctx" . "component" "web") | nindent 8 }}
+    spec:
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        {{- include "chartlane.podSecurity" . | nindent 8 }}
+      {{- with .Values.global.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: web
+          image: {{ include "chartlane.image" (dict "ctx" . "img" .Values.web.image) | quote }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          ports:
+            - name: http
+              containerPort: {{ .Values.web.port }}
+              protocol: TCP
+          env:
+            - name: CHARTLANE_API_HOST
+              value: {{ printf "%s-api" (include "chartlane.fullname" .) | quote }}
+          resources:
+            {{- toYaml .Values.web.resources | nindent 12 }}
+          lifecycle:
+            preStop:
+              exec:
+                # Keep serving while the endpoint is removed from the Service, then quit gracefully.
+                command:
+                  - /bin/sh
+                  - -c
+                  - sleep 5; nginx -s quit
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 5
+            failureThreshold: 2
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+            - name: nginx-cache
+              mountPath: /var/cache/nginx
+            - name: nginx-conf
+              mountPath: /etc/nginx/conf.d
+      volumes:
+        - name: tmp
+          emptyDir: {}
+        - name: nginx-cache
+          emptyDir: {}
+        - name: nginx-conf
+          emptyDir: {}

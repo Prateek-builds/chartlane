@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="UTF-8"/><title>ChartLane</title><script>
+// The server pages (/server) are responsive: tell phones to use their real width. The editor (/) is a desktop tool and keeps
+// the wide layout on phones, so the tag is only added for /server.
+if (location.pathname.indexOf('/server') === 0) {
+  var meta = document.createElement('meta');
+  meta.name = 'viewport';
+  meta.content = 'width=device-width, initial-scale=1';
+  document.head.appendChild(meta);
+}
+</script></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>

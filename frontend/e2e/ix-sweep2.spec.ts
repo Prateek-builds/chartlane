@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Prateek Bhargava
+import { test, expect } from '@playwright/test'
+test('ix-sweep-2: header collapse, field tooltip, Unhide, Edit Title', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByTestId('field-Sales')).toBeVisible()
+  expect(await page.getByTestId('field-Sales').getAttribute('title')).toContain('Type:')
+  await page.getByTestId('dp-dimensions-header').click()
+  await expect(page.getByTestId('field-Category')).toHaveCount(0)
+  await page.getByTestId('dp-dimensions-header').click()
+  await expect(page.getByTestId('field-Category')).toBeVisible()
+  await page.getByTestId('field-Region').click({ button: 'right' })
+  await page.getByRole('menuitem', { name: 'Hide', exact: true }).click()
+  await page.getByTestId('show-hidden').check()
+  await expect(page.getByTestId('field-Region')).toHaveCSS('opacity', '0.45')
+  await page.getByTestId('field-Region').click({ button: 'right' })
+  await expect(page.getByRole('menuitem', { name: 'Unhide', exact: true })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await page.getByTestId('field-Category').dblclick()
+  await page.getByTestId('field-Sales').dblclick()
+  await page.getByTestId('canvas-title').dblclick()
+  await page.getByTestId('title-insert').selectOption('Sheet Name')
+  await page.getByTestId('title-ok').click()
+  await expect(page.getByTestId('canvas-title')).toHaveText(/Sheet 1/)
+})

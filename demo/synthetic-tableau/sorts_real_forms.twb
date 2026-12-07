@@ -1,0 +1,80 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<!-- Synthetic: sort forms found in real Tableau files: computed-sort, shelf-sort-v2, manual-sort (with %all%), datasource default-sorts. -->
+<workbook original-version='18.1' source-build='2023.1.0 (20231.23.0309.1544)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <datasources>
+    <datasource caption='orders (shop)' inline='true' name='mysql.0z1y2x' version='18.1'>
+      <connection class='mysql' dbname='shop' port='3306' server='mysql.example.internal' username='svc_chartlane_test'>
+        <relation name='orders' table='[orders]' type='table' />
+        <metadata-records>
+          <metadata-record class='column'><remote-name>status</remote-name><local-name>[status]</local-name><parent-name>[orders]</parent-name><ordinal>1</ordinal><local-type>string</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>amount</remote-name><local-name>[amount]</local-name><parent-name>[orders]</parent-name><ordinal>2</ordinal><local-type>real</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>created_at</remote-name><local-name>[created_at]</local-name><parent-name>[orders]</parent-name><ordinal>3</ordinal><local-type>datetime</local-type></metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <default-sorts>
+        <manual-sort column='[none:status:nk]' direction='ASC'><dictionary><bucket>&quot;P&quot;</bucket><bucket>&quot;R&quot;</bucket></dictionary></manual-sort>
+      </default-sorts>
+      <column datatype='string' name='[status]' role='dimension' type='nominal'>
+        <aliases><alias key='&quot;P&quot;' value='Paid' /><alias key='&quot;R&quot;' value='Refunded' /></aliases>
+      </column>
+      <column datatype='real' name='[amount]' role='measure' type='quantitative' />
+      <column datatype='datetime' name='[created_at]' role='dimension' type='ordinal' />
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Computed'>
+      <table>
+        <view>
+          <datasources><datasource caption='orders (shop)' name='mysql.0z1y2x' /></datasources>
+          <datasource-dependencies datasource='mysql.0z1y2x'>
+            <column-instance column='[status]' derivation='None' name='[none:status:nk]' pivot='key' type='nominal' />
+            <column-instance column='[amount]' derivation='Sum' name='[sum:amount:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <computed-sort column='[mysql.0z1y2x].[none:status:nk]' direction='DESC' using='[mysql.0z1y2x].[sum:amount:qk]' />
+          <aggregation value='true' />
+        </view>
+        <panes><pane><view><breakdown value='auto' /></view><mark class='Bar' /></pane></panes>
+        <rows>[mysql.0z1y2x].[none:status:nk]</rows>
+        <cols>[mysql.0z1y2x].[sum:amount:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Shelf'>
+      <table>
+        <view>
+          <datasources><datasource caption='orders (shop)' name='mysql.0z1y2x' /></datasources>
+          <datasource-dependencies datasource='mysql.0z1y2x'>
+            <column-instance column='[status]' derivation='None' name='[none:status:nk]' pivot='key' type='nominal' />
+            <column-instance column='[amount]' derivation='Sum' name='[sum:amount:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <shelf-sorts>
+            <shelf-sort-v2 dimension-to-sort='[mysql.0z1y2x].[none:status:nk]' direction='ASC' is-on-innermost-dimension='true' measure-to-sort-by='[mysql.0z1y2x].[sum:amount:qk]' shelf='rows' />
+          </shelf-sorts>
+          <aggregation value='true' />
+        </view>
+        <panes><pane><view><breakdown value='auto' /></view><mark class='Bar' /></pane></panes>
+        <rows>[mysql.0z1y2x].[none:status:nk]</rows>
+        <cols>[mysql.0z1y2x].[sum:amount:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Manual'>
+      <table>
+        <view>
+          <datasources><datasource caption='orders (shop)' name='mysql.0z1y2x' /></datasources>
+          <datasource-dependencies datasource='mysql.0z1y2x'>
+            <column-instance column='[status]' derivation='None' name='[none:status:nk]' pivot='key' type='nominal' />
+            <column-instance column='[amount]' derivation='Sum' name='[sum:amount:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <manual-sort column='[mysql.0z1y2x].[none:status:nk]' direction='ASC'>
+            <dictionary><bucket>%all%</bucket><bucket>&quot;P&quot;</bucket><bucket>&quot;R&quot;</bucket></dictionary>
+          </manual-sort>
+          <aggregation value='true' />
+        </view>
+        <panes><pane><view><breakdown value='auto' /></view><mark class='Bar' /></pane></panes>
+        <rows>[mysql.0z1y2x].[none:status:nk]</rows>
+        <cols>[mysql.0z1y2x].[sum:amount:qk]</cols>
+      </table>
+    </worksheet>
+  </worksheets>
+  <windows source-height='30'><window class='worksheet' name='Computed'><cards /></window></windows>
+</workbook>

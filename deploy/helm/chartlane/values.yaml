@@ -1,0 +1,199 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Prateek Bhargava
+# Global image settings. imageRegistry, when non-empty, is prepended to each
+# component image repository by the chartlane.image helper.
+global:
+  imageRegistry: ""
+  # Kubernetes imagePullSecret entries, for example objects containing name.
+  imagePullSecrets: []
+
+# Pull policy shared by the ChartLane images.
+image:
+  pullPolicy: IfNotPresent
+
+api:
+  image:
+    repository: registry.example.com/chartlane/chartlane-api
+    # Empty means Chart.AppVersion.
+    tag: ""
+  replicas: 2
+  # Number of uvicorn workers in each API pod. 2 is safe since M5's multi-process DuckDB fix (readers use
+  # in-memory DuckDB over Parquet; writers take a file lock). Before that, 2 workers gave HTTP 500 under load.
+  workers: 2
+  resources:
+    requests:
+      cpu: "2"
+      memory: 4Gi
+    limits:
+      cpu: "2"
+      memory: 8Gi
+  # Container and Service port for the API.
+  port: 8000
+  # Additional annotations for API pods. The chart adds metrics and config
+  # checksum annotations to the pod template.
+  podAnnotations: {}
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+  pdb:
+    enabled: true
+    minAvailable: 1
+  autoscaling:
+    enabled: false
+    minReplicas: 2
+    maxReplicas: 6
+    targetCPUUtilizationPercentage: 70
+
+worker:
+  # Base URL the worker's headless Chromium opens to render views (exports, PDF subscriptions, thumbnails).
+  # Empty = the in-cluster web Service: http://<release>-chartlane-web:<service.port>.
+  renderBaseUrl: ""
+  # Grace period on SIGTERM: must be at least the longest job (export, extract refresh) so a running job can finish.
+  terminationGracePeriodSeconds: 300
+  image:
+    repository: registry.example.com/chartlane/chartlane-worker
+    # Empty means Chart.AppVersion.
+    tag: ""
+  replicas: 2
+  # The worker image includes headless Chromium for exports.
+  command: ["python", "-m", "chartlane.jobs.worker"]
+  resources:
+    requests:
+      cpu: "2"
+      memory: 4Gi
+    limits:
+      cpu: "2"
+      memory: 8Gi
+  podAnnotations: {}
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+
+web:
+  image:
+    repository: registry.example.com/chartlane/chartlane-web
+    # Empty means Chart.AppVersion.
+    tag: ""
+  replicas: 2
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+  # nginx listens on this non-privileged container port.
+  port: 8080
+
+# The web Service exposes this port and forwards to web.port.
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: true
+  className: ""
+  annotations: {}
+  # For example, nginx.ingress.kubernetes.io/proxy-body-size: 200m.
+  # This is a placeholder hostname; replace it with the public UI hostname.
+  host: chartlane.example.com
+  tls:
+    enabled: true
+    # Created by cert-manager or manually by the cluster operator, not by
+    # this chart.
+    secretName: chartlane-tls
+
+# Plain-string application configuration rendered into the ConfigMap.
+# API, worker, migration, and backup workloads consume it with envFrom.
+config:
+  CHARTLANE_AUTH: "local"                 # For example, "ldap,local".
+  CHARTLANE_COOKIE_SECURE: "1"
+  CHARTLANE_SESSION_HOURS: "12"
+  CHARTLANE_LOG_LEVEL: INFO
+  CHARTLANE_LDAP_URI: ""
+  CHARTLANE_LDAP_USER_DN_TEMPLATE: ""
+  CHARTLANE_LDAP_USER_BASE: ""
+  CHARTLANE_LDAP_GROUP_BASE: ""
+  CHARTLANE_LDAP_BIND_DN: ""
+  CHARTLANE_LDAP_DEFAULT_ROLE: Viewer
+  CHARTLANE_LDAP_DOMAIN: ldap
+  CHARTLANE_LDAP_NESTED: recursive
+
+secrets:
+  # When set, the chart uses this Secret and does not render the values below
+  # into a new Secret. The existing Secret must contain CHARTLANE_DB_URL,
+  # CHARTLANE_SECRET, CHARTLANE_ADMIN_USER, CHARTLANE_ADMIN_PASSWORD, and
+  # CHARTLANE_LDAP_BIND_PASSWORD. It may also contain CHARTLANE_REDIS_URL.
+  existingSecret: ""
+  # Required when existingSecret is empty. Example form:
+  # postgresql+psycopg2://user:pass@host:5432/chartlane
+  CHARTLANE_DB_URL: ""
+  # Required when existingSecret is empty; must contain at least 32 characters.
+  # The chart uses Helm's required function to reject an empty value.
+  CHARTLANE_SECRET: ""
+  CHARTLANE_ADMIN_USER: admin
+  # Initial administrator password. Supply it here or in existingSecret.
+  CHARTLANE_ADMIN_PASSWORD: ""
+  CHARTLANE_LDAP_BIND_PASSWORD: ""
+
+extracts:
+  # pvc stores extracts in a shared volume; s3 uses the S3 settings below.
+  storage: pvc
+  pvc:
+    size: 50Gi
+    storageClassName: ""
+    accessMode: ReadWriteMany
+    # Use an existing claim instead of creating <fullname>-extracts.
+    existingClaim: ""
+  s3:
+    endpoint: ""
+    bucket: ""
+    region: ""
+    # CHARTLANE_EXTRACT_S3_ENDPOINT, CHARTLANE_EXTRACT_S3_BUCKET, and
+    # CHARTLANE_EXTRACT_S3_REGION are rendered into the ConfigMap. This Secret
+    # supplies AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY.
+    secretName: ""
+
+redis:
+  # When enabled, the chart creates a small Redis Deployment and Service and
+  # adds CHARTLANE_REDIS_URL=redis://<fullname>-redis:6379/0 to the ConfigMap.
+  enabled: false
+  image:
+    repository: redis
+    tag: 7-alpine
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+
+migrate:
+  # Runs alembic upgrade head from /app/backend as a pre-install,pre-upgrade
+  # hook Job named <fullname>-migrate.
+  enabled: true
+  backoffLimit: 2
+  activeDeadlineSeconds: 600
+
+backup:
+  # Creates the <fullname>-backup CronJob when enabled.
+  enabled: true
+  schedule: "0 2 * * *"
+  # Number of newest backup files retained by each backup run.
+  keep: 14
+  pvc:
+    size: 20Gi
+    storageClassName: ""
+    # Use an existing claim instead of creating <fullname>-backups.
+    existingClaim: ""
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+
+networkPolicy:
+  enabled: false
+
+serviceMonitor:
+  # Uses monitoring.coreos.com/v1 when enabled. API pods also carry
+  # prometheus.io scrape annotations.
+  enabled: false
+  interval: 30s

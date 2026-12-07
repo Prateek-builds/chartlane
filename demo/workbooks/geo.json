@@ -1,0 +1,861 @@
+{
+  "chartlane": "0.1",
+  "name": "Geo and crosstab explorer",
+  "datasources": [
+    {
+      "id": "ds_sample_sales",
+      "name": "Sample Sales"
+    }
+  ],
+  "calcs": [
+    {
+      "datasource": "ds_sample_sales",
+      "name": "Profit Ratio",
+      "formula": "SUM([Profit]) / SUM([Sales])"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Top N",
+      "type": "integer",
+      "value": 10,
+      "allowed": {
+        "kind": "range",
+        "min": 3,
+        "max": 25,
+        "step": 1
+      }
+    }
+  ],
+  "sheets": {
+    "Category Crosstab": {
+      "datasource": "ds_sample_sales",
+      "columns": [
+        {
+          "field": "Order Date",
+          "agg": "NONE",
+          "discrete": true,
+          "date": {
+            "part": "year",
+            "mode": "part"
+          },
+          "tableCalc": null,
+          "alias": null
+        }
+      ],
+      "rows": [
+        {
+          "field": "Category",
+          "agg": "NONE",
+          "discrete": true,
+          "date": null,
+          "tableCalc": null,
+          "alias": null
+        },
+        {
+          "field": "Sub-Category",
+          "agg": "NONE",
+          "discrete": true,
+          "date": null,
+          "tableCalc": null,
+          "alias": null
+        }
+      ],
+      "marks": {
+        "type": "text",
+        "color": null,
+        "size": null,
+        "shape": null,
+        "angle": null,
+        "label": [
+          {
+            "field": "Sales",
+            "agg": "SUM",
+            "discrete": false,
+            "date": null,
+            "tableCalc": null,
+            "alias": null
+          },
+          {
+            "field": "Profit Ratio",
+            "agg": "NONE",
+            "discrete": false,
+            "date": null,
+            "tableCalc": null,
+            "alias": null
+          }
+        ],
+        "detail": [],
+        "tooltip": []
+      },
+      "measureValues": [],
+      "filters": [],
+      "sort": [],
+      "totals": {
+        "grandRow": true,
+        "grandColumn": true,
+        "subtotals": true
+      },
+      "dualAxis": false,
+      "format": {
+        "Sales": {
+          "number": "currency",
+          "decimals": 0
+        },
+        "Profit Ratio": {
+          "number": "percent",
+          "decimals": 1
+        }
+      },
+      "title": "Category and Sub-Category by Year"
+    },
+    "Category Measure Values": {
+      "datasource": "ds_sample_sales",
+      "columns": [
+        {
+          "field": "Order Date",
+          "agg": "NONE",
+          "discrete": true,
+          "date": {
+            "part": "year",
+            "mode": "part"
+          },
+          "tableCalc": null,
+          "alias": null
+        },
+        {
+          "field": ":Measure Names",
+          "agg": "NONE",
+          "discrete": true,
+          "date": null,
+          "tableCalc": null,
+          "alias": null
+        }
+      ],
+      "rows": [
+        {
+          "field": "Category",
+          "agg": "NONE",
+          "discrete": true,
+          "date": null,
+          "tableCalc": null,
+          "alias": null
+        },
+        {
+          "field": "Sub-Category",
+          "agg": "NONE",
+          "discrete": true,
+          "date": null,
+          "tableCalc": null,
+          "alias": null
+        }
+      ],
+      "marks": {
+        "type": "text",
+        "color": null,
+        "size": null,
+        "shape": null,
+        "angle": null,
+        "label": [
+          {
+            "field": ":Measure Values",
+            "agg": "NONE",
+            "discrete": false,
+            "date": null,
+            "tableCalc": null,
+            "alias": null
+          }
+        ],
+        "detail": [],
+        "tooltip": []
+      },
+      "measureValues": [
+        {
+          "field": "Sales",
+          "agg": "SUM",
+          "discrete": false,
+          "date": null,
+          "tableCalc": null,
+          "alias": null
+        },
+        {
+          "field": "Profit Ratio",
+          "agg": "NONE",
+          "discrete": false,
+          "date": null,
+          "tableCalc": null,
+          "alias": null
+        }
+      ],
+      "filters": [],
+      "sort": [],
+      "totals": {
+        "grandRow": true,
+        "grandColumn": true,
+        "subtotals": true
+      },
+      "dualAxis": false,
+      "format": {
+        "Sales": {
+          "number": "currency",
+          "decimals": 0
+        },
+        "Profit Ratio": {
+          "number": "percent",
+          "decimals": 1
+        }
+      },
+      "title": "Category and Sub-Category Measure Values"
+    },
+    "Country Map": {
+      "datasource": "ds_sample_sales",
+      "columns": [],
+      "rows": [
+        {
+          "field": "Country",
+          "agg": "NONE",
+          "discrete": true,
+          "date": null,
+          "tableCalc": null,
+          "alias": null
+        }
+      ],
+      "marks": {
+        "type": "map",
+        "color": {
+          "field": "Sales",
+          "agg": "SUM",
+          "discrete": false,
+          "date": null,
+          "tableCalc": null,
+          "alias": null
+        },
+        "size": {
+          "field": "Sales",
+          "agg": "SUM",
+          "discrete": false,
+          "date": null,
+          "tableCalc": null,
+          "alias": null
+        },
+        "shape": null,
+        "angle": null,
+        "label": [],
+        "detail": [],
+        "tooltip": []
+      },
+      "measureValues": [],
+      "filters": [],
+      "sort": [
+        {
+          "field": "Country",
+          "by": "field",
+          "pill": {
+            "field": "Sales",
+            "agg": "SUM",
+            "discrete": false,
+            "date": null,
+            "tableCalc": null,
+            "alias": null
+          },
+          "direction": "desc",
+          "order": []
+        }
+      ],
+      "totals": {
+        "grandRow": false,
+        "grandColumn": false,
+        "subtotals": false
+      },
+      "dualAxis": false,
+      "format": {
+        "Sales": {
+          "number": "currency",
+          "decimals": 0
+        }
+      },
+      "title": "Sales by Country"
+    },
+    "State Map": {
+      "datasource": "ds_sample_sales",
+      "columns": [],
+      "rows": [
+        {
+          "field": "State",
+          "agg": "NONE",
+          "discrete": true,
+          "date": null,
+          "tableCalc": null,
+          "alias": null
+        }
+      ],
+      "marks": {
+        "type": "map",
+        "color": {
+          "field": "Sales",
+          "agg": "SUM",
+          "discrete": false,
+          "date": null,
+          "tableCalc": null,
+          "alias": null
+        },
+        "size": {
+          "field": "Sales",
+          "agg": "SUM",
+          "discrete": false,
+          "date": null,
+          "tableCalc": null,
+          "alias": null
+        },
+        "shape": null,
+        "angle": null,
+        "label": [],
+        "detail": [],
+        "tooltip": []
+      },
+      "measureValues": [],
+      "filters": [],
+      "sort": [
+        {
+          "field": "State",
+          "by": "field",
+          "pill": {
+            "field": "Sales",
+            "agg": "SUM",
+            "discrete": false,
+            "date": null,
+            "tableCalc": null,
+            "alias": null
+          },
+          "direction": "desc",
+          "order": []
+        }
+      ],
+      "totals": {
+        "grandRow": false,
+        "grandColumn": false,
+        "subtotals": false
+      },
+      "dualAxis": false,
+      "format": {
+        "Sales": {
+          "number": "currency",
+          "decimals": 0
+        }
+      },
+      "title": "Sales by State"
+    },
+    "City Map": {
+      "datasource": "ds_sample_sales",
+      "columns": [],
+      "rows": [
+        {
+          "field": "City",
+          "agg": "NONE",
+          "discrete": true,
+          "date": null,
+          "tableCalc": null,
+          "alias": null
+        }
+      ],
+      "marks": {
+        "type": "map",
+        "color": {
+          "field": "Sales",
+          "agg": "SUM",
+          "discrete": false,
+          "date": null,
+          "tableCalc": null,
+          "alias": null
+        },
+        "size": {
+          "field": "Sales",
+          "agg": "SUM",
+          "discrete": false,
+          "date": null,
+          "tableCalc": null,
+          "alias": null
+        },
+        "shape": null,
+        "angle": null,
+        "label": [],
+        "detail": [],
+        "tooltip": []
+      },
+      "measureValues": [],
+      "filters": [
+        {
+          "field": {
+            "field": "City",
+            "agg": "NONE",
+            "discrete": true,
+            "date": null,
+            "tableCalc": null,
+            "alias": null
+          },
+          "kind": "top",
+          "context": false,
+          "top": {
+            "n": 10,
+            "nParam": "Top N",
+            "by": {
+              "field": "Sales",
+              "agg": "SUM",
+              "discrete": false,
+              "date": null,
+              "tableCalc": null,
+              "alias": null
+            },
+            "direction": "top"
+          },
+          "show": true
+        }
+      ],
+      "sort": [
+        {
+          "field": "City",
+          "by": "field",
+          "pill": {
+            "field": "Sales",
+            "agg": "SUM",
+            "discrete": false,
+            "date": null,
+            "tableCalc": null,
+            "alias": null
+          },
+          "direction": "desc",
+          "order": []
+        }
+      ],
+      "totals": {
+        "grandRow": false,
+        "grandColumn": false,
+        "subtotals": false
+      },
+      "dualAxis": false,
+      "format": {
+        "Sales": {
+          "number": "currency",
+          "decimals": 0
+        }
+      },
+      "title": "Top Cities by Sales"
+    },
+    "State Rank": {
+      "datasource": "ds_sample_sales",
+      "columns": [
+        {
+          "field": "Sales",
+          "agg": "SUM",
+          "discrete": false,
+          "date": null,
+          "tableCalc": null,
+          "alias": null
+        },
+        {
+          "field": "Sales",
+          "agg": "SUM",
+          "discrete": false,
+          "date": null,
+          "tableCalc": {
+            "type": "rank",
+            "computeUsing": "table_down",
+            "rankType": "competition",
+            "direction": "desc"
+          },
+          "alias": "Sales Rank"
+        }
+      ],
+      "rows": [
+        {
+          "field": "State",
+          "agg": "NONE",
+          "discrete": true,
+          "date": null,
+          "tableCalc": null,
+          "alias": null
+        }
+      ],
+      "marks": {
+        "type": "bar",
+        "color": null,
+        "size": null,
+        "shape": null,
+        "angle": null,
+        "label": [],
+        "detail": [],
+        "tooltip": []
+      },
+      "measureValues": [],
+      "filters": [],
+      "sort": [
+        {
+          "field": "State",
+          "by": "field",
+          "pill": {
+            "field": "Sales",
+            "agg": "SUM",
+            "discrete": false,
+            "date": null,
+            "tableCalc": null,
+            "alias": null
+          },
+          "direction": "desc",
+          "order": []
+        }
+      ],
+      "totals": {
+        "grandRow": false,
+        "grandColumn": false,
+        "subtotals": false
+      },
+      "dualAxis": false,
+      "format": {
+        "Sales": {
+          "number": "currency",
+          "decimals": 0
+        }
+      },
+      "title": "State Sales Ranking"
+    },
+    "Quarter Region Matrix": {
+      "datasource": "ds_sample_sales",
+      "columns": [
+        {
+          "field": "Order Date",
+          "agg": "NONE",
+          "discrete": true,
+          "date": {
+            "part": "quarter",
+            "mode": "part"
+          },
+          "tableCalc": null,
+          "alias": null
+        }
+      ],
+      "rows": [
+        {
+          "field": "Region",
+          "agg": "NONE",
+          "discrete": true,
+          "date": null,
+          "tableCalc": null,
+          "alias": null
+        }
+      ],
+      "marks": {
+        "type": "text",
+        "color": null,
+        "size": null,
+        "shape": null,
+        "angle": null,
+        "label": [
+          {
+            "field": "Sales",
+            "agg": "SUM",
+            "discrete": false,
+            "date": null,
+            "tableCalc": {
+              "type": "percent_of_total",
+              "computeUsing": "pane_down"
+            },
+            "alias": "Percent of Total"
+          }
+        ],
+        "detail": [],
+        "tooltip": [
+          {
+            "field": "Sales",
+            "agg": "SUM",
+            "discrete": false,
+            "date": null,
+            "tableCalc": null,
+            "alias": null
+          }
+        ]
+      },
+      "measureValues": [],
+      "filters": [],
+      "sort": [],
+      "totals": {
+        "grandRow": false,
+        "grandColumn": false,
+        "subtotals": false
+      },
+      "dualAxis": false,
+      "format": {
+        "Sales": {
+          "number": "currency",
+          "decimals": 0
+        }
+      },
+      "title": "Quarter by Region Percent of Total"
+    },
+    "Segment Sales": {
+      "datasource": "ds_sample_sales",
+      "columns": [
+        {
+          "field": "Sales",
+          "agg": "SUM",
+          "discrete": false,
+          "date": null,
+          "tableCalc": null,
+          "alias": null
+        }
+      ],
+      "rows": [
+        {
+          "field": "Segment",
+          "agg": "NONE",
+          "discrete": true,
+          "date": null,
+          "tableCalc": null,
+          "alias": null
+        }
+      ],
+      "marks": {
+        "type": "bar",
+        "color": null,
+        "size": null,
+        "shape": null,
+        "angle": null,
+        "label": [],
+        "detail": [],
+        "tooltip": []
+      },
+      "measureValues": [],
+      "filters": [],
+      "sort": [
+        {
+          "field": "Segment",
+          "by": "field",
+          "pill": {
+            "field": "Sales",
+            "agg": "SUM",
+            "discrete": false,
+            "date": null,
+            "tableCalc": null,
+            "alias": null
+          },
+          "direction": "desc",
+          "order": []
+        }
+      ],
+      "totals": {
+        "grandRow": false,
+        "grandColumn": false,
+        "subtotals": false
+      },
+      "dualAxis": false,
+      "format": {
+        "Sales": {
+          "number": "currency",
+          "decimals": 0
+        }
+      },
+      "title": "Sales by Segment"
+    }
+  },
+  "dashboards": {
+    "Geo Explorer": {
+      "size": {
+        "mode": "fixed",
+        "w": 1600,
+        "h": 1140
+      },
+      "zones": [
+        {
+          "id": "z_title",
+          "type": "text",
+          "text": "Geo and crosstab explorer — select a state to filter related sheets, hover over a crosstab cell to highlight its matching category, or use the country menu action to open an external search.",
+          "x": 0,
+          "y": 0,
+          "w": 900,
+          "h": 60,
+          "floating": false
+        },
+        {
+          "id": "z_filter_region",
+          "type": "filter",
+          "sheet": "Quarter Region Matrix",
+          "field": "Region",
+          "x": 900,
+          "y": 0,
+          "w": 220,
+          "h": 60,
+          "floating": false
+        },
+        {
+          "id": "z_filter_segment",
+          "type": "filter",
+          "sheet": "Segment Sales",
+          "field": "Segment",
+          "x": 1120,
+          "y": 0,
+          "w": 220,
+          "h": 60,
+          "floating": false
+        },
+        {
+          "id": "z_parameter_top_n",
+          "type": "parameter",
+          "field": "Top N",
+          "x": 1340,
+          "y": 0,
+          "w": 260,
+          "h": 60,
+          "floating": false
+        },
+        {
+          "id": "z_crosstab",
+          "type": "sheet",
+          "sheet": "Category Crosstab",
+          "x": 0,
+          "y": 60,
+          "w": 800,
+          "h": 400,
+          "floating": false
+        },
+        {
+          "id": "z_measure_values",
+          "type": "sheet",
+          "sheet": "Category Measure Values",
+          "x": 800,
+          "y": 60,
+          "w": 800,
+          "h": 400,
+          "floating": false
+        },
+        {
+          "id": "z_country",
+          "type": "sheet",
+          "sheet": "Country Map",
+          "x": 0,
+          "y": 460,
+          "w": 400,
+          "h": 280,
+          "floating": false
+        },
+        {
+          "id": "z_state",
+          "type": "sheet",
+          "sheet": "State Map",
+          "x": 400,
+          "y": 460,
+          "w": 400,
+          "h": 280,
+          "floating": false
+        },
+        {
+          "id": "z_city",
+          "type": "sheet",
+          "sheet": "City Map",
+          "x": 800,
+          "y": 460,
+          "w": 400,
+          "h": 280,
+          "floating": false
+        },
+        {
+          "id": "z_rank",
+          "type": "sheet",
+          "sheet": "State Rank",
+          "x": 1200,
+          "y": 460,
+          "w": 400,
+          "h": 280,
+          "floating": false
+        },
+        {
+          "id": "z_quarter_region",
+          "type": "sheet",
+          "sheet": "Quarter Region Matrix",
+          "x": 0,
+          "y": 740,
+          "w": 800,
+          "h": 400,
+          "floating": false
+        },
+        {
+          "id": "z_segment",
+          "type": "sheet",
+          "sheet": "Segment Sales",
+          "x": 800,
+          "y": 740,
+          "w": 500,
+          "h": 400,
+          "floating": false
+        },
+        {
+          "id": "z_legend",
+          "type": "legend",
+          "sheet": "State Map",
+          "field": "Sales",
+          "x": 1300,
+          "y": 740,
+          "w": 300,
+          "h": 400,
+          "floating": false
+        }
+      ],
+      "actions": [
+        {
+          "type": "filter",
+          "source": [
+            "State Map"
+          ],
+          "targets": [
+            "City Map",
+            "State Rank"
+          ],
+          "on": "select",
+          "fields": [
+            "State"
+          ],
+          "clear": "show_all"
+        },
+        {
+          "type": "highlight",
+          "source": [
+            "Category Crosstab"
+          ],
+          "targets": [
+            "Category Measure Values"
+          ],
+          "on": "hover",
+          "fields": [
+            "Category",
+            "Sub-Category"
+          ],
+          "clear": "keep"
+        },
+        {
+          "type": "url",
+          "source": [
+            "Country Map"
+          ],
+          "targets": [
+            "State Map"
+          ],
+          "on": "menu",
+          "fields": [
+            "Country"
+          ],
+          "clear": "keep",
+          "url": "https://example.com/geo?country={Country}"
+        }
+      ]
+    }
+  },
+  "order": [
+    "Category Crosstab",
+    "Category Measure Values",
+    "Country Map",
+    "State Map",
+    "City Map",
+    "State Rank",
+    "Quarter Region Matrix",
+    "Segment Sales",
+    "Geo Explorer"
+  ]
+}

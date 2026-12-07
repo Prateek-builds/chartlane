@@ -1,0 +1,27 @@
+[project]
+name = "chartlane"
+version = "0.1.0"
+description = "ChartLane: a free, self-hosted analytics and dashboard server"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "Prateek Bhargava", email = "319783044+Prateek-builds@users.noreply.github.com"}]
+requires-python = ">=3.9"
+dependencies = ["numpy", "fastapi", "uvicorn[standard]", "duckdb<2", "sqlglot", "pandas", "pyarrow", "openpyxl", "python-pptx", "python-multipart", "lark", "sqlalchemy", "alembic", "pyjwt", "passlib", "bcrypt", "ldap3", "lxml", "ariadne", "trino", "pyexasol", "pymysql", "psycopg2-binary", "cryptography", "pillow", "python-pptx", "httpx", "authlib", "python3-saml"]  # exact pins for images: deploy/docker/requirements.txt
+[project.optional-dependencies]
+dev = ["pytest", "httpx", "statsmodels", "numpy"]
+# Tableau Hyper extracts (.hyper inside .twbx/.tdsx). No Linux arm64 wheel exists: the marker skips it there and
+# chartlane.importer.hyper.available() reports False (readyz details, import report).
+hyper = ["tableauhyperapi==0.0.26479; platform_machine == 'x86_64' or platform_machine == 'AMD64' or sys_platform == 'darwin'"]
+image = ["chartlane[hyper]"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["chartlane*"]
+
+[project.urls]
+Homepage = "https://github.com/Prateek-builds/chartlane"
+Repository = "https://github.com/Prateek-builds/chartlane"
+Issues = "https://github.com/Prateek-builds/chartlane/issues"
