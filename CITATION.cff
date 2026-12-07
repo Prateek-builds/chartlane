@@ -6,7 +6,7 @@ type: software
 authors:
   - family-names: "Bhargava"
     given-names: "Prateek"
-version: "0.1.0"
+version: "0.1.1"
 license: Apache-2.0
 repository-code: "https://github.com/Prateek-builds/chartlane"
 keywords:
